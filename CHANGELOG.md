@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-09: Home visits (spec) + snapshot refresh
+
+- Home visits documented as a first-class beat: ENGINE.md gains
+  the Hour-9 "Neighborly calls" in the day structure, the `visit`
+  action in the API (caps of 2/day town-wide and 1 hosted per
+  resident, host accept/decline by personality and disposition,
+  homebound residents receive but never visit, the dead never
+  participate), the privacy rule (conversation private to each
+  side's journal; the public fact is only that the visit occurred;
+  never standalone Gazette news), and a parity-checklist row. The
+  resident prompt template explains visits to the agents, and the
+  `visit` action joins both action schemas.
+- `index.html` re-snapshotted from the Space (194,676 bytes): the
+  page now carries the deepened crew profiles (voices and notices
+  wired into Gazette quotes, full profiles in the Town Directory).
+  The home-visits page build was still in flight at snapshot time —
+  one more snapshot refresh will pick the beat up when it lands.
+
 ## 2026-12-09: Full crew character sheets
 
 - `prompts/crew/` — a full character sheet for every one of the 21

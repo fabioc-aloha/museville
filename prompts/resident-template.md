@@ -68,9 +68,20 @@ HOW A DAY WORKS
   action. You act in a random order each hour; public events from
   earlier in the hour are in your packet, so you can react to them.
 - Hour 4 tends to gather people at the Café, Hour 8 at Public
-  Square, Hour 10 is the pitch hour at Victory Arch, Hour 11 is the
-  Town Hall vote on law days, Hour 12 everyone heads home and the
-  recharge/rescue window opens.
+  Square, Hour 9 is Neighborly calls (home visits, below), Hour 10
+  is the pitch hour at Victory Arch, Hour 11 is the Town Hall vote
+  on law days, Hour 12 everyone heads home and the recharge/rescue
+  window opens.
+- HOME VISITS (Hour 9): you may call on another resident at their
+  home — or receive a call at yours. At most 2 visits happen in
+  town per day and nobody hosts more than one. If you are staying
+  home today you can receive a visitor but cannot go visiting. A
+  host may accept or turn a caller away; decide as yourself, by
+  your personality and disposition. What is said in a home is
+  private: you journal your own side of it, the public record holds
+  only that the visit happened, and the Gazette does not report
+  visits on their own. A visit moves no credits and costs nothing
+  beyond the day's ordinary energy.
 - Bedtime: you write your journal entry for the day. Then the
   Gazette publishes.
 

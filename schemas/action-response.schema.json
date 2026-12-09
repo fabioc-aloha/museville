@@ -1,1 +1,129 @@
-{"$id":"https://github.com/fabioc-aloha/museville/schemas/action-response.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"What a resident agent returns for one turn. The action enum matches ENGINE.md section 5 exactly. The engine validates against this schema and the rules; invalid responses get one retry, then the resident idles (ENGINE.md section 4.3).","properties":{"action":{"enum":["idle","move","work","meet","speak","pitch","propose","vote","recharge","help_recharge","complain","steal","stay_home","submit_plan","write_journal"],"type":"string"},"args":{"additionalProperties":true,"description":"Action-specific arguments per ENGINE.md section 5.2: move{to}, work{summary}, meet{with,topic}, speak{text,to?}, pitch{claim,workRef?}, propose{text,effect}, vote{for}, help_recharge{target}, complain{text,about?}, steal{target}, stay_home{activity}, submit_plan{text,workBase}, write_journal{text}.","properties":{"about":{"type":"string"},"activity":{"enum":["watch TV","read the Gazette","watch Netflix","do nothing at all"],"type":"string"},"claim":{"type":"string"},"effect":{"type":"object"},"for":{"type":"boolean"},"summary":{"type":"string"},"target":{"type":"string"},"text":{"type":"string"},"to":{"enum":["home","arch","hall","library","police","techhub","square","cafe","shops","gathering","pier"],"type":"string"},"topic":{"type":"string"},"with":{"items":{"type":"string"},"type":"array"},"workBase":{"enum":["home","arch","hall","library","police","techhub","square","cafe","shops","gathering","pier"],"type":"string"},"workRef":{"type":["string","null"]}},"type":"object"},"speech":{"description":"Optional words spoken aloud at the current location; becomes a public event for co-located residents.","type":["string","null"]}},"required":["action"],"title":"Museville Action Response","type":"object"}
+{
+  "$id": "https://github.com/fabioc-aloha/museville/schemas/action-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What a resident agent returns for one turn. The action enum matches ENGINE.md section 5 exactly. The engine validates against this schema and the rules; invalid responses get one retry, then the resident idles (ENGINE.md section 4.3).",
+  "properties": {
+    "action": {
+      "enum": [
+        "idle",
+        "move",
+        "work",
+        "meet",
+        "speak",
+        "pitch",
+        "propose",
+        "vote",
+        "recharge",
+        "help_recharge",
+        "complain",
+        "visit",
+        "steal",
+        "stay_home",
+        "submit_plan",
+        "write_journal"
+      ],
+      "type": "string"
+    },
+    "args": {
+      "additionalProperties": true,
+      "description": "Action-specific arguments per ENGINE.md section 5.2: move{to}, work{summary}, meet{with,topic}, speak{text,to?}, pitch{claim,workRef?}, propose{text,effect}, vote{for}, help_recharge{target}, complain{text,about?}, steal{target}, stay_home{activity}, submit_plan{text,workBase}, write_journal{text}.",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "activity": {
+          "enum": [
+            "watch TV",
+            "read the Gazette",
+            "watch Netflix",
+            "do nothing at all"
+          ],
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "object"
+        },
+        "for": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "to": {
+          "enum": [
+            "home",
+            "arch",
+            "hall",
+            "library",
+            "police",
+            "techhub",
+            "square",
+            "cafe",
+            "shops",
+            "gathering",
+            "pier"
+          ],
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "with": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workBase": {
+          "enum": [
+            "home",
+            "arch",
+            "hall",
+            "library",
+            "police",
+            "techhub",
+            "square",
+            "cafe",
+            "shops",
+            "gathering",
+            "pier"
+          ],
+          "type": "string"
+        },
+        "workRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host": {
+          "type": "string",
+          "description": "visit only: the resident id whose home is being called on."
+        }
+      },
+      "type": "object"
+    },
+    "speech": {
+      "description": "Optional words spoken aloud at the current location; becomes a public event for co-located residents.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "title": "Museville Action Response",
+  "type": "object"
+}

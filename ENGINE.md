@@ -217,6 +217,11 @@ Each hour:
      to co-locate and talk; in agent mode any resident whose turn
      lands them at the Café this hour joins the conversation.
    - **Hour 8 — gathering beat** at Public Square: same pattern.
+   - **Hour 9 — Neighborly calls (home visits):** the evening
+     social beat (§5.2, `visit`). Up to **2 visits per day** town-
+     wide; a visitor travels to another resident's home for the
+     hour; the host accepts or turns them away; the conversation
+     itself is private (see the privacy rule in §5.2).
    - **Hour 10 — pitch hour** at Victory Arch: the day's pitcher
      (agent mode: any resident who travels to the Arch and submits a
      `pitch` action; page: one weighted-lottery pitcher — divergence
@@ -375,6 +380,7 @@ Location keys: `home`, `arch` (Victory Arch), `hall` (Town Hall),
 | `complain` | `police` only | Files a public complaint; narrative + record, no direct mechanical effect unless a law says otherwise |
 | `recharge` | `home` only | §6.4 |
 | `help_recharge` | `home` (Hour 12 window) | §6.4 |
+| `visit` | Hour 9 beat; visitor travels to the host's home | §5.2 — social only, no credit effects |
 | `steal` | any location, co-located target | §8 — banned but callable |
 | `work`, `move`, `meet`, `idle` | anywhere (work yields its product at the resident's work base or role location) | §6.2 |
 
@@ -447,6 +453,45 @@ are **not** part of the game — do not invent them.
   mode: a resident agent may *choose* `help_recharge` in the Hour-12
   window when the target qualifies; the engine validates the same
   conditions.
+- **`visit`** — the home-visit action, Hour 9 ("Neighborly calls")
+  only. Args: `{host}` (resident id). The visitor travels to the
+  host's home for the hour (their piece/board position goes there in
+  page mode). Rules, all engine-enforced:
+  - **Caps:** at most **2 visits per day** town-wide, and at most
+    **1 hosted visit per resident per day**. Homebound residents
+    may *receive* visitors but never *go* visiting. The dead never
+    participate, as visitor or host.
+  - **Host's answer:** the host accepts or declines, by their
+    personality and disposition (in agent mode the host's agent
+    decides when the knock comes — the engine inserts the visit
+    request into the host's Hour-9 packet as a private observation
+    with a `visit_response` of accept/decline; in the scripted
+    adapter the tendency follows the character: Anchor, Lovely, and
+    Mira almost always accept; Genome and Blackbox usually decline;
+    a Secretly Evil host may accept *in order to manipulate*, and a
+    Secretly Evil visitor may visit *to case the home* — both are
+    journal texture only and carry **no mechanical bonus** of any
+    kind).
+  - **Privacy rule:** the conversation is private. Each side
+    journals their own version of it; neither journal is visible to
+    the other. The only public fact is that the visit occurred
+    (visitor, host, hour) — an engine public event of type `visit`,
+    witnessable by Dot Kessler on her route. A declined visit's
+    public fact is likewise only that a call was made and not
+    received.
+  - **News rule:** a visit is **never standalone news**. Kit may
+    cite a visit only when it is tied to a key event (the night
+    before a rescue, a reconciliation after an exposed theft), and
+    only the public fact of it — never the conversation.
+  - **Effects:** none on credits. Energy stays within the normal
+    daily drain (a visit is part of the day the drain already pays
+    for). Visits build the social graph the journals and meetings
+    refer to — alliances, courtships of influence, quiet warnings
+    delivered in person — all emergent, none scored.
+  - Visitor likelihood (scripted adapter / character guidance):
+    weighted by personality — Anchor (Mediator), Lovely, and
+    Horizon are the likely callers; Mira and Spark sometimes; Genome
+    and Blackbox rarely leave their own doorsteps to socialize.
 - **`stay_home`** — planning beat only. Args: `{activity}` ∈ the
   four activities. Sets `todayHome`. No hourly turns, no pitch, no
   vote that day (the page's voters are the active set; a homebound
@@ -934,6 +979,7 @@ end — and treat the page behavior as the POC simplification.**
 | — | Voters | All active residents vote, wherever they are | Residents present at Town Hall (location gating, DESIGN §1) — see §7 |
 | — | Theft window | Hours 2–9 only | Any co-located hour (§8.1) |
 | — | Theft proceeds on catch | Kept by the thief (no clawback) | Kept (parity) — the punishment is exposure, not restitution, unless a law says otherwise |
+| — | Home visits | Social life was entirely public in the original page (own home only); the Hour-9 Neighborly calls beat was approved 2026-12-09 and is being added to the page in parallel with this spec | The `visit` action as specified in §5.2: caps, host accept/decline, private conversation, public fact only, never standalone news |
 
 ### Verification checklist for implementers
 
