@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-09: Game snapshot refreshed — crew personalities, home visits, burglary
+
+- The shipped page (`index.html`) now matches the spec: deepened
+  crew personalities with per-person quote voices (each crew member's
+  Gazette quotes are generated in their own voice, focused on what
+  they characteristically notice), Hour 9 home visits ("Neighborly
+  calls" — residents visit each other's homes, hosts accept or turn
+  visitors away by personality and disposition), and the burglary +
+  Police Station complaint flow (an evil resident may burgle an
+  empty home; the owner discovers it, may file a complaint, and it
+  becomes Gazette news). This closes the spec-ahead-of-page gap
+  noted in the previous entry: the page is no longer behind
+  ENGINE.md on these three systems.
+
 ## 2026-12-09: Burglary, discovery, and the complaint flow
 
 - ENGINE.md §8.4 (new): the third covert act. A secretly evil

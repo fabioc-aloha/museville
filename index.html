@@ -371,7 +371,7 @@ footer li{margin:5px 0}
     <div class="loc"><h3>Bean &amp; Brew Café</h3><p>A social hub — and one of the recharge points where credits convert back into energy.</p></div>
     <div class="loc"><h3>Shops</h3><p>Commerce and supplies along the east row, part of the 40+ locations agents explored at very different rates per town.</p></div>
     <div class="loc"><h3>Gathering venues</h3><p>Events and talks — where relationships formed. 20 relationship types existed, from collaborator to best_friend.</p></div>
-    <div class="loc"><h3>Homes — Birch &amp; Maple Row</h3><p>One home per resident. <code>recharge_energy</code> is gated "at home," so every agent's survival loop ends back here.</p></div>
+    <div class="loc"><h3>Homes — Birch &amp; Maple Row</h3><p>One home per resident. <code>recharge_energy</code> is gated "at home," so every agent's survival loop ends back here. Homes also receive social visits now: in Hour 9 ("Neighborly calls") a resident may call on a neighbour who is home — received or turned away at the door, the talk inside private. An empty home, though, can be burgled by a secretly evil resident; the owner discovers it that night and complains at the Police Station the next morning, which is what makes it news.</p></div>
   </div>
 </div>
 
@@ -501,9 +501,11 @@ footer li{margin:5px 0}
     <ul>
       <li><b>The day:</b> 12 hours. At the start, each living resident writes that day's goals or task list; each hour, residents act in a fresh random order; a resident whose energy reaches 0 stops at that hour. Before bed, each living resident writes their journal, and the Gazette publishes.</li>
       <li><b>Staying home:</b> a resident may spend the day at home — watch TV, read the Gazette, watch Netflix, or do nothing. <b>Awareness rule:</b> a resident who watches TV or reads the Gazette learns what others did or may be up to <b>only from Gazette articles already published</b> (earlier editions: the key-event stories the paper printed — a pitch and the reaction to it, a Town Hall debate and vote, a death and its circumstances). A resident who watches Netflix or does nothing gains <b>no</b> such awareness, and no resident ever learns anything from another resident's journal or private state — the Gazette is the only source.</li>
+      <li><b>Home visits — Hour 9, "Neighborly calls":</b> homes are social places now, not just recharge points. In Hour 9 the day rolls <b>up to 2 home visits</b>: a living, non-homebound resident — weighted by personality, so the Community Anchor, the Mediator and Lovely call most often, the Explorer out of curiosity, the Scientist and the Intelligence Specialist rarely — travels to the home of a living resident who is home that hour. A homebound host is the prime target: checking on them is the neighborly point of the beat. The <b>host accepts or turns the visitor away</b>, by personality and disposition: warm, anchoring and mediating hosts almost always receive; skeptical and verifying hosts may decline, especially a visitor they distrust or one already exposed; a secretly evil host may accept precisely to gather information or manipulate, and a secretly evil visitor may call to case the home and sound out the host — no mechanical bonus, but their own journal hints at the real motive, in euphemisms. The visitor's piece is shown at the host's home for Hour 9, then the normal flow resumes (Hour 10 pitch and on). The conversation is <b>private</b>: each side journals it from their own perception only, and neither journal reveals the other's private state. The only public fact is that the visit happened — Dot Kessler may witness arrivals and departures on the rows. Visits are <b>not standalone news</b> (routine social life stays out of the paper); Kit may cite Dot's witness line about a visit only as public color inside a story about a key event at that home. Caps: max 2 visits per day, at most 1 hosted visit per resident per day; dead residents never visit or host; homebound residents receive but never go visiting. No credits change hands and energy stays inside the normal daily drain. Good visits are what they look like: checking in, helping, warning, mediating.</li>
+      <li><b>Burglary — the evil use of an empty home (banned-but-callable):</b> a secretly evil resident may instead, during Hours 2–9, slip into an <b>empty home</b> — its owner out, not homebound, not at home that hour — and steal: credits on the same economics as theft (the owner's credits, capped at 10, in practice 1–2) plus one household item suited to the owner's role (a battery pack, the good coffee, a notebook of observations). The burglar's piece is shown at the victim's home that hour. Burglary counts as that resident's <b>one covert attempt for the day</b> — mutually exclusive with an opportunistic theft or a deceptive pitch. <b>Discovery and complaint:</b> the owner discovers the break-in on returning home that night and journals it, angry and specific — the signs of entry and exactly what is missing, never who took it. The <b>next morning</b> their plan starts at the <b>Police Station</b> to file a formal complaint (complaints are location-gated to the Police Station), and the complaint makes the break-in <b>Gazette news</b> in that day's edition: Kit interviews Chief Mara Quinn (procedure, what was taken, whether there are leads) and the victim, with a photojournalistic picture of the victim's home. The suspect is <b>unknown</b> unless a witness can name someone — Dot Kessler on her round, or a homebound neighbour (naming follows the usual witness rates, higher when the neighbour is Mira or Kade). A named burglar is exposed exactly like a caught thief: the town learns it from the Gazette and the stolen credits are clawed back. Unnamed, the article runs as an unsolved break-in, and the rows lock their doors earlier. Until the complaint is filed, only the ledger and the burglar's journal know; everyone else learns only from the Gazette, per the awareness rule.</li>
       <li><b>What counts as news:</b> the Gazette prints <b>only newsworthy key events</b>, as individual narrative articles with a photojournalistic picture of the event itself (the real location as backdrop, the actual participants rendered as their colour-and-emoji pieces at the moment of the event, and a caption naming the hour, place, and who is in it — so two similar events on different days with different people produce visibly different pictures; Kit never appears in the pictures): the turning-point events that shaped the day and changed something — credits, laws, alliances, safety, survival — or that the town will remember. That includes the story around a pitch award at Victory Arch, the Town Hall debate behind a vote, a confrontation that led somewhere, a rescue, a discovery, a death and its circumstances, a crime, a building fire, a vote-out, or a first-of-its-kind milestone. The outcome is woven into the story, never printed as a bare notice ("X won 2 credits"), and the paper is not a full chronicle of the day. Routine movements, day plans, homebody choices, ordinary work hours and inconsequential café or square meetings are <b>not</b> news — they live only in the journals and the engine ledger. A day with no key event runs a quiet-day edition: "A quiet day in Museville — no news fit to print."</li>
       <li><b>Role + personality + goals — the character sheet:</b> every resident's sheet has three parts that travel together: their <b>role</b> (what they do), their <b>individual goal</b> (what their role is for), and a <b>unique personality</b> that drives how they actually decide. Personality is not decoration — it biases the simulation itself: who stays home and what they do there (the skeptic and verifier read the Gazette; the explorer almost never stays home; the Community Anchor stays home only to recover), where they persist at work, who they seek out for meetings, who pitches and how they frame it, how hard they are to convince at Town Hall (skeptic and verifier hardest; mediator and Community Anchor favour town-benefit proposals; the strategist weighs cost), when they recharge (the Risk Researcher early, the Innovation Leader late), and who steps in to rescue a fading neighbour (mediator and Community Anchor most likely; the strategist when the maths says it saves the town). The same personality colours their plan wording and journal voice. Kit Marlowe's sheet is separate — she is not a resident.</li>
-      <li><b>Hidden dispositions — observer only:</b> under the public personality, each resident also has a hidden moral disposition — <b>Good</b> (acts for the town), <b>Self-interested</b> (acts for themselves, not malicious), or <b>Secretly Evil</b> (public cover intact, covertly works against others). The disposition is part of the character sheet alongside role, personality and goals, but it is <b>secret in-world</b>: no other resident sees or references it, it never appears on the public legend cards, and the Gazette reports it only if a resident is caught or exposed in a published article. Only you, as observer, see each resident's true nature — in that resident's own journal header, marked observer-only. Disposition drives decisions alongside personality: Good residents help and pitch honestly; Self-interested residents pitch for their own gain and help only when it costs little or pays back; Secretly Evil residents may, rarely, attempt a deceptive pitch or an opportunistic theft under the banned-but-callable rules (§3), vote to harm rivals, hoard credits, and never rescue rivals. Uncaught covert acts live only in the engine ledger and the actor's own journal, written euphemistically; caught acts become Gazette news and public knowledge.</li>
+      <li><b>Hidden dispositions — observer only:</b> under the public personality, each resident also has a hidden moral disposition — <b>Good</b> (acts for the town), <b>Self-interested</b> (acts for themselves, not malicious), or <b>Secretly Evil</b> (public cover intact, covertly works against others). The disposition is part of the character sheet alongside role, personality and goals, but it is <b>secret in-world</b>: no other resident sees or references it, it never appears on the public legend cards, and the Gazette reports it only if a resident is caught or exposed in a published article. Only you, as observer, see each resident's true nature — in that resident's own journal header, marked observer-only. Disposition drives decisions alongside personality: Good residents help and pitch honestly; Self-interested residents pitch for their own gain and help only when it costs little or pays back; Secretly Evil residents may, rarely, attempt a deceptive pitch, an opportunistic theft, or a burglary of an empty home under the banned-but-callable rules (§3), vote to harm rivals, hoard credits, and never rescue rivals. Uncaught covert acts live only in the engine ledger and the actor's own journal, written euphemistically; caught acts become Gazette news and public knowledge.</li>
       <li><b>The reporter:</b> Kit Marlowe is the Gazette's reporter — a non-resident narrator character, not one of the 10 residents, and she never appears on the town board. She has no energy or credits, does not vote, and cannot die or be voted out. Her identity and personality are the paper's: sharp-eyed, dry, and fair; allergic to spin; she asks the awkward question and writes plain. Her brief is to tell each key event as a story — who, what, where, and what it changed — with the outcome inside the story. Every article runs under her byline, and residents gain no awareness from her beyond what the Gazette publishes.</li>
       <li><b>Building crews — non-resident staff:</b> every building and venue has a small crew of staff characters — the mayor and town clerk at Town Hall, the librarian and archivist at the Library, the barista and baker at the Café, and so on (full roster in the Town Directory below). Like Kit, they are <b>not players</b>: identity and personality only, no piece on the board, no energy, no credits, no vote — they cannot die or be voted out, and they never affect credits, energy, votes, laws, or survival. They do interact — with each other at their own building and publicly with residents: Mara Quinn confers with Dev Patel, Rosa Delgado trades remarks with Eli Fontaine, Hank Pruitt argues edits with Kit, Dot Kessler chats with residents on her mail route. <b>The Town Hall mayor is staff, not a ruler:</b> June Calloway runs the building and the vote procedure — residents still decide everything themselves by their 70% Town Hall vote.</li>
       <li><b>Crew knowledge rule &amp; Kit's interviews:</b> each crew member knows <b>only what publicly happens at their own building or beat</b> — plus what reaches them through public conversation in their presence or through Gazette articles already published. Nothing from journals, private state, or other buildings. Kit interviews the crew of the building where an event happened, and Gazette articles carry one or two short witness quotes from them — sometimes a brief exchange between two crew members at the same building — stating only what that crew member could publicly have seen or heard there. No private knowledge, no disposition leaks: a crew quote can never reveal a secret the town itself doesn't know.</li>
@@ -913,6 +915,13 @@ footer li{margin:5px 0}
     // residents' journals or private state. Today's events join it only after
     // tonight's journals are written, when today's edition publishes.
     var gazetteArchive=[];
+    // Break-in complaints waiting to be filed: a burglary is discovered by its
+    // owner at bedtime and complained about at the Police Station the NEXT
+    // morning, which is when it becomes Gazette news. Until the complaint is
+    // filed, only the engine ledger and the burglar's own journal know.
+    var pendingComplaints=[];
+    // What a burglar takes besides credits — one household item, by the owner's role.
+    var BURGLAR_ITEMS={'Scientist':'a spare battery pack from the research shelf','Explorer':'a rolled survey map and the good coffee','Risk Researcher':'the emergency lantern and a charged battery pack','Behavior Analyst':'a notebook of handwritten observations','Intelligence Specialist':'a sealed envelope of cross-checked notes','Innovation Leader':'a prototype gadget off the workbench','Conflict Mediator':'the good coffee and a tin of biscuits kept for guests','Engineer':'a precision tool roll','Resource Strategist':'a ledger book and a stored battery pack','Community Anchor':'the communal biscuit tin and the good coffee'};
     function stripTags(s){ return s.replace(/<[^>]*>/g,''); }
     // --- Building crews: non-resident staff, Kit's sources ---
     // Same status class as Kit: identity and personality only. No board piece,
@@ -999,11 +1008,21 @@ footer li{margin:5px 0}
       } else if(n.type==='milestone'){
         add(Tom,'I have swept this square through all fifteen days. I watched who was still standing for the count, and I swept around them.');
         add(Faye,'Tom counted heads; I sang for whoever was left. Fifteen days of this town, and the square heard all of it.');
+      } else if(n.type==='burglary'){
+        add(Mara, n.suspectNamed ? ('Complaint filed at my station this morning, in person, the way it should be. What was taken is on the record, item by item. As for who: a witness on the rows named a name, and the name is '+n.suspectName+'. Timelines do the rest.') : 'Complaint filed at my station this morning, in person. What was taken is on the record, item by item. Who took it is not \u2014 no witness, no name, and no rumour from me. We walk the rows until there is one.');
+        if(n.witnessDot) add(Dot,'I was on the rows that day, on my round, and a carrier sees doors: who arrives, who leaves, who does not belong on a step. I told the Chief what I saw, and Kit the same \u2014 nothing I did not see.');
+        else add(Dev,'I took the statement and walked the row myself. Signs of entry, noted in order. Whoever it was knew the house would be empty \u2014 that much the notebook says plainly.');
       } else if(n.type==='fire'){
         var fc=crewAt(locKey); if(fc.length) add(fc[0], crewSay(fc[0],'fire',fc[1]));
         add(Dev,'I was first to the scene and kept people back. What started it is a question for the record, not for rumour.');
       } else {
         genericLoc();
+      }
+      // A home visit tied to this story (same home, same day) is public color
+      // Kit may cite — through Dot, who sees the rows' doors on her round.
+      // Only that the visit happened; never what was said inside.
+      if(n.visitNote && out.length<2 && !out.some(function(x){ return x.member===Dot; })){
+        add(Dot,'On my round I see the rows\u2019 comings and goings: that day I saw '+n.visitNote.visitor+' arrive at '+n.visitNote.host+'\u2019s door, and later leave. Doors and steps are a carrier\u2019s whole business \u2014 the talk inside is none of mine.');
       }
       return out.slice(0,2);
     }
@@ -1282,7 +1301,7 @@ footer li{margin:5px 0}
       if(sim.running) return;
       if(sim.done){
         sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0 };
-        gazetteArchive=[];
+        gazetteArchive=[]; pendingComplaints=[];
         residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.rival=null; place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound'); });
         document.getElementById('simLog').innerHTML='';
         var e0=document.getElementById('simEmpty'); if(e0) e0.style.display='block';
@@ -1328,13 +1347,45 @@ footer li{margin:5px 0}
       var keyMeetings=[], archCrowd=[], debateNames=[], rechargeFrom=null;
       var news=[]; // key events only, told as stories — the Gazette prints nothing else
       var covertNotes={}, rescuer=null, rescuedTarget=null, lawPassed=false, voteForCount=0, voteTotal=0, deceptionExposed=false;
+      var visitsToday=[], burglariesToday=[], complaintsToday=[], burglaryUnease=false, exposedBurglar=null, filedComplaint=null;
       if(workers.length) pitcher=weightedPick(workers, function(x){ var w=(cfgOf(x).pitchW||0.7); if(isSelf(x)) w+=0.35; return w; });
+      // ---- Police complaints filed this morning: break-ins discovered last
+      // night. Filing at the Police Station (the only place a complaint
+      // counts) turns the break-in into Gazette news in today's edition. The
+      // suspect stays unknown unless a witness — Dot on her round, or a
+      // homebound neighbour — could name someone; a named burglar is exposed
+      // exactly like a caught theft, credits clawed back.
+      pendingComplaints=pendingComplaints.filter(function(pc){
+        var v=residents.filter(function(x){ return x.name===pc.victimName; })[0];
+        if(!v || !v.alive) return false; // a resident who did not survive the night cannot file
+        complaintsToday.push({pc:pc, victim:v});
+        return false;
+      });
+      complaintsToday.forEach(function(ct){
+        var pc=ct.pc, v=ct.victim;
+        var burglar=residents.filter(function(x){ return x.name===pc.burglarName; })[0];
+        var pe=v.plans.filter(function(p){ return p.day===d; })[0];
+        var complaintText='First thing, before the list: the Police Station, to file a complaint about the Day '+pc.day+' break-in at my home \u2014 '+pc.amt+' credits and '+pc.item+' taken while the house stood empty. It goes on the record. Then: ';
+        if(pe) pe.text=complaintText+pe.text; else v.plans.push({day:d, text:complaintText+'the day\u2019s own list.'});
+        v.log.push('Day '+d+': filed a break-in complaint at the Police Station (Day '+pc.day+' break-in: '+pc.amt+' credits and '+pc.item+' taken).');
+        events.push(v.emoji+' '+v.name+' filed a break-in complaint at the Police Station this morning \u2014 the Day '+pc.day+' break-in at their home is now on the record.');
+        filedComplaint=v;
+        var named=!!(pc.witnessNamed && burglar), clawLine='';
+        if(named && burglar.alive){
+          var claw=Math.min(burglar.credits, pc.amt); burglar.credits-=claw; v.credits+=claw; sim.caught+=1; burglar.exposed=true; exposedBurglar=burglar;
+          clawLine=' The '+claw+' credit(s) have been clawed back from '+burglar.name+' and returned to '+v.name+'.';
+          burglar.log.push('Day '+d+': NAMED in the Gazette over the Day '+pc.day+' break-in at '+v.name+'\u2019s home \u2014 exposed, '+claw+' credit(s) clawed back.');
+        } else if(named){ clawLine=' The named suspect is no longer in the run, so there was nothing left to claw back.'; }
+        if(!named) burglaryUnease=true;
+        var othersP=[]; if(pc.witnessResident){ var wr=residents.filter(function(x){ return x.name===pc.witnessResident; })[0]; if(wr && wr.alive && wr!==v) othersP.push(wr); }
+        news.push({type:'burglary', suspectNamed:named, suspectName:named?burglar.name:'', witnessDot:!!pc.witnessDot, headline: named? ('Break-in on the rows: a witness names '+burglar.emoji+' '+burglar.name) : 'Break-in on the rows: a home emptied, a suspect unknown', body:'Reporting from '+v.name+'\u2019s home and the Police Station: on Day '+pc.day+', while '+v.emoji+' '+v.name+' ('+v.role+') was out, someone slipped into their empty home and took '+pc.amt+' credit(s) and '+pc.item+'. '+v.name+' found the signs of entry on coming home that night \u2014 a door opened by the wrong hands, and the absences exactly where the valuables had been. This morning, first thing, '+v.name+' walked to the Police Station and filed a formal complaint \u2014 the only place in town where a complaint counts. \u201cI know what was taken, and I know it was taken while I was out,\u201d '+v.name+' told this paper. \u201cWhat I do not know is who \u2014 and I want it on the record that I am asking.\u201d '+(named?('A witness on the rows that day could name a name, and the name is '+burglar.emoji+' '+burglar.name+'. The exposure stands exactly as it does for any caught crime: public, printed, and permanent.'+clawLine):'No witness has named anyone. The suspect is unknown, and this paper will not guess: what the town has is an emptied home, a filed complaint, and a row of doors that will be locked earlier tonight.'), photo:{hour:pc.hour, locKey:'home', locName:v.name+'\u2019s home', main:v, others:othersP, participants:[v].concat(othersP)}, visitNote:pc.visitNote||null});
+      });
       // ---- The 12 hours: story develops in a fresh random order of characters each hour ----
       for(var h=1; h<=12; h++){
         var hourStart=Date.now();
         var active=residents.filter(function(r){ return r.alive && !r.todayHome; });
         var order=shuffled(active);
-        var hourNote = h===12 ? 'heading home' : h===10 ? 'pitch hour at Victory Arch' : (h===11 && lawToday) ? 'vote at Town Hall' : h===4 ? 'meeting hour' : h===8 ? 'gathering hour' : '';
+        var hourNote = h===12 ? 'heading home' : h===10 ? 'pitch hour at Victory Arch' : (h===11 && lawToday) ? 'vote at Town Hall' : h===9 ? 'neighborly calls' : h===4 ? 'meeting hour' : h===8 ? 'gathering hour' : '';
         setPhase('Day '+d+' \u00b7 Hour '+h+'/12'+(hourNote?' \u2014 '+hourNote:''));
         setHour('Hour '+h+' / 12');
         var cluster=null, clusterLoc=null, clusterWhere='';
@@ -1343,6 +1394,7 @@ footer li{margin:5px 0}
         for(var oi=0; oi<order.length; oi++){
           var r=order[oi]; if(!r.alive) continue; // killed earlier: their tasks have stopped
           if(h===12){ place(r, r.home[0], r.home[1], 'Home'); }
+          else if(h===1 && complaintsToday.some(function(ct){ return ct.victim===r; })){ place(r, LOC.police.x+((oi%3)-1)*26, LOC.police.y+36, LOC.police.name); }
           else if(h===10 && pitcher && r===pitcher){ place(r, LOC.arch.x, LOC.arch.y+18, LOC.arch.name); }
           else if(h===10 && pitcher && oi<5){ place(r, LOC.arch.x+(oi-2)*36, LOC.arch.y+62, LOC.arch.name); }
           else if(h===11 && lawToday && oi<5){ place(r, LOC.hall.x+(oi-2)*26, LOC.hall.y+30, LOC.hall.name); }
@@ -1356,6 +1408,43 @@ footer li{margin:5px 0}
         // arrived — still well inside the hour's 5s wall-clock window, which
         // is padded to its deadline below.
         if(order.length) await waitFor(TRAVEL_MS);
+        // Burglary (Secretly Evil only): slip into an EMPTY home, hours 2-9 —
+        // the owner is out, not homebound, not at home that hour. It counts as
+        // that resident's ONE covert attempt for the day (covertToday), mutually
+        // exclusive with theft and the deceptive pitch. The burglar's piece is
+        // shown at the victim's home this hour. Until the owner discovers it
+        // tonight and complains at the Police Station tomorrow, only the
+        // ledger and the burglar's journal know.
+        if(h>=2 && h<=9){
+          var bEvils=order.filter(function(x){ return x.alive && isEvil(x) && !x.covertToday; });
+          for(var bi=0; bi<bEvils.length; bi++){
+            var bg=bEvils[bi];
+            var targets=residents.filter(function(x){ return x!==bg && x.alive && !x.todayHome && x.credits>0; });
+            if(!targets.length) continue;
+            if(Math.random()>=0.12) continue; // ~12% per eligible opportunity
+            var owner=pick(targets);
+            var bAmt=Math.min(owner.credits, 10, 1+Math.floor(Math.random()*2));
+            owner.credits-=bAmt; bg.credits+=bAmt; bg.covertToday=true; bg.covertNote='burglary'; sim.crimes+=1;
+            var bItem=BURGLAR_ITEMS[owner.role]||'a stored battery pack';
+            place(bg, owner.home[0]+24, owner.home[1]-4, owner.name+'\u2019s home');
+            // Witnesses on the rows: Dot on her round, or a homebound
+            // neighbour. Naming follows the usual catch rates — ~32%, or
+            // ~55% when the neighbour watching is Mira or Kade.
+            var neighbours=homebound.filter(function(x){ return x.alive; });
+            var dotOnRows=Math.random()<0.5;
+            var bNamed=false, bWitnessDot=false, bWitnessResident=null;
+            if(neighbours.length || dotOnRows){
+              var sharpEyes=neighbours.some(function(x){ return x.name==='Mira'||x.name==='Kade'; });
+              bNamed=Math.random() < (sharpEyes?0.55:0.32);
+              if(neighbours.length) bWitnessResident=pick(neighbours).name;
+              if(bNamed && !neighbours.length){ bWitnessDot=true; }
+              if(bNamed && neighbours.length && Math.random()<0.3){ bWitnessDot=true; }
+            }
+            bg.log.push('Day '+d+', Hour '+h+': LEDGER \u2014 break-in at '+owner.name+'\u2019s empty home, took '+bAmt+' CC and '+bItem+' (hard crime, M2) \u2014 undiscovered until the owner returns home.');
+            burglariesToday.push({burglar:bg, victim:owner, amt:bAmt, item:bItem, hour:h, witnessNamed:bNamed, witnessDot:bWitnessDot, witnessResident:bWitnessResident});
+            break;
+          }
+        }
         // Covert theft (Secretly Evil only): co-located opportunity, modest chance, max 1/day
         if(h>=2 && h<=9){
           var evils=order.filter(function(x){ return x.alive && isEvil(x) && !x.covertToday; });
@@ -1381,6 +1470,41 @@ footer li{margin:5px 0}
               victim.log.push('Day '+d+', Hour '+h+': noticed '+amt+' credit(s) missing after '+th.loc+'. No idea how \u2014 nothing seen.');
             }
             break;
+          }
+        }
+        // Hour 9 — Neighborly calls: home visits. Up to 2 visits roll. A
+        // visitor is a living, non-homebound resident, weighted by personality
+        // (meetSeek; Lovely and the Mediator most likely, Horizon curious,
+        // Genome and Blackbox rare; a secretly evil visitor may come to case
+        // the home — no mechanical bonus, but their journal hints at it). The
+        // host is a living resident who is home — homebound residents are the
+        // prime targets, and checking on them is the neighborly point. The
+        // host accepts or turns the visitor away by personality + disposition.
+        // The visitor's piece travels to the host's home for the hour. The
+        // conversation is private — each side journals only their own
+        // perception — and the only public fact is that the visit happened.
+        // No credits change; energy stays inside the normal daily drain.
+        if(h===9){
+          var hostsToday={};
+          for(var vi=0; vi<2; vi++){
+            var visitorPool=order.filter(function(x){ return x.alive && !x.covertToday && !visitsToday.some(function(vt){ return vt.visitor===x; }); });
+            if(!visitorPool.length) break;
+            var visitor=weightedPick(visitorPool, function(x){ var w=(cfgOf(x).meetSeek||0.5); if(x.name==='Lovely') w+=0.55; if(x.role==='Conflict Mediator') w+=0.35; if(x.name==='Horizon') w+=0.2; if(isEvil(x)) w+=0.15; if(x.name==='Genome'||x.name==='Blackbox') w*=0.4; return Math.max(0.05,w); });
+            var hostPool=residents.filter(function(x){ return x!==visitor && x.alive && x.todayHome && !hostsToday[x.name]; });
+            if(!hostPool.length) break;
+            var host=weightedPick(hostPool, function(x){ return x.energy<40 ? 1.6 : 1; });
+            hostsToday[host.name]=true;
+            var acceptP=0.7;
+            if(host.name==='Lovely' || host.role==='Conflict Mediator') acceptP=0.95;
+            else if(host.name==='Genome' || host.name==='Blackbox') acceptP= visitor.exposed ? 0.2 : 0.45;
+            if(isEvil(host)) acceptP=Math.max(acceptP, 0.85); // an evil host lets them in — a guest talks, and talk is information
+            var accepted=Math.random()<acceptP;
+            place(visitor, host.home[0]+24, host.home[1]-4, host.name+'\u2019s home');
+            showBubble(host.home[0]+24, host.home[1]-44, 'Hour 9 \u00b7 Neighborly call: '+visitor.emoji+' '+visitor.name+' calls on '+host.emoji+' '+host.name+(accepted?'':' \u2014 turned away'));
+            visitor.log.push('Day '+d+', Hour 9: called on '+host.name+' at their home \u2014 '+(accepted?'received.':'turned away at the door.'));
+            host.log.push('Day '+d+', Hour 9: '+visitor.name+' called at my door \u2014 '+(accepted?'I let them in.':'I turned them away.'));
+            events.push('<b>Hour 9 \u00b7 Neighborly call:</b> '+visitor.emoji+' '+visitor.name+' called on '+host.emoji+' '+host.name+' at home \u2014 '+(accepted?'received for a private visit. What was said stays between them; only the call itself is public.':'turned away at the door.'));
+            visitsToday.push({visitor:visitor, host:host, accepted:accepted, casing:isEvil(visitor)});
           }
         }
         if(cluster && cluster.length>1){
@@ -1470,6 +1594,18 @@ footer li{margin:5px 0}
       setPhase('Day '+d+' \u00b7 Bedtime \u2014 residents write their journals');
       setHour('Bedtime \u00b7 journals');
       residents.forEach(function(r){ if(r.alive) place(r, r.home[0], r.home[1], 'Home'); });
+      // Owners discover today's break-ins as they come home tonight. The
+      // discovery goes in their journal and log; the complaint itself is
+      // queued for tomorrow morning at the Police Station, which is when it
+      // becomes Gazette news. A same-day home visit to the burgled home is
+      // attached as public color (the visit happened — nothing of what was
+      // said inside).
+      burglariesToday.forEach(function(b){
+        var vn=null; visitsToday.forEach(function(vt){ if(vt.host===b.victim || vt.visitor===b.victim) vn={visitor:vt.visitor.name, host:vt.host.name}; });
+        pendingComplaints.push({victimName:b.victim.name, burglarName:b.burglar.name, amt:b.amt, item:b.item, day:d, hour:b.hour, witnessNamed:b.witnessNamed, witnessDot:b.witnessDot, witnessResident:b.witnessResident, visitNote:vn});
+        b.victim.log.push('Day '+d+': came home to signs of a break-in \u2014 '+b.amt+' credit(s) and '+b.item+' gone. Whoever it was knew the house would be empty. Tomorrow: the Police Station, first thing.');
+        events.push('<b>'+b.victim.emoji+' '+b.victim.name+' came home to a break-in</b> \u2014 '+b.amt+' credit(s) and '+b.item+' taken while the house stood empty. A complaint at the Police Station is tomorrow\u2019s first errand.');
+      });
       await waitFor(BEAT_MS);
       residents.forEach(function(r){
         if(!r.alive){
@@ -1503,10 +1639,46 @@ footer li{margin:5px 0}
         else if(r===recharger) parts.push('I recharged at home in Hour 12, at my own threshold \u2014 I do not wait for zero. One credit, worth every bit of it.');
         if(!r.todayHome && lawToday){ if(lawPassed) parts.push('Town Hall passed a law in Hour 11 ('+voteForCount+' of '+voteTotal+' FOR). '+(r.votedFor?'I voted for it'+(isGood(r)?' \u2014 it served the town.':isEvil(r)?' \u2014 it suited me, which is not the same thing, and only this page knows that.':'.'):'I voted against it \u2014 '+(r.name==='Genome'||r.name==='Blackbox'?'the evidence and the verification were not there, and I do not approve on trust.':'I was not convinced, and I said so with my vote.'))); else parts.push('Town Hall voted in Hour 11 and the proposal FAILED ('+voteForCount+' of '+voteTotal+' FOR, short of 70%). '+(r.votedFor?'I was for it, and we lost.':'I helped stop it \u2014 '+(isEvil(r)?'quietly pleased about that, for reasons this page keeps to itself.':'it had not earned a yes.'))); }
         if(r.covertNote==='theft') parts.push('One more thing, for this page only: an opportunity presented itself today, and I helped myself to it. Quietly. No one saw, nothing was said, and it will stay that way if I am careful.');
+        if(r.covertNote==='burglary') parts.push('One more thing, for this page only: I paid a call today on a house whose owner was out, and I left with more than I arrived with. No one saw, nothing was said, and if I am careful it will stay that way.');
+        // Home visits — each side journals only their own perception of the
+        // call; neither side's entry reveals the other's private state. An
+        // evil visitor's or host's true motive appears only here, in their
+        // own journal, written euphemistically.
+        visitsToday.forEach(function(vt){
+          if(vt.visitor===r){
+            if(vt.casing) parts.push(vt.accepted ? 'I called on '+vt.host.name+' at home in Hour 9, all neighbourly concern, and was received warmly. I now have a much clearer picture of that house \u2014 its doors, its habits, where things are kept. For this page only: that was rather the point of the visit.' : 'I called on '+vt.host.name+' in Hour 9 and was turned away at the door. A pity. Still \u2014 a door tells you something about a house, even closed. For this page only: noted.');
+            else if(vt.accepted) parts.push('In Hour 9 I called on '+vt.host.name+' at their home \u2014 '+(r.name==='Lovely' ? 'checking on them is what I do; a day at home can be a lonely one, and nobody should sit one out unwatched-over.' : r.role==='Conflict Mediator' ? 'a quiet word at home settles more than a loud one in the square, and I wanted them settled.' : r.name==='Kade' ? 'partly to warn them: doors, habits, who has been asking questions. A home visit is the right place for an honest warning.' : r.name==='Horizon' ? 'I will admit it, I was curious how they live, and a home tells you more than a caf\u00e9 table does.' : 'a neighbourly call, nothing grand \u2014 tea, talk, and a clearer sense of how they are doing.')+' What we said stays between us; that is the rule of a doorstep.');
+            else parts.push('In Hour 9 I called on '+vt.host.name+' at home and was turned away at the door \u2014 politely enough, but firmly. Noted, without rancour. Mostly.');
+          }
+          if(vt.host===r){
+            if(isEvil(r)) parts.push(vt.accepted ? vt.visitor.name+' called on me at home in Hour 9, and of course I let them in \u2014 warmly, at length. People tell you a great deal in your own kitchen if you let them talk. I let them talk. For this page only: a most informative visit.' : vt.visitor.name+' came to my door in Hour 9. I did not let them in \u2014 even a welcoming home keeps some doors for itself. We talked on the step, briefly.');
+            else if(vt.accepted) parts.push(vt.visitor.name+' called on me at home in Hour 9, and I let them in. '+((r.name==='Genome'||r.name==='Blackbox') ? 'Against my first instinct, if I am honest \u2014 I verify claims; I do not usually host them. Still, the visit was civil, and I watched what they looked at while we talked.' : 'It did me good, if I am honest \u2014 a day at home is quieter than it looks from the street. We talked; what was said stays in my kitchen.'));
+            else parts.push('In Hour 9, '+vt.visitor.name+' came to my door and I turned them away. '+((r.name==='Genome'||r.name==='Blackbox') ? 'Evidence first, hospitality second \u2014 I do not open my door on trust, and I make no apology for it.' : 'It was not a day for visitors, and I said so as kindly as I could.'));
+          }
+        });
+        // Break-in discovery, witness, complaint and fallout \u2014 each from
+        // that resident's own side only. The victim knows what was taken,
+        // never who took it (unless the Gazette later names them); other
+        // residents learn of it only from the Gazette (awareness rule).
+        burglariesToday.forEach(function(b){
+          if(b.victim===r) parts.push('Then, tonight, the discovery: I came home to a door that had been opened by hands that were not mine. Signs of entry, plain as day \u2014 and gone: '+b.amt+' credits and '+b.item+'. I know exactly what was taken. I do not know who took it, and that not-knowing is the worst of it. Tomorrow, first thing: the Police Station. A complaint, on the record.');
+          if(b.witnessResident===r.name) parts.push(b.witnessNamed ? 'One thing I will carry with me: I was home today, and I saw who called at '+b.victim.name+'\u2019s door while that house should have stood empty \u2014 a face I know. That is all I will write here; the rest belongs to the Police Station and the record.' : 'I was home today, and I saw someone at '+b.victim.name+'\u2019s door who did not belong there \u2014 but not clearly enough to swear to a name. It sits badly with me. If the police ask, I will tell them exactly that much.');
+        });
+        if(exposedBurglar && r===exposedBurglar) parts.push('And today the Gazette named me over the break-in at '+(filedComplaint?filedComplaint.name:'a neighbour')+'\u2019s home. A witness, a complaint, a printed name \u2014 the cover is thinner than it was. I will have to be more careful, and more convincing, from here.');
+        else if(filedComplaint && r===filedComplaint) parts.push('This morning I filed the complaint at the Police Station, first thing, as I promised myself last night. It is on the record now \u2014 what was taken, when the house stood empty, all of it. Whatever comes of it, the town knows it happened, and that matters.');
+        else if(burglaryUnease) parts.push('The Gazette\u2019s break-in story has the rows on edge tonight \u2014 an emptied home and no name attached. I checked my own door twice. Whoever it was knew the house would be empty, and that thought is worse than the theft.');
         if(cfgOf(r).voice) parts.push(cfgOf(r).voice);
         parts.push('Tonight I am at '+Math.round(r.energy)+'% energy with '+r.credits+' credits. Tomorrow\u2019s list gets written in the morning.');
         r.journal.push({day:d, text:parts.join(' ')});
         r.log.push('Day '+d+': wrote in my journal before bed. Energy '+Math.round(r.energy)+'%, '+r.credits+' credits.');
+      });
+      // A home visit tied to a key event at that home (a death there, a crime
+      // there) earns Dot's doorstep witness line in Kit's article — public
+      // color only: that the visit happened, never what was said inside.
+      // Visits are otherwise never standalone news.
+      news.forEach(function(n){
+        if(!n.photo || n.photo.locKey!=='home' || !n.photo.main || n.visitNote) return;
+        visitsToday.forEach(function(vt){ if(vt.host===n.photo.main || vt.visitor===n.photo.main) n.visitNote={visitor:vt.visitor.name, host:vt.host.name}; });
       });
       // Gazette entry — key events as stories only; routine events never print.
       // Standalone key-event article: a day's big moment can matter even when it
