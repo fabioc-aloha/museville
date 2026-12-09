@@ -78,11 +78,37 @@ AGENTS.md     The operator guide for Muse: setup, the clean-room and
               independence rules, how a day runs, the agent roadmap.
 DESIGN.md     The full game design spec (rules, characters, information
               rules, Gazette editorial rules, roadmap).
+ENGINE.md     The back-end blueprint: state model, day loop, turn
+              protocol, action API, every number, parity checklist and
+              known divergences from the paper rules.
+BACKEND.md    The real-agent back end, honestly layered: what this
+              repo specifies, what Muse platform behavior it relies
+              on, and what stays a black box.
+CREW.md       The building crews: non-resident staff roster, their
+              knowledge rule, and Kit's interview mechanic.
+prompts/      Resident prompt template, one character sheet per
+              resident, and the Kit Marlowe reporter prompt.
+schemas/      JSON Schemas: town state, turn packet, action response,
+              journal entry, Gazette article.
+engine/       A dependency-free Node reference implementation of
+              ENGINE.md, with a scripted adapter and a smoke test
+              (node engine/smoke-test.mjs).
+scripts/      House tooling (banner generator; brand config in
+              .github/config/).
 CHANGELOG.md  What changed, version by version.
 assets/       README banner and the Museville mark.
 .github/      Banner brand config (colors, watermarks) for regenerating
               banners in the house style.
 ```
+
+## Source of truth
+
+The **Muse Space is the living source of the game page**; this repo
+is its replication snapshot. Page changes are made in the Space
+first and then re-snapshotted here (`index.html` is copied over,
+byte-checked, and noted in the CHANGELOG). Everything else in this
+repo — the specs, prompts, schemas, and the reference engine — is
+authored here and is the source for the agent back end.
 
 ## Current state and limitations
 
@@ -91,10 +117,14 @@ behavior is simulated client-side, state is held in memory only, and a
 browser refresh resets the run to Day 1. It does **not** yet dispatch
 real independent AI agents.
 
-The roadmap's next step is wiring the Run Day button to real isolated
-per-resident Muse agents, with engine-mediated actions and the
-journals and Gazette written back from their actual decisions, plus
-persisted run state. See DESIGN.md for the full spec and roadmap.
+The back end for doing exactly that is now fully specified in this
+repo: `ENGINE.md` (the blueprint), `BACKEND.md` (the Muse runtime
+layer, including what remains a black box), `prompts/` (resident and
+reporter prompts), `schemas/` (the contracts), and `engine/` (a
+working reference implementation whose smoke test runs full 15-day
+games with a scripted adapter). Wiring the operator's `decide`
+function to real isolated Muse subagents is the remaining step —
+the interface is defined in `engine/README.md`.
 
 ## License / access
 

@@ -69,17 +69,27 @@ is caught and the exposure is published. Full table in `DESIGN.md`.
 ## Roadmap (the real game)
 
 The current build simulates resident behavior inside the page. The
-intended next step, when your user asks for it:
+back end that replaces the simulation with real agents is fully
+specified in this repo — the **replication pack**:
 
-1. Wire the Run Day button to real independent Muse agents: one
-   isolated agent per resident, prompted with only the rules, their
-   role, goals, personality, and disposition, plus the public town
-   state and their own journal — nothing else.
-2. The engine mediates every action (location-gated, ledger-checked);
-   journals and the Gazette are written back from the agents' actual
-   decisions. Kit Marlowe becomes her own agent, fed only the day's
-   public newsworthy events.
-3. Persist run state so a refresh does not reset the town.
+- `ENGINE.md` — the blueprint: state model, day loop, turn protocol,
+  action API, all numbers, and the parity checklist of where the
+  page simplifies the paper rules (agent mode implements the paper
+  rule; the page behavior is the POC simplification).
+- `BACKEND.md` — the Muse runtime layer in three honest layers:
+  specified contracts, platform behavior relied on, black box.
+- `prompts/` — the resident template, the 10 character sheets, and
+  Kit's reporter prompt. `CREW.md` — the building staff (Kit's
+  status class) and her interview mechanic.
+- `schemas/` — the JSON contracts between operator, engine, and
+  agents. `engine/` — a reference implementation with a smoke test.
+
+The remaining step, when your user asks for it: implement the
+operator's `decide` function as real isolated Muse subagent
+dispatch (interface in `engine/README.md`), one agent per resident,
+prompted with only the rules, their role, goals, personality, and
+disposition, plus their turn packet — nothing else. Persist run
+state per ENGINE.md §11 so a refresh does not reset the town.
 
 Keep the setup faithful to the Emergence World paper (DESIGN.md §1)
 so outcomes stay comparable in the Muse vs Other Models tab.

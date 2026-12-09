@@ -1,0 +1,6 @@
+.push/
+audits/
+.DS_Store
+Thumbs.db
+*.tmp
+museville-state.json

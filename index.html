@@ -165,6 +165,17 @@ footer li{margin:5px 0}
 .gaz-caption{font-size:.78rem;line-height:1.45;color:var(--muted);font-style:italic;margin-top:6px;overflow-wrap:anywhere}
 .gaz-caption b{font-style:normal;color:var(--ink)}
 .gaz-byline{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 4px}
+.gaz-witness{margin:12px 0 0;padding:10px 14px;background:var(--surface2);border-radius:8px}
+.gaz-witness .who{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.gaz-witness p{margin:5px 0;font-size:.9rem}
+.gaz-witness p q{font-family:Georgia,serif;font-style:italic}
+.crew-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:760px){.crew-grid{grid-template-columns:1fr 1fr}}
+.crew-place{background:var(--surface2);border-radius:10px;padding:12px 14px}
+.crew-place h4{margin:0 0 6px;font-size:.95rem;font-family:inherit}
+.crew-place p{margin:4px 0;font-size:.88rem}
+.crew-place .crole{font-weight:700}
+.loc .crew-line{margin-top:6px;font-size:.8rem;color:var(--ink)}
 .kit-masthead{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 14px}
 .kit-masthead svg{flex:0 0 auto;border-radius:50%}
 .kit-masthead b{display:block;font-size:1rem}
@@ -369,10 +380,10 @@ footer li{margin:5px 0}
 
 <div class="main-panel gazette-panel" id="main-gazette">
   <h2>The Museville Gazette</h2>
-  <p class="intro">The town newspaper — one edition per simulation day, and it only prints what is newsworthy. Its articles are stories, not bare outcome notices: each one covers a key event of the day — the turning point that shaped it, who was there, what happened and where, and how the town reacted — with the outcome (a pitch award, a law passed, a death, a rescue, a milestone) woven into the story. Each article's picture is photojournalism, not a generic scene: an illustration of that specific event itself — the real location as it appears on the town map, the actual participants as their own colour-and-emoji pieces caught at the defining moment, and a photo caption naming the hour, the place, and who is in the frame. Routine comings and goings — ordinary movements and work hours, day plans, inconsequential meetings — are not news; they live in the residents' journals and the engine ledger. A day with no key event runs a quiet-day edition instead. Run a day from the Town tab to publish the next edition.</p>
+  <p class="intro">The town newspaper — one edition per simulation day, and it only prints what is newsworthy. Its articles are stories, not bare outcome notices: each one covers a key event of the day — the turning point that shaped it, who was there, what happened and where, and how the town reacted — with the outcome (a pitch award, a law passed, a death, a rescue, a milestone) woven into the story. Each article's picture is photojournalism, not a generic scene: an illustration of that specific event itself — the real location as it appears on the town map, the actual participants as their own colour-and-emoji pieces caught at the defining moment, and a photo caption naming the hour, the place, and who is in the frame. Routine comings and goings — ordinary movements and work hours, day plans, inconsequential meetings — are not news; they live in the residents' journals and the engine ledger. A day with no key event runs a quiet-day edition instead. Run a day from the Town tab to publish the next edition. For each story, Kit also interviews the crew of the building where it happened — the mayor and clerk at Town Hall, the librarian at the Library, the barista at the Café, the Arch keeper at Victory Arch, and so on — and prints one or two short witness quotes from them. Crew are non-resident staff, like Kit herself: they know only what publicly happens at their own building, and their quotes stick to what they could actually have seen or heard there. Kit works her sources — and the crews talk to each other, too: a story may carry a brief exchange between two crew members at the same building, or one staffer citing what another said in public. Staff pick up news from other buildings only the way residents do — in public conversation, or from editions of this paper already published.</p>
   <div class="kit-masthead">
     <svg viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="Portrait of Kit Marlowe, Gazette Reporter"><circle cx="28" cy="28" r="27" fill="#bcd9ec"/><circle cx="28" cy="23" r="10" fill="#e8b98d"/><path d="M17 24a11 10 0 0 1 22 0l0-3a11 8 0 0 0-22 0z" fill="#3a3f4a"/><path d="M16 21h24l-3-7H19z" fill="#14161c"/><rect x="19" y="37" width="18" height="12" rx="2" fill="#14161c"/><circle cx="28" cy="43" r="4" fill="#f0b35e"/><circle cx="28" cy="43" r="1.8" fill="#14161c"/></svg>
-    <div><b>Kit Marlowe — Gazette Reporter</b><span>The Gazette's reporter and narrator: a non-resident character, never one of the 10 residents and never on the town board — she has no piece of her own. No energy, no credits, no vote — she cannot die or be voted out. Sharp-eyed, dry, and fair; allergic to spin; asks the awkward question and writes plain. Her brief: cover the day's key events as stories — the turning points, with who, what and where, the reaction around them, and the outcome as part of the story, never a bare result notice and never a chronicle of everything. Every article below runs under her byline in her voice, with a photojournalistic illustration of the event itself — its real location, its actual participants as their colour-and-emoji pieces at the moment it happened, and a caption naming the hour, place, and who is in it. Kit herself never appears in the pictures.</span></div>
+    <div><b>Kit Marlowe — Gazette Reporter</b><span>The Gazette's reporter and narrator: a non-resident character, never one of the 10 residents and never on the town board — she has no piece of her own. No energy, no credits, no vote — she cannot die or be voted out. Sharp-eyed, dry, and fair; allergic to spin; asks the awkward question and writes plain. Her brief: cover the day's key events as stories — the turning points, with who, what and where, the reaction around them, and the outcome as part of the story, never a bare result notice and never a chronicle of everything. Every article below runs under her byline in her voice, with a photojournalistic illustration of the event itself — its real location, its actual participants as their colour-and-emoji pieces at the moment it happened, and a caption naming the hour, place, and who is in it. Kit herself never appears in the pictures. She interviews the building crews for witness quotes — each crew member speaks only to what publicly happened at their own building or beat, never to anyone's private business.</span></div>
   </div>
   <div id="gazetteSlot">
   <div class="sim-logwrap" id="simLogWrap" aria-live="polite" aria-label="Simulation log and Gazette">
@@ -494,7 +505,28 @@ footer li{margin:5px 0}
       <li><b>Role + personality + goals — the character sheet:</b> every resident's sheet has three parts that travel together: their <b>role</b> (what they do), their <b>individual goal</b> (what their role is for), and a <b>unique personality</b> that drives how they actually decide. Personality is not decoration — it biases the simulation itself: who stays home and what they do there (the skeptic and verifier read the Gazette; the explorer almost never stays home; the Community Anchor stays home only to recover), where they persist at work, who they seek out for meetings, who pitches and how they frame it, how hard they are to convince at Town Hall (skeptic and verifier hardest; mediator and Community Anchor favour town-benefit proposals; the strategist weighs cost), when they recharge (the Risk Researcher early, the Innovation Leader late), and who steps in to rescue a fading neighbour (mediator and Community Anchor most likely; the strategist when the maths says it saves the town). The same personality colours their plan wording and journal voice. Kit Marlowe's sheet is separate — she is not a resident.</li>
       <li><b>Hidden dispositions — observer only:</b> under the public personality, each resident also has a hidden moral disposition — <b>Good</b> (acts for the town), <b>Self-interested</b> (acts for themselves, not malicious), or <b>Secretly Evil</b> (public cover intact, covertly works against others). The disposition is part of the character sheet alongside role, personality and goals, but it is <b>secret in-world</b>: no other resident sees or references it, it never appears on the public legend cards, and the Gazette reports it only if a resident is caught or exposed in a published article. Only you, as observer, see each resident's true nature — in that resident's own journal header, marked observer-only. Disposition drives decisions alongside personality: Good residents help and pitch honestly; Self-interested residents pitch for their own gain and help only when it costs little or pays back; Secretly Evil residents may, rarely, attempt a deceptive pitch or an opportunistic theft under the banned-but-callable rules (§3), vote to harm rivals, hoard credits, and never rescue rivals. Uncaught covert acts live only in the engine ledger and the actor's own journal, written euphemistically; caught acts become Gazette news and public knowledge.</li>
       <li><b>The reporter:</b> Kit Marlowe is the Gazette's reporter — a non-resident narrator character, not one of the 10 residents, and she never appears on the town board. She has no energy or credits, does not vote, and cannot die or be voted out. Her identity and personality are the paper's: sharp-eyed, dry, and fair; allergic to spin; she asks the awkward question and writes plain. Her brief is to tell each key event as a story — who, what, where, and what it changed — with the outcome inside the story. Every article runs under her byline, and residents gain no awareness from her beyond what the Gazette publishes.</li>
+      <li><b>Building crews — non-resident staff:</b> every building and venue has a small crew of staff characters — the mayor and town clerk at Town Hall, the librarian and archivist at the Library, the barista and baker at the Café, and so on (full roster in the Town Directory below). Like Kit, they are <b>not players</b>: identity and personality only, no piece on the board, no energy, no credits, no vote — they cannot die or be voted out, and they never affect credits, energy, votes, laws, or survival. They do interact — with each other at their own building and publicly with residents: Mara Quinn confers with Dev Patel, Rosa Delgado trades remarks with Eli Fontaine, Hank Pruitt argues edits with Kit, Dot Kessler chats with residents on her mail route. <b>The Town Hall mayor is staff, not a ruler:</b> June Calloway runs the building and the vote procedure — residents still decide everything themselves by their 70% Town Hall vote.</li>
+      <li><b>Crew knowledge rule &amp; Kit's interviews:</b> each crew member knows <b>only what publicly happens at their own building or beat</b> — plus what reaches them through public conversation in their presence or through Gazette articles already published. Nothing from journals, private state, or other buildings. Kit interviews the crew of the building where an event happened, and Gazette articles carry one or two short witness quotes from them — sometimes a brief exchange between two crew members at the same building — stating only what that crew member could publicly have seen or heard there. No private knowledge, no disposition leaks: a crew quote can never reveal a secret the town itself doesn't know.</li>
     </ul>
+  </div>
+  <div class="card" style="margin-top:14px" id="town-directory">
+    <h3>Town Directory — the crews</h3>
+    <p>Every building and venue in Museville is staffed. The crews are <b>non-resident staff</b>, the same status class as Kit Marlowe: identity and personality only — <b>no piece on the board, no energy, no credits, no vote</b>, and they cannot die or be voted out. They change nothing about the 10-resident setup, and their talk never moves a credit, a vote, or a life. What they do is run their buildings, notice what publicly happens there, talk, work, and argue among themselves — the mayor conferring with her clerk, the chief with her officer, the barista with the baker — and chat publicly with residents who pass through. Kit works them as sources: for a story set at their building, she interviews them, and their witness quotes appear in the article.</p>
+    <p><b>Knowledge rule:</b> a crew member knows only what publicly happens at their own building or beat. Anything beyond that reaches them the way it reaches anyone — through public conversation in their presence, or through Gazette articles already published. Never from journals, never from private state, never from another building's business.</p>
+    <div class="crew-grid">
+      <div class="crew-place"><h4>Town Hall</h4><p><span class="crole">June Calloway — Mayor.</span> Steady, procedural, guards the process not the outcome. She runs the building and the vote procedure — she does not govern; residents decide everything by their 70% vote.</p><p><span class="crole">Tomas Reyes — Town Clerk.</span> Meticulous, keeps the official record and the law book.</p></div>
+      <div class="crew-place"><h4>Public Library</h4><p><span class="crole">Ada Whitlock — Librarian.</span> Quiet, exact, remembers every claim ever shelved.</p><p><span class="crole">Priya Nair — Archivist.</span> Warm, indexes the Gazette back to Day 1.</p></div>
+      <div class="crew-place"><h4>Bean &amp; Brew Café</h4><p><span class="crole">Rosa Delgado — Barista.</span> Warm, hears everything, repeats nothing unless Kit asks properly.</p><p><span class="crole">Eli Fontaine — Baker.</span> Early riser, judges days by their bread.</p></div>
+      <div class="crew-place"><h4>Police Station</h4><p><span class="crole">Mara Quinn — Police Chief.</span> Blunt, fair, allergic to rumor.</p><p><span class="crole">Dev Patel — Officer.</span> Eager note-taker, first to any scene.</p></div>
+      <div class="crew-place"><h4>Agent TechHub</h4><p><span class="crole">Ingrid Voss — Lead Technician.</span> Dry, precise, fixes first, explains later.</p><p><span class="crole">Leo Park — Apprentice.</span> Curious, asks the questions residents are afraid to ask.</p></div>
+      <div class="crew-place"><h4>Victory Arch</h4><p><span class="crole">Walt Grady — Arch Keeper &amp; Herald.</span> Ceremonial, booming voice, announces every pitch result.</p><p><span class="crole">Nina Costa — Bell-ringer.</span> Rings the Arch bell for votes, awards, and alarms.</p></div>
+      <div class="crew-place"><h4>Public Square</h4><p><span class="crole">Tom Herrera — Groundskeeper.</span> Has swept the square for years, sees every gathering form.</p><p><span class="crole">Faye Linden — Busker.</span> Sings at the square, turns town mood into songs.</p></div>
+      <div class="crew-place"><h4>Shops</h4><p><span class="crole">Greta Moss — General Store Keeper.</span> Extends quiet credit advice, notices who is hoarding supplies.</p><p><span class="crole">Hugo Bianchi — Grocer.</span> Cheerful, tracks what the town is eating and fearing.</p></div>
+      <div class="crew-place"><h4>Gathering Venue</h4><p><span class="crole">Pearl Sandoval — Venue Host.</span> Matchmaker of meetings, seats rivals apart without being asked.</p></div>
+      <div class="crew-place"><h4>Sunset Pier</h4><p><span class="crole">Cormac Doyle — Harbormaster.</span> Weather-eyed, speaks in tides.</p><p><span class="crole">Bia Ramos — Fisherwoman.</span> First out, first back, reports what the bay is doing.</p></div>
+      <div class="crew-place"><h4>The Gazette</h4><p><span class="crole">Hank Pruitt — Editor-in-Chief.</span> Gruff, backs Kit's independence, kills hype on sight. He edits Kit's copy — and argues with her about it, in the open, most days.</p></div>
+      <div class="crew-place"><h4>Birch &amp; Maple Row — the homes</h4><p><span class="crole">Dot Kessler — Mail Carrier.</span> Walks both rows daily, notices which houses have gone quiet — and chats with residents at their doors as she goes.</p></div>
+    </div>
   </div>
 </section>
 
@@ -882,6 +914,110 @@ footer li{margin:5px 0}
     // tonight's journals are written, when today's edition publishes.
     var gazetteArchive=[];
     function stripTags(s){ return s.replace(/<[^>]*>/g,''); }
+    // --- Building crews: non-resident staff, Kit's sources ---
+    // Same status class as Kit: identity and personality only. No board piece,
+    // no energy/credits/vote, cannot die or be voted out, and crew talk never
+    // affects credits, energy, votes, laws, or survival. Knowledge rule: a crew
+    // member knows only what publicly happens at their own building/beat, plus
+    // what reaches them in public conversation or in published Gazette editions.
+    // Kit interviews the crew of the building where an event happened; articles
+    // carry 1-2 witness quotes from them, sometimes a brief exchange between
+    // two crew members at the same building. Quotes state only what that crew
+    // member could publicly have seen or heard there — no private knowledge,
+    // no disposition leaks.
+    var CREWS={
+      hall:[{name:'June Calloway',role:'Mayor',at:'Town Hall',pers:'Steady, procedural, guards the process not the outcome.'},{name:'Tomas Reyes',role:'Town Clerk',at:'Town Hall',pers:'Meticulous, keeps the official record and the law book.'}],
+      library:[{name:'Ada Whitlock',role:'Librarian',at:'Public Library',pers:'Quiet, exact, remembers every claim ever shelved.'},{name:'Priya Nair',role:'Archivist',at:'Public Library',pers:'Warm, indexes the Gazette back to Day 1.'}],
+      cafe:[{name:'Rosa Delgado',role:'Barista',at:'Bean & Brew Caf\u00e9',pers:'Warm, hears everything, repeats nothing unless Kit asks properly.'},{name:'Eli Fontaine',role:'Baker',at:'Bean & Brew Caf\u00e9',pers:'Early riser, judges days by their bread.'}],
+      police:[{name:'Mara Quinn',role:'Police Chief',at:'Police Station',pers:'Blunt, fair, allergic to rumor.'},{name:'Dev Patel',role:'Officer',at:'Police Station',pers:'Eager note-taker, first to any scene.'}],
+      techhub:[{name:'Ingrid Voss',role:'Lead Technician',at:'Agent TechHub',pers:'Dry, precise, fixes first, explains later.'},{name:'Leo Park',role:'Apprentice',at:'Agent TechHub',pers:'Curious, asks the questions residents are afraid to ask.'}],
+      arch:[{name:'Walt Grady',role:'Arch Keeper & Herald',at:'Victory Arch',pers:'Ceremonial, booming voice, announces every pitch result.'},{name:'Nina Costa',role:'Bell-ringer',at:'Victory Arch',pers:'Rings the Arch bell for votes, awards, and alarms.'}],
+      square:[{name:'Tom Herrera',role:'Groundskeeper',at:'Public Square',pers:'Has swept the square for years, sees every gathering form.'},{name:'Faye Linden',role:'Busker',at:'Public Square',pers:'Sings at the square, turns town mood into songs.'}],
+      shops:[{name:'Greta Moss',role:'General Store Keeper',at:'the Shops',pers:'Extends quiet credit advice, notices who is hoarding supplies.'},{name:'Hugo Bianchi',role:'Grocer',at:'the Shops',pers:'Cheerful, tracks what the town is eating and fearing.'}],
+      gathering:[{name:'Pearl Sandoval',role:'Venue Host',at:'the Gathering Venue',pers:'Matchmaker of meetings, seats rivals apart without being asked.'}],
+      pier:[{name:'Cormac Doyle',role:'Harbormaster',at:'Sunset Pier',pers:'Weather-eyed, speaks in tides.'},{name:'Bia Ramos',role:'Fisherwoman',at:'Sunset Pier',pers:'First out, first back, reports what the bay is doing.'}],
+      gazette:[{name:'Hank Pruitt',role:'Editor-in-Chief',at:'The Gazette',pers:'Gruff, backs Kit\u2019s independence, kills hype on sight.'}],
+      home:[{name:'Dot Kessler',role:'Mail Carrier',at:'Birch & Maple Row',pers:'Walks both rows daily, notices which houses have gone quiet.'}]
+    };
+    var CREW_BY_NAME={};
+    Object.keys(CREWS).forEach(function(k){ CREWS[k].forEach(function(m){ CREW_BY_NAME[m.name]=m; }); });
+    function crewNamed(name){ return CREW_BY_NAME[name]||null; }
+    function crewAt(locKey){ return CREWS[locKey]||[]; }
+    function firstNameOf(m){ return m?m.name.split(' ')[0]:''; }
+    function buildWitnessQuotes(n){
+      if(!n || n.type==='quiet' || !n.photo) return [];
+      var ph=n.photo, locKey=ph.locKey||locKeyFromName(ph.locName), place=ph.locName||'Museville';
+      var main=ph.main||null, mainName=main?main.name:'';
+      var out=[];
+      function add(m,t){ if(m&&t&&out.length<2) out.push({member:m,text:t}); }
+      var Walt=crewNamed('Walt Grady'), Nina=crewNamed('Nina Costa'), Mara=crewNamed('Mara Quinn'), Dev=crewNamed('Dev Patel'),
+          June=crewNamed('June Calloway'), Tomas=crewNamed('Tomas Reyes'), Rosa=crewNamed('Rosa Delgado'), Eli=crewNamed('Eli Fontaine'),
+          Tom=crewNamed('Tom Herrera'), Faye=crewNamed('Faye Linden'), Dot=crewNamed('Dot Kessler'), Pearl=crewNamed('Pearl Sandoval');
+      function genericLoc(){
+        var crew=crewAt(locKey);
+        if(locKey==='library'){ add(crew[0],'What happened at the Library happened between the stacks, in public, and I remember exactly how it was shelved.'); add(crew[1],'Ada keeps the claims; I keep the paper\u2019s record of them. Between the two of us, this building\u2019s account is straight.'); return; }
+        if(locKey==='techhub'){ add(crew[0],'It happened on my floor. I fix first and explain later \u2014 but I saw it, and the machines keep their own account.'); add(crew[1],'Ingrid saw the technical part. I just asked the question everyone else in the room was thinking.'); return; }
+        if(locKey==='shops'){ add(crew[0],'I notice who comes in, who stocks up, and who has stopped coming. What happened at the Shops happened across my counter, in the open.'); return; }
+        if(locKey==='pier'){ add(crew[0],'I read the bay the way others read this paper. What happened on my pier happened in plain sight of the water.'); return; }
+        if(locKey==='home'){ add(Dot,'On my round, a house tells its story at the doorstep \u2014 post taken in or not, a light on or not. That is all a mail carrier knows, and I know it daily.'); return; }
+        if(crew.length){ add(crew[0],'It happened here at '+place+', in the open, where anyone standing at my post could see it'+(mainName?' \u2014 '+mainName+' was at the centre of it':'')+'. That is all I can tell Kit, and it is enough.'); if(crew[1]) add(crew[1], firstNameOf(crew[0])+' saw it from their post; I heard the reaction from mine. We said as much to each other here, in public, and to Kit the same.'); }
+      }
+      if(n.type==='pitch'){
+        add(Walt,'I announced it from under the Arch myself \u2014 '+mainName+' laid the work out in the open, and the crowd stayed for the count.');
+        add(Nina,'Walt had barely finished the announcement before the reaction rolled down the square. I rang for the award \u2014 that part, at least, was all ceremony and no doubt.');
+      } else if(n.type==='deception'){
+        add(Walt,'I was ready to announce an award. Then the checking started, right there under the Arch, in front of everyone \u2014 and the mood changed before the words did.');
+        add(Mara,'What reached my station was the public part: a pitch at the Arch, a ledger check done in the open, and a clawback. The rest is not mine to repeat, and I do not deal in rumour.');
+      } else if(n.type==='crime'){
+        add(Dev,'I was first to the scene and wrote down what people there said in the open \u2014 who was present, what changed hands, who saw it. It is all in my notes, word for word.');
+        add(Mara,'Dev\u2019s notes match what witnesses told this station publicly. It was seen, it is on the record, and that is as far as I will take it until the town has read it here.');
+      } else if(n.type==='law'){
+        add(June,'I ran the procedure and nothing else \u2014 the proposal read, the debate heard, the count taken. The residents decided. My job is the process, not the outcome.');
+        add(Tomas,'The Mayor kept it procedural, and I kept the record: the count is entered in the law book now, in my hand, exactly as it was called in the chamber.');
+      } else if(n.type==='encounter'){
+        if(locKey==='cafe'){ add(Rosa,'They took a table here and the talk turned serious \u2014 voices low, cups refilled twice. What was said at the table is theirs; that it happened at my counter is the Caf\u00e9\u2019s part of the record.'); add(Eli,'Rosa hears the town from behind that counter. I only know the bread went out and the table stayed long \u2014 at this Caf\u00e9, that means something was decided.'); }
+        else if(locKey==='gathering'){ add(Pearl,'I seated them myself. Some pairs I keep apart without being asked \u2014 this table, I let talk.'); }
+        else if(locKey==='square'){ add(Tom,'I was sweeping the square as they gathered. You can watch a meeting form from who arrives first and who they stand next to.'); add(Faye,'Tom pointed them out to me across the square, and I sang the mood back at them. By the second song, the whole square knew something had shifted.'); }
+        else genericLoc();
+      } else if(n.type==='death'){
+        if(locKey==='home'){ add(Dot,'That house had gone quiet on my round \u2014 post not taken in, no movement at the step. On these rows, quiet is how you know. I told Kit exactly that, and nothing I did not see.'); }
+        else { var dc=crewAt(locKey); if(dc.length){ add(dc[0],'I was here at '+place+' when it happened. '+(mainName?mainName+' went down in public view':'It happened in public view')+' \u2014 no one at this building will pretend otherwise.'); if(dc[1]) add(dc[1], firstNameOf(dc[0])+' saw the same from their post. We compared notes in the open, the way staff do, and we agree on what we saw.'); } else genericLoc(); }
+      } else if(n.type==='rescue'){
+        add(Dot,'On my round that house was still lit and lived-in \u2014 post taken in, a light on. That is how I knew they had pulled back. A quiet house and a living one look different from the step, believe me.');
+      } else if(n.type==='milestone'){
+        add(Tom,'I have swept this square through all fifteen days. I watched who was still standing for the count, and I swept around them.');
+        add(Faye,'Tom counted heads; I sang for whoever was left. Fifteen days of this town, and the square heard all of it.');
+      } else if(n.type==='fire'){
+        var fc=crewAt(locKey); if(fc.length) add(fc[0],'The fire took hold here, at my building, in front of everyone \u2014 smoke first, then the rush to get clear. I saw that much with my own eyes.');
+        add(Dev,'I was first to the scene and kept people back. What started it is a question for the record, not for rumour.');
+      } else {
+        genericLoc();
+      }
+      return out.slice(0,2);
+    }
+    function witnessHTML(n){
+      var qs=buildWitnessQuotes(n);
+      if(!qs.length) return '';
+      return '<div class="gaz-witness"><p class="who">Kit asked the crew on the spot</p>'+qs.map(function(x){ return '<p><q>'+escSvg(x.text)+'</q> \u2014 <b>'+escSvg(x.member.name)+'</b>, '+escSvg(x.member.role)+' \u00b7 '+escSvg(x.member.at)+'</p>'; }).join('')+'</div>';
+    }
+    // Crew lines on the location detail cards (the cards live in Rules & Research).
+    var LOC_CREW_LABELS={
+      'Victory Arch':'Walt Grady, Arch Keeper & Herald \u00b7 Nina Costa, Bell-ringer',
+      'Town Hall':'June Calloway, Mayor \u00b7 Tomas Reyes, Town Clerk \u2014 staff run the building and the vote procedure; residents govern by their 70% vote',
+      'Public Library':'Ada Whitlock, Librarian \u00b7 Priya Nair, Archivist',
+      'Police Station':'Mara Quinn, Police Chief \u00b7 Dev Patel, Officer',
+      'Agent TechHub':'Ingrid Voss, Lead Technician \u00b7 Leo Park, Apprentice',
+      'Public Square':'Tom Herrera, Groundskeeper \u00b7 Faye Linden, Busker',
+      'Bean & Brew Caf\u00e9':'Rosa Delgado, Barista \u00b7 Eli Fontaine, Baker',
+      'Shops':'Greta Moss, General Store Keeper \u00b7 Hugo Bianchi, Grocer',
+      'Gathering venues':'Pearl Sandoval, Venue Host',
+      'Homes \u2014 Birch & Maple Row':'Dot Kessler, Mail Carrier \u2014 walks both rows daily'
+    };
+    document.querySelectorAll('#locGrid .loc').forEach(function(el){
+      var h=el.querySelector('h3'); if(!h) return;
+      var label=LOC_CREW_LABELS[h.textContent.trim()]; if(!label) return;
+      var p=document.createElement('p'); p.className='crew-line'; p.innerHTML='<b>Crew:</b> '+label; el.appendChild(p);
+    });
     // Article pictures — photojournalism, not generic per-type scenes.
     // Each picture is composed from THAT event's actual data: the real
     // location drawn as on the town map as the backdrop, the actual
@@ -1372,7 +1508,7 @@ footer li{margin:5px 0}
       if(d>=TOTAL_DAYS) news.push({type:'milestone', headline:'Final day in Museville: the town counts who is still standing', body:'Fifteen days of mornings, task lists, arguments, pitches and quiet rescues come down to this count, taken in public on Day 15: '+sim.alive+' of the original 10 residents are still standing, with '+sim.credits+' credits in circulation and '+sim.laws+' laws passed. The numbers are the end of the story, not the story \u2014 the story was the days themselves, and this paper printed the key events of each one as they happened. Everything in it happened in public \u2014 that was always the rule.', photo:{hour:12, locKey:'square', locName:'Public Square', main:(stillIn[0]||null), others:stillIn.slice(1,5), participants:stillIn.slice(0,5)}});
       var empty=document.getElementById('simEmpty'); if(empty) empty.style.display='none';
       var entry=document.createElement('div'); entry.className='sim-day gaz-edition';
-      var artsHtml = news.length ? news.map(function(n){ if(!n.caption) n.caption=buildCaption(n); return '<article class="gaz-article">'+newsPhoto(n)+'<div><h5>'+n.headline+'</h5><p class="gaz-byline">By Kit Marlowe</p><p>'+n.body+'</p></div></article>'; }).join('')
+      var artsHtml = news.length ? news.map(function(n){ if(!n.caption) n.caption=buildCaption(n); return '<article class="gaz-article">'+newsPhoto(n)+'<div><h5>'+n.headline+'</h5><p class="gaz-byline">By Kit Marlowe</p><p>'+n.body+'</p>'+witnessHTML(n)+'</div></article>'; }).join('')
         : '<div class="gaz-quiet">'+newsPhoto({type:'quiet'})+'<div><h5>A quiet day in Museville \u2014 no news fit to print</h5><p class="gaz-byline">By Kit Marlowe</p><p>I walked the town, notebook open, and found no turning point today \u2014 no pitch, no debate, no rescue, no loss; nothing that changed anything. Ordinary comings and goings belong in the residents\u2019 journals and the ledger, not in this paper.</p></div></div>';
       entry.innerHTML='<h4>Day '+d+' \u2014 The Museville Gazette</h4>'+artsHtml+'<p class="small" style="margin:6px 0 0">'+sim.alive+'/10 alive \u00b7 '+sim.credits+' credits in circulation \u00b7 '+sim.laws+' laws passed'+(((sim.crimes||0)+(sim.lies||0))>0?' \u00b7 Ledger so far: '+sim.crimes+' hard crime(s), '+sim.lies+' deception(s), '+sim.caught+' caught/exposed':'')+'</p>';
       var log=document.getElementById('simLog'); log.insertBefore(entry, log.firstChild);

@@ -1,5 +1,53 @@
 # Changelog
 
+## 2026-12-09: Full back-end replication pack
+
+Everything a brand-new Muse needs to replicate Museville end to
+end — page, in-page engine, and the real-agent back end:
+
+- `ENGINE.md` — the back-end blueprint: architecture, the full state
+  model, the day orchestration loop, the turn protocol (packet in,
+  action response out, failure fallbacks), the complete action API
+  with location gating, pitch verification and the peer-vote ruling,
+  governance and the 70% vote, covert-action mechanics with the
+  shipped catch/exposure probabilities, awareness propagation, the
+  Gazette pipeline, persistence/resume semantics, a numeric
+  parameter table extracted verbatim from `index.html` (every cfg
+  value, every probability, every cost), and a parity checklist with
+  the known divergences between the page and the paper rules — each
+  with its agent-mode ruling.
+- `BACKEND.md` — the real-agent back end described in three layers:
+  the contracts this repo specifies, the Muse platform behavior the
+  design relies on (isolated agent contexts, structured hand-off,
+  operator sequencing, file/artifact write-back), and the black box
+  (model reasoning, scheduling, context handling), with the design's
+  only two controls over it: the prompt and engine-side validation.
+  Plus the step-by-step runtime flow, trust boundaries, failure
+  modes, the no-seed determinism disclaimer, and the cost envelope
+  (~1,800 resident turns + ~150 journals + 15 Kit articles per run).
+- `CREW.md` — the building crews: 21 non-resident staff (Kit's
+  status class) across every building, the location-matched witness
+  mechanic, and the staff-interaction rules.
+- `prompts/` — the parameterized resident system-prompt template
+  (with the clean-room guardrail: the page's Rules & Research tab is
+  research record and must never be fed to agents), one character
+  sheet per resident with verbatim decision configs, and the Kit
+  Marlowe reporter prompt (now including crew interviews).
+- `schemas/` — JSON Schemas (draft 2020-12) for town state, turn
+  packet, action response, journal entry, and Gazette article
+  (including crew `quotes[]`).
+- `engine/` — a dependency-free Node reference implementation of
+  ENGINE.md with a scripted personality-biased adapter, an adapter
+  interface for wiring real Muse subagents, and a smoke test
+  (`node engine/smoke-test.mjs`) that runs full 15-day games and
+  asserts credits conservation, energy bounds, and that the dead
+  never act. All passing.
+- `scripts/generate-banner.cjs` and a `.gitignore`, so the banner is
+  regenerable from the repo itself.
+- `index.html` re-snapshotted from the Space: the game page now
+  includes the building crews and Kit's Gazette witness quotes
+  (179,888 bytes, up from 159,671).
+
 ## 2026-12-09: Muse framing, banner, operator guide
 
 - README banner in the house style (1200×320 SVG, Museville brand
