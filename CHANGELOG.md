@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-09: Muse framing, banner, operator guide
+
+- README banner in the house style (1200×320 SVG, Museville brand
+  config under `.github/config/`, mark in `assets/`).
+- Framed as a 100% Pure Muse solution: Museville is cloned into a
+  Muse environment and operated by Muse. README now leads with the
+  Muse setup path.
+- Added `AGENTS.md`, the operator guide for Muse (setup, clean-room
+  and independence rules, day flow, ring states, agent roadmap).
+
 ## 2026-12-09: Initial commit
 
 The Museville game as built in its Muse Space (Space version v17,

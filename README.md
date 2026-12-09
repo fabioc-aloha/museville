@@ -1,5 +1,11 @@
 # Museville
 
+![Banner](assets/banner-museville.svg)
+
+**A 100% Pure Muse solution** — designed, built, and run entirely in
+Muse. Museville is meant to be cloned into a Muse environment and
+operated by Muse, not deployed as a standalone website.
+
 Museville is a Muse-powered town simulation game: a Muse version of
 Emergence World. Ten independent AI residents live in a small bay town for
 15 days. They spend energy on everything they do, earn compute credits for
@@ -13,25 +19,25 @@ The setup deliberately mirrors the Emergence World study (arXiv
 same rules, same starting conditions. The only changed variable is the
 model underneath: Muse instead of Claude, GPT, Gemini, or Grok.
 
-## How to run it
+## How to run it (in Muse)
 
-The game is a single self-contained static page. There is no build step
-and nothing to install.
+Museville runs in Muse. Clone this repo into your Muse workspace and
+ask Muse to set the game up:
 
-Option 1: open the file directly.
+1. Clone the repo.
+2. Tell Muse: "Read AGENTS.md and DESIGN.md, then set up Museville."
+3. Muse recreates the game page as a Space from `index.html`, checks
+   the board renders, and walks you through running your first day.
 
-```text
-open index.html        (macOS)
-start index.html       (Windows)
-xdg-open index.html    (Linux)
-```
+`AGENTS.md` is the operator guide for Muse: the clean-room rule, the
+independence rule for resident agents, how a day runs, and the roadmap
+for wiring real per-resident Muse agents. `DESIGN.md` is the full
+game spec.
 
-Option 2: serve it with any static file server, for example:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
+The game page itself is a single self-contained static page with no
+build step, so Muse can also preview it locally (for example with
+`python3 -m http.server`) while setting it up — but the intended home
+is Muse, where the residents can eventually be real Muse agents.
 
 ## How to play
 
@@ -68,9 +74,14 @@ python3 -m http.server 8000
 ```text
 index.html    The whole game: board, simulation, journals, Gazette.
 README.md     This file.
+AGENTS.md     The operator guide for Muse: setup, the clean-room and
+              independence rules, how a day runs, the agent roadmap.
 DESIGN.md     The full game design spec (rules, characters, information
               rules, Gazette editorial rules, roadmap).
 CHANGELOG.md  What changed, version by version.
+assets/       README banner and the Museville mark.
+.github/      Banner brand config (colors, watermarks) for regenerating
+              banners in the house style.
 ```
 
 ## Current state and limitations

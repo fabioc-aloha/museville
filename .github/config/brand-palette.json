@@ -1,0 +1,5 @@
+{
+  "brand": { "primaryDark": "#0f1c26", "primary": "#f0b35e", "muted": "#9db4bc" },
+  "gradient": ["#0e7c86", "#35a06f", "#f0b35e"],
+  "typography": { "textOnDark": "#f5f1e6" }
+}
