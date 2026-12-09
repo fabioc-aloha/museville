@@ -67,7 +67,14 @@ platform layer this relies on — and the parts that stay a black box.
   recharge −1/+32, drain 4 or 10–18/day applied as `round(drain/12)`
   hourly, theft 13% / 1–2 credits / catch 32% (55% with Mira or
   Kade), deceptive pitch 14% / exposure 45%, vote ≥ 70%, stay-home
-  cap 3, one covert attempt per day.
+  cap 3, one covert attempt per day. Home visits (Hour 9, caps 2/day
+  and 1 hosted) and burglary (Hours 2–9, empty home, 1–2 credits +
+  a flavor item, discovery at homecoming, next-day Police Station
+  complaint, witness naming 32%/55%, clawback when named) are
+  implemented per ENGINE.md §5.2/§8.4 — the scripted adapter files
+  the victim's complaint with probability 0.8, and in scripted runs
+  burglaries fire often because the burglary fallback triggers
+  whenever an evil resident has no co-located theft victim.
 - Two deliberate reference-engine choices where agent mode needs a
   stand-in: (1) the day's pitcher is designated by the page's
   weighted lottery (`pitchW`, +0.35 self-interested bonus), and the

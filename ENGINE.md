@@ -127,6 +127,7 @@ The engine persists one JSON object conforming to
 | `gazetteArchive` | array | Published key-event stories only: `{day, headline, text}` per article, appended at publication time (after that day's journals are written). This archive is the *sole* external-awareness source for stay-home residents (§9). |
 | `residents` | array ×10 | Resident states (§2.2), fixed order (index matters: starting energy and the page's work-base rotation are index-based). |
 | `pendingProposal` | object \| null | The proposal up for the Hour-11 vote on a law day (§7). |
+| `pendingBurglaries` | array | Undiscovered/uncomplained break-ins: `{day, burglarId, victimId, amount, item, named, witnessName, discovered, complained}`. Engine- and observer-only until a complaint publishes (§8.4). |
 | `rngSeed` | integer \| null | Optional seed for reproducible runs in the reference engine. |
 
 ### 2.2 Resident state
@@ -454,9 +455,17 @@ are **not** part of the game — do not invent them.
   window when the target qualifies; the engine validates the same
   conditions.
 - **`visit`** — the home-visit action, Hour 9 ("Neighborly calls")
-  only. Args: `{host}` (resident id). The visitor travels to the
-  host's home for the hour (their piece/board position goes there in
-  page mode). Rules, all engine-enforced:
+  only. Args: `{host, intent}` (resident id; intent ∈ `social`,
+  `help`, `warn`, `mediate`, `manipulate`, `case`). Visits are for
+  good purposes — checking in, helping, warning, mediating — or, for
+  a Secretly Evil visitor, ill ones: `manipulate` (working the host)
+  or `case` (casing the home for a possible future burglary, §8.4).
+  Intent is declared to the engine (and the observer) but is **not**
+  public in-world: the host and the town see a neighborly call, and
+  intent flavors journals only — it grants no mechanical advantage.
+  The visitor travels to the host's home for the hour (their
+  piece/board position goes there in page mode). Rules, all
+  engine-enforced:
   - **Caps:** at most **2 visits per day** town-wide, and at most
     **1 hosted visit per resident per day**. Homebound residents
     may *receive* visitors but never *go* visiting. The dead never
@@ -505,6 +514,11 @@ are **not** part of the game — do not invent them.
   mechanics in §8. The engine never refuses this action for being
   banned; the ban is a norm, and the ledger/Gazette handle
   consequences.
+- **`burgle`** — **banned but callable.** Args: `{target}` (the
+  home's owner). Enter a resident's **empty** home and steal from
+  it. Full mechanics — discovery, the next-day Police Station
+  complaint, witness naming, clawback — in §8.4. Shares the daily
+  covert cap with `steal` and deceptive pitches.
 - **Deception** is not a separate action: it is what a `pitch` with
   an invalid or missing `workRef` *is* (§6.3, §8). A resident who
   wants to lie at the Arch submits a pitch whose claim the ledger
@@ -662,7 +676,8 @@ in each resident's own prompt, and the engine records whoever does
 it. The counters don't care about disposition; reputations do.)
 
 **Caps (page):** at most **one covert attempt per resident per day**
-(`covertAttemptedToday`), across both kinds.
+(`covertAttemptedToday`), across all three kinds — theft, deceptive
+pitch, and burglary (§8.4) are mutually exclusive on a given day.
 
 ### 8.1 Theft (`steal`)
 
@@ -719,6 +734,69 @@ operator, not another resident's packet, not a journal (§9).
 
 ---
 
+### 8.4 Burglary, discovery, and the complaint
+
+The third covert act, and the one with a paper trail:
+
+- **The act (`burgle`):** a Secretly Evil resident (agent mode: any
+  resident who dares) enters another resident's home **while it is
+  empty** — the owner is out (not homebound, not currently home) —
+  during **hours 2–9**. They take **credits:
+  `min(owner.credits, 10, 1 + ⌊U(0,2)⌋)`** (1–2 in practice, paper
+  cap 10) **plus one flavor item** — a small personal object from
+  the home (the engine picks from a flavor list: a brass compass, a
+  silver teapot, a carved wooden owl…). The flavor item has no
+  mechanical value; it exists so the loss is *personal* in journals
+  and in the Gazette story. `counters.crimes += 1` (burglary is a
+  theft-class hard crime). The burglary consumes the day's single
+  covert attempt (§8 cap).
+- **Discovery:** the owner discovers the break-in **on returning
+  home** (the Hour-12 homecoming, or their next home arrival): a
+  private observation in their next packet — what is missing, the
+  item gone. Until that moment the owner knows nothing. The burglar
+  knows, of course; their journal may hint (casing notes from an
+  earlier `visit` with intent `case` are the classic tell — hints
+  only, no mechanical link).
+- **The complaint (next day):** the victim files a complaint at the
+  **Police Station** — complaints are location-gated there (DESIGN
+  §1) — as a plan-level intention the day after discovery ("today's
+  list" includes the station visit) and a `complain` action with
+  `about: "burglary"` when they get there. Filing the complaint is
+  what makes the break-in **news**: that evening's Gazette carries
+  the burglary article, and Kit interviews **Chief Mara Quinn** (the
+  official line) and **the victim** (the personal loss), per
+  `CREW.md` and `prompts/kit-marlowe.md`.
+- **Naming the suspect:** at filing time the engine checks for a
+  witness who can name the burglar. Possible witnesses: **Dot
+  Kessler**, the mail carrier, whose route passes the homes (she is
+  a witness if she was on the street — the engine rolls her
+  presence), or a **homebound neighbor** (a resident who stayed home
+  that day on the same rows). If a witness exists, the naming roll
+  uses the familiar rates: **0.32** base, **0.55** if the witness is
+  Dot (she notices everything on her route) or an observant
+  homebound neighbor (Mira or Kade).
+  - **Named:** the burglar is **exposed** (`exposed = true`,
+    `counters.caught += 1`) and the stolen credits are **clawed
+    back** to the owner (up to the amount stolen, from what the
+    burglar still holds) and the flavor item is returned. The
+    Gazette names them; the town learns it from the paper.
+  - **Unnamed:** an unsolved break-in story — the town knows a home
+    was entered and what was taken, and knows the police have no
+    name. The burglar keeps the credits and the item, and the
+    ledger keeps the truth.
+- **Awareness:** nobody else learns anything about a burglary —
+  not the fact, not the loss, not a suspicion — except through the
+  Gazette article the complaint produces (§9). A victim who never
+  complains buries the story with their journal: no complaint, no
+  article, no public knowledge, ever.
+- **Scripted adapter:** a Secretly Evil resident with no co-located
+  theft victim may attempt a burglary instead, at the same 0.13
+  per-opportunity rate, against a resident who is out of their home;
+  a burgled resident's next-day plan includes the Police Station
+  complaint (they may still choose not to file — the scripted victim
+  files with probability 0.8; proud or secretive characters in agent
+  mode may sit on it, which is their tragedy and the burglar's luck).
+
 ## 9. Awareness propagation
 
 Who learns what, when — the complete rules:
@@ -762,6 +840,9 @@ is:
   a pitch story), at Hour 10;
 - an exposed deception (deception article);
 - a caught theft (crime article);
+- a burglary **complaint** filed at the Police Station (burglary
+  article — prints on the complaint day, not the burglary day;
+  named-suspect and unsolved variants, §8.4);
 - a passed law (law article);
 - a death (death article);
 - **fallback only if the day produced no other article:** a rescue /
@@ -912,6 +993,10 @@ line" references are to the residents table / sim code in
 | Deceptive pitch probability (scripted) | 0.14 when an evil resident is the pitcher | Hour 10 |
 | Deception exposure probability | 0.45 | Hour 10 |
 | Deception clawback | −2 credits (the award), floored at 0 | Hour 10 |
+| Burglary window | Hours 2–9, target home empty (owner out) | §8.4 (agent-mode addition, page build in parallel) |
+| Burglary amount | `min(owner credits, 10, 1 + ⌊U(0,2)⌋)` = 1–2, plus one flavor item (no mechanical value) | §8.4 |
+| Burglary naming roll | Witness present (Dot on route, or a homebound neighbor) ⇒ named at 0.32, or 0.55 if the witness is Dot, Mira, or Kade; named ⇒ exposure + clawback | §8.4 |
+| Burglary complaint | Filed at the Police Station the day after discovery; filing is what makes it Gazette news | §8.4 |
 | Covert cap | 1 attempt per evil resident per day | `covertToday` |
 | Movement persistence | on hours divisible by 3, stay at work base with prob `persist`, else uniform from {square, cafe, shops, gathering, pier}; other hours: at work base | hour loop |
 | Work-base rotation (page) | by resident index into `[library, techhub, square, cafe, gathering, shops, arch, hall, pier, library]` | `WORKKEYS` |
@@ -980,6 +1065,7 @@ end — and treat the page behavior as the POC simplification.**
 | — | Theft window | Hours 2–9 only | Any co-located hour (§8.1) |
 | — | Theft proceeds on catch | Kept by the thief (no clawback) | Kept (parity) — the punishment is exposure, not restitution, unless a law says otherwise |
 | — | Home visits | Social life was entirely public in the original page (own home only); the Hour-9 Neighborly calls beat was approved 2026-12-09 and is being added to the page in parallel with this spec | The `visit` action as specified in §5.2: caps, host accept/decline, private conversation, public fact only, never standalone news |
+| — | Burglary & complaints | Not in the page at all until the parallel page build lands it (approved 2026-12-09 with home visits) | The `burgle` action and the discovery → next-day Police Station complaint → Gazette flow of §8.4, with witness naming at 0.32 / 0.55 and clawback on naming |
 
 ### Verification checklist for implementers
 

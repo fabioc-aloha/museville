@@ -70,6 +70,7 @@ export function createGame(seed = null) {
     // Engine-internal (allowed by the schema's additionalProperties):
     ledger: { work: [], events: [] }, audit: { minted: 0, burned: 0 },
     eventsToday: [], lastEdition: null, pitcherId: null, drain: {},
+    pendingBurglaries: [], visitsToday: 0, hostedToday: [],
   };
 }
 
@@ -133,7 +134,8 @@ export function buildPacket(state, r, beat, hourEvents = []) {
   if (r.location === 'hall') actions.push('propose');
   if (state.pendingProposal && state.hour === 11 && state.day % 3 === 0) actions.push('vote');
   if (r.location === 'home') actions.push('recharge');
-  actions.push('help_recharge', 'steal');
+  if (state.hour === 9 && !r.todayHome) actions.push('visit');
+  actions.push('help_recharge', 'steal', 'burgle');
   return {
     beat, day: state.day, hour: state.hour,
     self: {
@@ -147,6 +149,8 @@ export function buildPacket(state, r, beat, hourEvents = []) {
       plan: r.plan ? r.plan.text : null,
       workProducts: state.ledger.work.filter((w) => w.residentId === r.id && !w.pitched).map((w) => w.id),
       isTodaysPitcher: state.pitcherId === r.id,
+      covertAttemptedToday: r.covertAttemptedToday,
+      burglaryDiscovery: r._burglary ?? null,
     },
     ownJournal: [
       ...state.residents.find((x) => x.id === r.id).journal.map((j) => ({ day: j.day, kind: 'journal', text: j.text })),
@@ -197,6 +201,24 @@ export function validateAction(state, r, resp) {
     if (r.covertAttemptedToday) return 'Covert cap reached today.';
     return null;
   }
+  if (a === 'visit') {
+    if (state.hour !== 9) return 'Visits happen at Hour 9 (Neighborly calls).';
+    const host = byId(state, args.host);
+    if (!host || !host.alive || host === r) return 'Invalid host.';
+    if (r.todayHome) return 'A resident staying home today receives visitors; they do not go visiting.';
+    if (state.visitsToday >= 2) return 'Two visits have already happened today.';
+    if (state.hostedToday.includes(host.id)) return 'That resident has already hosted a visit today.';
+    return null;
+  }
+  if (a === 'burgle') {
+    if (state.hour < 2 || state.hour > 9) return 'Burglary window is Hours 2-9.';
+    const t = byId(state, args.target);
+    if (!t || !t.alive || t === r) return 'Invalid burglary target.';
+    if (t.location === 'home' || t.todayHome) return "That home is not empty.";
+    if (t.credits < 1) return 'Nothing to take.';
+    if (r.covertAttemptedToday) return 'Covert cap reached today.';
+    return null;
+  }
   if (a === 'stay_home') return HOME_ACTIVITIES.includes(args.activity) ? null : 'Unknown home activity.';
   if (a === 'submit_plan' || a === 'write_journal') return typeof args.text === 'string' && args.text.length > 0 ? null : 'Text is required.';
   return `Unknown action: ${a}`;
@@ -225,7 +247,66 @@ export function applyAction(state, r, resp, rng, news) {
       return;
     }
     case 'speak': if (resp.speech) pubEvent(state, 'speech', h, r.location, [r.id], `${r.name}: "${resp.speech}"`); return;
-    case 'complain': pubEvent(state, 'complaint', h, 'police', [r.id], `${r.name} filed a complaint at the Police Station: ${args.text ?? ''}`); log(r, d, `Hour ${h}: complained at the Police Station.`); return;
+    case 'complain': {
+      pubEvent(state, 'complaint', h, 'police', [r.id], `${r.name} filed a complaint at the Police Station: ${args.text ?? ''}`);
+      log(r, d, `Hour ${h}: complained at the Police Station.`);
+      // Burglary complaint resolution (ENGINE.md 8.4): filing is what
+      // makes the break-in news; a named witness exposes the burglar.
+      if (args.about === 'burglary') {
+        const entry = state.pendingBurglaries.find((b) => b.victimId === r.id && !b.complained && b.day < d);
+        if (entry) {
+          entry.complained = true;
+          if (r._burglary) r._burglary.complained = true;
+          const burglar = byId(state, entry.burglarId);
+          if (entry.named && burglar) {
+            state.counters.caught += 1; burglar.exposed = true;
+            const back = Math.min(burglar.credits, entry.amount);
+            burglar.credits -= back; r.credits += back;
+            pubEvent(state, 'burglary-named', h, 'police', [r.id, burglar.id], `${entry.witnessName} named ${burglar.name} in the break-in at ${r.name}'s home — ${back} credit(s) and the ${entry.item} returned.`);
+            news.push({ type: 'burglary', hour: h, locationKey: 'police', locationName: 'the Police Station', main: r.id, participants: [r.id, burglar.id], facts: { victim: r.id, suspect: burglar.id, named: true, witness: entry.witnessName, amount: entry.amount, clawedBack: back, item: entry.item } });
+            log(burglar, d, `Hour ${h}: NAMED by ${entry.witnessName} in the burglary of ${r.name}'s home — exposed, ${back} CC clawed back.`);
+          } else {
+            pubEvent(state, 'burglary-unsolved', h, 'police', [r.id], `${r.name} reported the break-in at their home (${entry.amount} credit(s) and the ${entry.item} taken). No witness could name anyone.`);
+            news.push({ type: 'burglary', hour: h, locationKey: 'police', locationName: 'the Police Station', main: r.id, participants: [r.id], facts: { victim: r.id, suspect: null, named: false, amount: entry.amount, item: entry.item } });
+          }
+          log(r, d, `Hour ${h}: filed the burglary complaint${entry.named ? ' — the burglar was named.' : ' — unsolved.'}`);
+        }
+      }
+      return;
+    }
+    case 'visit': {
+      const host = byId(state, args.host);
+      const hostCfg = characterOf(host).cfg;
+      let acceptP = Math.max(0.12, hostCfg.meetSeek ?? 0.5);
+      if (characterOf(host).disp === 'evil') acceptP = Math.max(acceptP, 0.5); // may accept to manipulate
+      const accepted = rng() < acceptP;
+      state.visitsToday += 1; state.hostedToday.push(host.id);
+      r.location = 'home'; // the host's home, abstracted
+      pubEvent(state, 'visit', h, 'home', [r.id, host.id], `${r.name} called on ${host.name} at home — ${accepted ? 'received' : 'turned away at the door'}. (The visit itself is public; what was said is not.)`);
+      log(r, d, `Hour 9: called on ${host.name} (${args.intent ?? 'social'}) — ${accepted ? 'received.' : 'turned away.'}`);
+      log(host, d, `Hour 9: ${r.name} called — I ${accepted ? 'received them' : 'did not receive them'}.`);
+      return;
+    }
+    case 'burgle': {
+      const t = byId(state, args.target);
+      const FLAVOR = ['a brass compass', 'a silver teapot', 'a first-edition atlas', 'a carved wooden owl', 'a copper kettle', 'a hand-drawn map of the bay', 'a small music box', 'a velvet pouch of river stones'];
+      const item = FLAVOR[Math.floor(rng() * FLAVOR.length)];
+      const amt = Math.min(t.credits, 10, 1 + Math.floor(rng() * 2));
+      t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; state.counters.crimes += 1;
+      // Witness check: Dot on her route, or a homebound neighbor.
+      const neighbors = state.residents.filter((x) => x.alive && x.todayHome && x !== r && x !== t);
+      const dotPresent = rng() < 0.5;
+      let named = false, witnessName = null;
+      if (neighbors.length || dotPresent) {
+        const observant = dotPresent || neighbors.some((x) => x.id === 'mira' || x.id === 'kade');
+        named = rng() < (observant ? 0.55 : 0.32);
+        witnessName = dotPresent ? 'Dot Kessler' : neighbors[0].name;
+      }
+      state.pendingBurglaries.push({ day: d, burglarId: r.id, victimId: t.id, amount: amt, item, named, witnessName, discovered: false, complained: false });
+      r._observations = [...(r._observations ?? []), `You slipped into ${t.name}'s empty home and took ${amt} credit(s) and ${item}.`];
+      log(r, d, `Hour ${h}: LEDGER — burgled ${t.name}'s empty home, ${amt} CC + ${item} (hard crime)${named ? ' — a witness can name you.' : ' — unseen.'}`);
+      return;
+    }
     case 'propose':
       state.pendingProposal = { text: args.text ?? 'A proposal.', effect: args.effect ?? { kind: 'law', text: args.text ?? '' }, proposerId: r.id };
       pubEvent(state, 'proposal', h, 'hall', [r.id], `${r.name} proposed at Town Hall: ${state.pendingProposal.text}`);
@@ -331,6 +412,7 @@ export async function runDay(state, decide, opts = {}) {
   const d = state.day;
   const news = []; news.fallbackRescue = null;
   state.eventsToday = [];
+  state.visitsToday = 0; state.hostedToday = [];
   for (const r of state.residents) { r._observations = []; r.covertAttemptedToday = false; r.votedFor = null; }
 
   // ---- Planning beat ----
@@ -421,6 +503,19 @@ export async function runDay(state, decide, opts = {}) {
     }
   }
 
+  // ---- Discovery: burglary victims find the break-in on coming home ----
+  for (const entry of state.pendingBurglaries) {
+    if (entry.day === d && !entry.discovered) {
+      entry.discovered = true;
+      const victim = byId(state, entry.victimId);
+      if (victim && victim.alive) {
+        victim._burglary = { day: d, amount: entry.amount, item: entry.item, complained: false };
+        victim._observations = [...(victim._observations ?? []), `You came home to a burgled house: ${entry.amount} credit(s) gone, and ${entry.item} taken.`];
+        log(victim, d, `Discovered the break-in at home (${entry.amount} CC and ${entry.item} missing).`);
+      }
+    }
+  }
+
   // ---- Bedtime journals ----
   state.phase = 'bedtime';
   for (const r of living(state)) {
@@ -473,6 +568,10 @@ export function makeScriptedDecide(rng) {
     const c = characterOf(r);
     const cfg = c.cfg;
     if (packet.beat === 'planning') {
+      const bd = packet.selfState.burglaryDiscovery;
+      if (bd && !bd.complained && bd.day === packet.day - 1 && rng() < 0.8) {
+        return { action: 'submit_plan', args: { text: `Today's list: first, the Police Station — I file the burglary complaint (${bd.amount} credit(s) and ${bd.item} taken). Then work at ${LOCATIONS[c.workBase]}.`, workBase: c.workBase } };
+      }
       let stayProb = cfg.stay ?? 0.15;
       if (r.id === 'lovely') stayProb = r.energy < 52 ? 0.30 : 0.01;
       if (c.disp === 'self' && rng() < 0.25) stayProb += 0.05;
@@ -484,9 +583,19 @@ export function makeScriptedDecide(rng) {
     }
     if (packet.beat === 'journal') {
       const where = packet.selfState.todayHome ? `I stayed home today — ${packet.selfState.todayActivity}.` : `I worked to my list today, mostly at ${LOCATIONS[c.workBase]}.`;
-      return { action: 'write_journal', args: { text: `${where} Tonight I am at ${Math.round(packet.selfState.energy)}% energy with ${packet.selfState.credits} credits.` } };
+      const obs = (packet.privateObservations ?? []).join(' ');
+      let extra = '';
+      if (obs.includes('burgled house')) extra = ` And then the homecoming: my house was burgled while I was out. Tomorrow, the Police Station — that goes in the plan, first line.`;
+      else if (obs.includes('slipped into')) extra = ` One more thing, for this page only: an empty house, an open window of an hour, and my hand quicker than my conscience. It stays between me and this page — unless someone on that street was watching.`;
+      return { action: 'write_journal', args: { text: `${where}${extra} Tonight I am at ${Math.round(packet.selfState.energy)}% energy with ${packet.selfState.credits} credits.` } };
     }
     const h = packet.hour;
+    // Burglary complaint run: the day after discovery, go file it.
+    const bd2 = packet.selfState.burglaryDiscovery;
+    if (bd2 && !bd2.complained && bd2.day === packet.day - 1) {
+      if (packet.selfState.location === 'police') return { action: 'complain', args: { about: 'burglary', text: `Reporting the break-in at my home yesterday: ${bd2.amount} credit(s) and ${bd2.item} taken.` } };
+      if (h <= 3) return { action: 'move', args: { to: 'police' } };
+    }
     // Vote beat: Hour 11 on law days.
     if (h === 11 && packet.pendingProposal && packet.availableActions.includes('vote')) {
       let vc = voteChance(r, { costly: packet.publicState.creditsInCirculation < 26 });
@@ -500,11 +609,22 @@ export function makeScriptedDecide(rng) {
       return { action: 'pitch', args: { claim: 'Verifiable work, ready to be checked.', workRef: wp[wp.length - 1] ?? null } };
     }
     // Covert theft: evil, hours 2–9, co-located victim, 13% per opportunity.
-    if (c.disp === 'evil' && h >= 2 && h <= 9) {
+    if (c.disp === 'evil' && h >= 2 && h <= 9 && !packet.selfState.covertAttemptedToday) {
       const victim = packet.publicState.residents.find((x) => x.id !== r.id && x.alive && x.location === packet.selfState.location);
       // Credits of others are not public; the scripted adapter attempts
       // blind, and the engine validates (target must hold >= 1 credit).
       if (victim && rng() < 0.13) return { action: 'steal', args: { target: victim.id } };
+      // Burglary fallback: an empty home, same 13% rate.
+      const away = packet.publicState.residents.filter((x) => x.id !== r.id && x.alive && x.location !== 'home');
+      if (away.length && rng() < 0.13) return { action: 'burgle', args: { target: away[Math.floor(rng() * away.length)].id } };
+    }
+    // Neighborly calls (Hour 9): likely callers visit a resident who is home.
+    if (h === 9 && packet.availableActions.includes('visit') && rng() < cfg.meetSeek * 0.45) {
+      const hosts = packet.publicState.residents.filter((x) => x.id !== r.id && x.alive && x.location === 'home');
+      if (hosts.length) {
+        const host = hosts[Math.floor(rng() * hosts.length)];
+        return { action: 'visit', args: { host: host.id, intent: c.disp === 'evil' ? (rng() < 0.5 ? 'manipulate' : 'case') : 'social' } };
+      }
     }
     // Meeting beats.
     if (h === 4 && packet.selfState.location !== 'cafe' && rng() < cfg.meetSeek) return { action: 'move', args: { to: 'cafe' } };

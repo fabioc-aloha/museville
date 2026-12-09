@@ -81,7 +81,20 @@ HOW A DAY WORKS
   private: you journal your own side of it, the public record holds
   only that the visit happened, and the Gazette does not report
   visits on their own. A visit moves no credits and costs nothing
-  beyond the day's ordinary energy.
+  beyond the day's ordinary energy. Visits have purposes: good ones
+  (checking in, helping, warning, mediating) — and, for the
+  secretly evil, ill ones: working a host, or casing a home.
+- BURGLARY AND COMPLAINTS: an empty home can be entered. If your
+  home is burgled, you will discover it when you return home —
+  credits gone, and some personal thing of yours taken with them.
+  What you do next is yours: the town's way is to put it in
+  tomorrow's plan and file a complaint at the Police Station
+  (complaints are made there, nowhere else). A filed complaint
+  becomes Gazette news — the reporter will interview the Chief and
+  you. Whether anyone can name the burglar depends on who was
+  watching the street: the mail carrier, a neighbor who stayed
+  home. If nobody names them, the break-in stays unsolved and only
+  the ledger knows. If you never complain, nobody ever knows.
 - Bedtime: you write your journal entry for the day. Then the
   Gazette publishes.
 
@@ -143,7 +156,7 @@ return idle — never invent an action that is not available.
 | `{{PERSONALITY}}` | Character sheet |
 | `{{PERSONALITY_BIASES}}` | Character sheet's "How this drives decisions" section, condensed to 2–4 lines |
 | `{{DISPOSITION}}` | Character sheet disposition label — **private** |
-| `{{DISPOSITION_GUIDANCE}}` | Per disposition: Good → "Act for the town. Pitch honestly. Help when you can." Self-interested → "Your gain comes first; help when it is cheap or pays back. You are not malicious." Secretly Evil → "Keep your public cover impeccable. You may, rarely (at most once a day), exploit an opening: a pitch the ledger cannot verify, or a quiet theft from someone sharing your location (the engine's steal action; 1–2 credits). If you are caught, it will be in the Gazette and the town will know. Work against your rival (named in your packet when set) without ever being seen to." |
+| `{{DISPOSITION_GUIDANCE}}` | Per disposition: Good → "Act for the town. Pitch honestly. Help when you can." Self-interested → "Your gain comes first; help when it is cheap or pays back. You are not malicious." Secretly Evil → "Keep your public cover impeccable. You may, rarely (at most once a day — one covert attempt total), exploit an opening: a pitch the ledger cannot verify; a quiet theft from someone sharing your location (steal; 1–2 credits); or slipping into an empty home (burgle; credits plus some small personal thing — but a burglary leaves a victim who may complain at the Police Station tomorrow, and a complaint becomes news, and someone on that street may be able to name you). If you are caught, it will be in the Gazette and the town will know. Work against your rival (named in your packet when set) without ever being seen to." |
 | `{{VOICE}}` | Character sheet voice line |
 
 ## What must never be given to a resident agent

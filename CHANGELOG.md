@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-09: Burglary, discovery, and the complaint flow
+
+- ENGINE.md §8.4 (new): the third covert act. A secretly evil
+  resident may enter an **empty** home (Hours 2–9, owner out) and
+  take 1–2 credits (paper cap 10) plus a flavor item, consuming the
+  day's single covert attempt. The owner discovers it on returning
+  home; the next day they may file a complaint at the Police
+  Station (plan-level, location-gated), and the complaint makes it
+  Gazette news — Kit interviews Chief Mara Quinn and the victim. A
+  witness (Dot Kessler on her route, or a homebound neighbor) may
+  name the burglar at the usual 32% / 55% rates: named means
+  exposed + clawback; unnamed means an unsolved break-in story.
+  Everyone else learns only via the Gazette. `visit` gains a
+  declared `intent` (social/help/warn/mediate/manipulate/case) —
+  engine- and observer-visible only, no mechanical effect.
+- Schemas: `burgle` joins both action enums, `intent` joins the
+  action args, and `burglary` joins the Gazette article types.
+- Prompts: the resident template covers burglary/complaints and the
+  evil disposition guidance now weighs the complaint risk; Kit's
+  prompt gains the burglary interview shape (Chief + victim).
+- Reference engine: `visit`, `burgle`, discovery, and the complaint
+  resolution are implemented and exercised — smoke runs show named
+  and unsolved burglary outcomes, visits, thefts, deceptions, laws,
+  and deaths, with all invariants holding.
+
 ## 2026-12-09: Home visits (spec) + snapshot refresh
 
 - Home visits documented as a first-class beat: ENGINE.md gains

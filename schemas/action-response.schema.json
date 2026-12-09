@@ -18,6 +18,7 @@
         "help_recharge",
         "complain",
         "visit",
+        "burgle",
         "steal",
         "stay_home",
         "submit_plan",
@@ -109,6 +110,18 @@
         "host": {
           "type": "string",
           "description": "visit only: the resident id whose home is being called on."
+        },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "social",
+            "help",
+            "warn",
+            "mediate",
+            "manipulate",
+            "case"
+          ],
+          "description": "visit only: the visitor's purpose. Declared to the engine/observer; not public in-world."
         }
       },
       "type": "object"
