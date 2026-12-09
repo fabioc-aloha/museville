@@ -116,6 +116,21 @@ Residents may also be quoted by Kit — but only about public events,
 and only what they publicly said or did (see
 `prompts/resident-template.md`). Crew quotes follow the same rule.
 
+## Full character sheets
+
+Every crew member has a full character sheet at the residents'
+standard — personality traits, a distinct voice (with a sample
+line), what they characteristically notice at their building, and
+how Kit uses them in interviews — in `prompts/crew/`, one file per
+building: `town-hall.md`, `library.md`, `cafe.md`,
+`police-station.md`, `techhub.md`, `victory-arch.md`,
+`public-square.md`, `shops.md`, `gathering-venue.md`,
+`sunset-pier.md`, `gazette-office.md` (Hank Pruitt), `homes.md`
+(Dot Kessler). Kit's interview material must reflect each person's
+own voice and notices — a quote from the Clerk cites the count, a
+quote from the Barista describes the room — never generic template
+lines with names swapped in.
+
 ## Roster
 
 | Building | Name | Crew role | Personality |

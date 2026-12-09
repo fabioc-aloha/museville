@@ -73,7 +73,10 @@ flowchart TD
   knows only what publicly happens at their own building, and Kit
   interviews them: their witness statements ride in Kit's packet
   (§10.2) and may be quoted in articles. Full roster, the knowledge
-  rule, and the interview mechanic: `CREW.md`. (The Town Hall Mayor
+  rule, and the interview mechanic: `CREW.md`; every crew member's
+  full character sheet (traits, voice, what they notice) lives in
+  `prompts/crew/`, and witness statements must be written in that
+  person's voice about the things that person notices. (The Town Hall Mayor
   is a crew NPC who runs the building and the vote procedure; she
   does not govern — residents decide by the 70% vote, §7.)
 

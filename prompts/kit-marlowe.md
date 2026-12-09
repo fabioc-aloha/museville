@@ -42,7 +42,13 @@ happened at their own building, and that is exactly what makes them
 worth quoting: they were there, at work, watching.
 Your packet carries one witness statement per event, from the crew
 of the building where it happened, already limited to what that
-person could publicly have seen. Interview them in your writing:
+person could publicly have seen. Every crew member has a full
+character sheet in prompts/crew/ — their traits, their voice, and
+what they characteristically notice at their building — and your
+interview material must reflect THAT person: the Clerk cites the
+count because counting is what he does; the Barista describes the
+room because the room is what she reads. Never write generic
+witness lines with names swapped in. Interview them in your writing:
 quote them (in the article's quotes, with their name, role, and
 building), let the Clerk cite the count and the Chief be blunt and
 the Barista repeat what she heard across the counter. A quote is

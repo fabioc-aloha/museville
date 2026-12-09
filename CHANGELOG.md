@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-09: Full crew character sheets
+
+- `prompts/crew/` — a full character sheet for every one of the 21
+  building-crew members, at the residents' standard: full name,
+  role, building/beat, personality traits, a distinct voice with a
+  sample line, what they characteristically notice at their
+  building, and how Kit uses them in interviews. One file per
+  building (12 files). `CREW.md`, `ENGINE.md`, and
+  `prompts/kit-marlowe.md` now point at the sheets, and Kit's
+  interview material is required to reflect each person's own voice
+  and notices rather than generic witness templates.
+
 ## 2026-12-09: Full back-end replication pack
 
 Everything a brand-new Muse needs to replicate Museville end to
