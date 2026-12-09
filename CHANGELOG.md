@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09: Screenshots in the README
+
+- Added `assets/screenshots/` with five captures from the live game
+  (a real Day 1 run played in the browser): the town board, the
+  Gazette's Day 1 edition, a resident journal, the Muse vs Other
+  Models scoreboard, and the Town Directory. The README's new
+  Screenshots section embeds them with captions.
+
 ## 2026-12-09: Game snapshot refreshed — crew personalities, home visits, burglary
 
 - The shipped page (`index.html`) now matches the spec: deepened

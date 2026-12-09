@@ -69,6 +69,25 @@ is Muse, where the residents can eventually be real Muse agents.
 - **Rules & Research**: the full rules, locations, character table, and
   sources.
 
+## Screenshots
+
+Taken from the live game (a real Day 1 run, played in the browser).
+
+![The town board](assets/screenshots/town.png)
+*The Town tab: the illustrated board, the slim Run control bar, and all 10 resident pieces on their homes.*
+
+![The Museville Gazette, Day 1](assets/screenshots/gazette.png)
+*The Gazette's Day 1 edition: Kit Marlowe's masthead and the first story, with its photojournalism picture and caption of the event itself.*
+
+![A resident journal](assets/screenshots/journal.png)
+*A resident's private journal: goals and personality at the top, the day's plan, and the first-person bedtime entry.*
+
+![Muse vs Other Models](assets/screenshots/comparison.png)
+*Muse vs Other Models: Museville's live tile (Day 1 of this run) beside the paper's five towns and the full results table.*
+
+![The Town Directory](assets/screenshots/directory.png)
+*The Town Directory in Rules & Research: every building's crew, with their personalities, voices, and what they characteristically notice.*
+
 ## Project structure
 
 ```text
