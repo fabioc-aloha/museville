@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-09: Paper figures in the README
+
+- Added `assets/paper/` with the paper's Figure 1 (the only in-world
+  simulation picture the paper or the Emergence blog publishes) and
+  Figure 2 (platform architecture), embedded in the inspiration
+  section as design reference with CC BY 4.0 attribution. The section
+  now also records the settled visual direction: Museville keeps its
+  board-game board; from their look it borrows atmosphere only
+  (weather, scene depth, a public billboard).
+
 ## 2026-12-09: The inspiration section in README
 
 - README gained "The inspiration: the Emergence World paper" — the

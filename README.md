@@ -88,6 +88,24 @@ operator. Per the rule in `AGENTS.md`, none of the study's outcomes
 are ever given to Museville's resident agents — they receive rules,
 roles, and starting conditions only, so their town stays unbiased.*
 
+### From the paper itself
+
+Two images from the paper (CC BY 4.0), kept here as design reference.
+Figure 1 is the only in-world picture the paper or the Emergence blog
+publishes — their town square during the inaugural Town Hall meeting,
+agents gathered at the billboard, live weather in the corner.
+Museville deliberately keeps a board-game board instead (the whole
+town's state at a glance); what it borrows from this look is
+atmosphere: weather, scene depth, a public billboard.
+
+![Figure 1: the Emergence World simulation environment — agents at the town square billboard during the inaugural Town Hall meeting](assets/paper/emergence-world-figure-1.png)
+
+Figure 2 is their platform architecture — simulation kernel, runtime
+environment, world object database. It is the diagram our `ENGINE.md`
+and `BACKEND.md` quietly argue with.
+
+![Figure 2: overview of the Emergence World platform architecture](assets/paper/emergence-world-figure-2-architecture.png)
+
 ## How to run it (in Muse)
 
 Museville runs in Muse. Clone this repo into your Muse workspace and
