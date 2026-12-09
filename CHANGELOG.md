@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09: The inspiration section in README
+
+- README gained "The inspiration: the Emergence World paper" — the
+  study Museville is based on (arXiv:2606.08367): its argument, the
+  five-town design, the per-town results table, normative drift, the
+  Claude deception paradox, the authors' caveats, and where Museville
+  fits as the Muse data point. Includes the clean-room note that the
+  study's outcomes are never given to resident agents.
+
 ## 2026-12-09: Screenshots in the README
 
 - Added `assets/screenshots/` with five captures from the live game
