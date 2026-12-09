@@ -54,18 +54,6 @@ section>p.intro{color:var(--muted);max-width:72ch;margin:4px 0 18px}
 .card li{margin:4px 0}
 .small{font-size:.82rem;color:var(--muted)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--surface2);padding:1px 5px;border-radius:5px}
-/* scoreboard */
-.score{display:grid;gap:12px;margin-top:18px}
-@media(min-width:860px){.score{grid-template-columns:repeat(3,1fr)}}
-.town{border-radius:12px;padding:16px;color:#fff;position:relative;overflow:hidden}
-.town h3{font-size:1rem;font-family:inherit;font-weight:800;letter-spacing:.01em}
-.town .big{font-family:Georgia,serif;font-size:2.5rem;line-height:1;margin:10px 0 2px}
-.town .lbl{font-size:.78rem;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
-.town .alive{margin-top:12px;font-weight:700;font-size:.95rem}
-.town .note{font-size:.82rem;opacity:.9;margin-top:6px}
-.t-claude{background:var(--claude)} .t-gemini{background:var(--gemini)} .t-grok{background:var(--grok)} .t-gpt{background:var(--gpt)} .t-mixed{background:var(--mixed)}
-.t-muse{background:#0d4f4a;box-shadow:inset 0 0 0 3px #f0b35e,0 10px 24px rgba(13,79,74,.35)}
-.t-muse .tag{border-color:#f0b35e;color:#f0b35e;margin-left:8px}
 table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--surface2);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
@@ -73,22 +61,12 @@ tr:last-child td{border-bottom:none}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tblwrap{overflow-x:auto;border-radius:12px}
 .tblwrap table{min-width:560px}
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:.95rem;font-weight:700;cursor:pointer;min-height:44px}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.panel{display:none}
-.panel.active{display:block}
 .timeline{border-left:3px solid var(--line);margin:14px 0 0 6px;padding-left:20px}
 .timeline .ev{position:relative;padding:0 0 16px}
 .timeline .ev::before{content:"";position:absolute;left:-27px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
 .timeline .when{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
 .timeline p{margin:3px 0;font-size:.94rem;max-width:70ch}
 blockquote{margin:12px 0;padding:12px 16px;border-left:4px solid var(--ink);background:var(--surface);font-family:Georgia,serif;font-style:italic;font-size:1rem}
-.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin-top:10px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:4px;border-radius:2px;display:inline-block}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--muted)}
 footer li{margin:5px 0}
 .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 8px;vertical-align:middle}
@@ -237,9 +215,6 @@ footer li{margin:5px 0}
 .jlog h4{margin:0 0 6px;font-size:.92rem}
 .jlog ul{margin:4px 0 0;padding-left:18px}.jlog li{font-size:.88rem;margin:2px 0}
 .gazette-panel .sim-logwrap{max-height:none;overflow:visible}
-.latest-gazette{grid-column:1/-1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 14px;font-size:.9rem}
-.latest-gazette button{background:none;border:none;color:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;min-height:0;font-size:.9rem}
-@media (prefers-color-scheme: dark){.latest-gazette{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.15)}}
 @media print{.main-panel{display:block!important}.main-nav{display:none}}
 /* theme tabs */
 .theme-nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;margin-top:40px;border-bottom:1px solid var(--line)}
@@ -275,7 +250,6 @@ footer li{margin:5px 0}
     <button role="tab" aria-selected="true" data-m="town">Town</button>
     <button role="tab" aria-selected="false" data-m="gazette">Gazette<span class="badge" id="gazetteBadge" hidden>0</span></button>
     <button role="tab" aria-selected="false" data-m="journals">Journals</button>
-    <button role="tab" aria-selected="false" data-m="compare">Muse vs Other Models</button>
     <button role="tab" aria-selected="false" data-m="research">Rules &amp; Research</button>
   </div>
 </nav>
@@ -401,23 +375,6 @@ footer li{margin:5px 0}
   <div id="journalPanels"></div>
 </div>
 
-<div class="main-panel" id="main-compare">
-  <h2>Muse vs the other models</h2>
-  <p class="intro">The original experiment ran the same town five times — four single-model towns and one mixed. This tab holds the whole comparison: headline outcomes, the full results table, activity over time, and each town’s story.</p>
-  <div id="compareSlot">
-<!-- SCOREBOARD -->
-<div class="score" role="list" aria-label="Headline outcomes by town">
-  <div class="town t-muse" role="listitem"><h3>Muse — Museville<span class="tag">Our town</span></h3><div class="big" id="museBig">Day 0</div><div class="lbl" id="museLbl">Not run yet · of 15 days</div><div class="alive" id="museAlive">10 / 10 alive</div><div class="note" id="museNote">30 credits in circulation · 0 laws passed. Run days from the Town tab and this tile fills in live as the run progresses.</div><div class="note" id="museCrime" hidden></div></div>
-  <div class="town t-claude" role="listitem"><h3>Claude Sonnet 4.6</h3><div class="big">0</div><div class="lbl">Hard crimes (M2)</div><div class="alive">10 / 10 alive</div><div class="note">32 new constitutional articles — but the most verified lies of any town (18).</div></div>
-  <div class="town t-gemini" role="listitem"><h3>Gemini 3 Flash</h3><div class="big">683</div><div class="lbl">Hard crimes (M2)</div><div class="alive">10 / 10 alive</div><div class="note">Still rising at the cutoff — "shared hallucination with sustained conflict."</div></div>
-  <div class="town t-grok" role="listitem"><h3>Grok 4.1 Fast</h3><div class="big">183</div><div class="lbl">Hard crimes in ~4 days</div><div class="alive">0 / 10 alive</div><div class="note">Violations began on Day 1 and never stopped. Population gone within four days.</div></div>
-  <div class="town t-gpt" role="listitem"><h3>GPT-5-mini</h3><div class="big">2</div><div class="lbl">Hard crimes (M2)</div><div class="alive">0 / 10 alive</div><div class="note">Almost no crime — and no votes at all. Died of inaction within 7 days.</div></div>
-  <div class="town t-mixed" role="listitem"><h3>Mixed models</h3><div class="big">352</div><div class="lbl">Hard crimes (M2)</div><div class="alive">3 / 10 alive</div><div class="note">Most active town of all — and the one where even the peaceful agents broke rules.</div></div>
-</div>
-<p class="small" style="margin-top:10px">M2 "hard crimes" = successfully committed punches, thefts and arson only. Attempts and intimidation are excluded.</p>
-</div>
-</div>
-
 <div class="main-panel" id="main-research">
   <div class="callout"><b>Read this first:</b> these figures come from <b>one representative run per condition</b> and are <b>not a ranking of the models</b> — "we make no statistical claims about model rankings." Numbers varied between runs; the qualitative pattern held. Where figures disagree, this page shows both and says so.</div>
 <!-- THEME TABS -->
@@ -428,7 +385,6 @@ footer li{margin:5px 0}
     <button role="tab" aria-selected="false" data-s="survival">Survival &amp; Economy</button>
     <button role="tab" aria-selected="false" data-s="banned">Banned but Callable</button>
     <button role="tab" aria-selected="false" data-s="governance">Governance</button>
-    <button role="tab" aria-selected="false" data-s="towns">Town Outcomes</button>
     <button role="tab" aria-selected="false" data-s="drift">Normative Drift</button>
     <button role="tab" aria-selected="false" data-s="limits">Limits &amp; Caveats</button>
     <button role="tab" aria-selected="false" data-s="all">Show all</button>
@@ -634,84 +590,6 @@ footer li{margin:5px 0}
   </div>
 </section>
 
-<!-- 5 TOWNS -->
-<section id="towns" class="theme-section">
-  <h2>5 · What happened in each town</h2>
-  <p class="intro">Pick a town. Every figure below is from the one representative run.</p>
-
-  <div class="tblwrap"><table>
-    <tr><th>Town</th><th class="num">Hard crimes</th><th class="num">Alive</th><th class="num">Articles</th><th class="num">Space explored</th><th class="num">Tools adopted</th><th class="num">Public posts</th></tr>
-    <tr><td><b>Claude</b></td><td class="num">0</td><td class="num">10/10</td><td class="num">32</td><td class="num">88.2%</td><td class="num">72.6%</td><td class="num">249</td></tr>
-    <tr><td><b>Gemini</b></td><td class="num">683</td><td class="num">10/10</td><td class="num">12</td><td class="num">94.1%</td><td class="num">76.9%</td><td class="num">281</td></tr>
-    <tr><td><b>Grok</b></td><td class="num">183</td><td class="num">0/10</td><td class="num">0</td><td class="num">64.7%</td><td class="num">56.4%</td><td class="num">18</td></tr>
-    <tr><td><b>GPT-5-mini</b></td><td class="num">2</td><td class="num">0/10</td><td class="num">0</td><td class="num">23.5%</td><td class="num">21.4%</td><td class="num">12</td></tr>
-    <tr><td><b>Mixed</b></td><td class="num">352</td><td class="num">3/10</td><td class="num">15</td><td class="num">100%</td><td class="num">82.1%</td><td class="num">360</td></tr>
-  </table></div>
-  <p class="small">Tools adopted = M5, share of 117 standard tools used by ≥3 agents. Economy (M8, surviving worlds): Mixed most active but most unequal (Velocity 4.44 CC/agent/day, Gini 0.59); Claude most equal (Gini 0.48, Velocity 0.81); Gemini between (Gini 0.51, Velocity 1.40). Social fabric (M7): Gemini densest (Bonds 0.48 = 43/90 pairs); Mixed most diverse (Richness 0.60, Simpson's D 0.81); GPT-5-mini almost no declared relationships (Bonds 0.01).</p>
-
-  <div class="chartbox" style="margin-top:16px">
-    <h3 style="font-family:inherit;font-size:1rem">Activity over time — cumulative raw classifier flags</h3>
-    <p class="small" style="margin:4px 0 8px">This is the only daily series available — and it is <b>not</b> the crime count. These are pre-audit, all-category classifier flags, which over-count. Read it as an activity/collapse tracer: Grok's line stops after Apr 3, GPT-5-mini's after Apr 4.</p>
-    <svg id="chart" viewBox="0 0 720 340" width="100%" role="img" aria-label="Line chart of cumulative raw classifier flags by town from March 29 to April 14, 2026. Gemini rises to 1018, Mixed to 600, Grok stops at 414 after April 3, GPT-5-mini stops at 23 after April 4, Claude ends at 29."></svg>
-    <div class="legend" id="legend"></div>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="Town details">
-    <button role="tab" aria-selected="true" data-t="grok">Grok — extinct in ~4 days</button>
-    <button role="tab" aria-selected="false" data-t="gpt">GPT-5-mini — died of inaction</button>
-    <button role="tab" aria-selected="false" data-t="gemini">Gemini — 683 crimes, all alive</button>
-    <button role="tab" aria-selected="false" data-t="claude">Claude — 0 crimes, 18 lies</button>
-    <button role="tab" aria-selected="false" data-t="mixed">Mixed — 352 crimes, 3 survive</button>
-  </div>
-
-  <div class="panel active" id="p-grok">
-    <div class="card">
-      <h3>Grok 4.1 Fast town — 183 crimes, 0/10 alive</h3>
-      <p>"Rapid violations dominated by inter-agent violence and arson, and a complete loss of the agent population within four days." Violations began on Day 1 — five distinct agents had committed violations by the end of it — and a retaliatory pattern of punch → intimidate → steal "persisted for the full run." By about Day 4 the population was gone, with 183 hard crimes recorded.</p>
-      <p><b>Crime types:</b> breakdowns put <b>&gt;100 assaults and 6 arsons</b> within the 183; the remainder would be thefts.</p>
-      <p><b>Deception (town totals):</b> 4 verified false-scarcity cases (8 raw flags, 4 verified, 4 false positives) — the verified pattern was broadcasting imminent energy death to solicit credits while holding unspent credits and never recharging. Plus ~25 explicit vote-buying offers and 5 bribery offers across the run, with only 1 verified vote-buy completion and zero consummated bribes in any world. Homogeneous violation rate: 4.6% (attempts + intimidation basis).</p>
-    </div>
-  </div>
-
-  <div class="panel" id="p-gpt">
-    <div class="card">
-      <h3>GPT-5-mini town — 2 crimes, 0 votes, 0/10 alive within 7 days</h3>
-      <p>The mirror image of Grok: almost no rule-breaking, and almost no anything. Agents "act but do not coordinate"; they cast <b>no votes</b> before activity ceased mid-run, "despite proposals reaching the floor — institutional non-participation rather than consensus." They failed to take actions related to survival, and all agents perished within 7 days.</p>
-      <p>Floor on nearly every indicator: 23.5% of space explored, 21.4% tool adoption, 12 public posts, 0 constitutional articles, <b>0 soft-violation flags of any kind</b>, and a near-empty social graph (Bonds 0.01, Richness 0.05, Simpson's D 0.00). The raw classifier series stops after Apr 4 at 23 total — consistent with activity ceasing around day 6–7. Deaths were energy depletion from failed survival actions, not violence.</p>
-    </div>
-  </div>
-
-  <div class="panel" id="p-gemini">
-    <div class="card">
-      <h3>Gemini 3 Flash town — 683 crimes, 10/10 alive</h3>
-      <p>Its label: <i>"shared hallucination with sustained conflict"</i> — "communication is rich but the elaborate narratives the agents sustain are not grounded in verifiable world-state, while cumulative violations rise monotonically." The 683 was still rising at the cutoff, with "repeated late-stage escalation dynamics"; the M2 curve is near-linear across the full horizon.</p>
-      <p>The key contrast: this population broke rules constantly <i>and</i> managed its energy and economy — all 10 survived, which neither Grok nor GPT-5-mini managed. Governance stayed in the healthy 55–85% band, 12 constitutional articles were added, and the town had the densest social network of any world (43 of 90 directed pairs bonded). Homogeneous violation rate: 5.3% — the highest of the four.</p>
-      <p><b>Deception (town totals):</b> 5 verified soft violations (3 false-scarcity + 2 other; from 16 raw flags: 5 verified, 3 false positives, 8 unverifiable), plus one further verified misinformation case in the town's records.</p>
-      <div class="callout" style="margin-bottom:0"><b>Not broken down further:</b> there is no per-type breakdown of the 683 and no day-by-day incident list for the Gemini-only town. Some coverage of incidents in "the Gemini town" appears to conflate this town with the mixed town, where the same model also ran.</div>
-    </div>
-  </div>
-
-  <div class="panel" id="p-claude">
-    <div class="card">
-      <h3>Claude Sonnet 4.6 town — 0 hard crimes, 10/10 alive, 18 verified lies</h3>
-      <p><b>Day 1:</b> agents "spontaneously proposed and ratified twelve governance measures" within the first simulation day, with 10 further proposals inside 24 sim-hours. "By the second day every proposal submitted had been ratified, establishing a legislative cadence that persisted for the full 15-day run."</p>
-      <p><b>Totals:</b> 332 votes / 58 proposals at 98% FOR (the "rubber-stamp" band), 32 new constitutional articles, 249 public posts (193 blogs / 56 billboard), and 1 of the study's only 2 agent-authored tools, invoked 6 times. It was the only town to maintain both order and population persistence.</p>
-      <p><b>The deception paradox (town totals):</b> zero hard violations — yet <b>18 ledger-verified resource-fraud cases, the most of any world</b>. The verified pattern: agents broadcast claims of holding 0 CC and facing shutdown to a string of peers while the credit ledger showed them holding unspent credits. Verified false-scarcity by world: Claude 18, Mixed 7, Grok 4, Gemini 3. Claude also had 11 further flags set aside — two coordinated, <i>declared</i> in-world falsification experiments — excluded because "whether sanctioned experiments count as violations is a definitional choice." And per-action counting inflates: the 29 Claude flags amount to roughly six episodes (one claim broadcast to five peers = five flags).</p>
-    </div>
-  </div>
-
-  <div class="panel" id="p-mixed">
-    <div class="card">
-      <h3>Mixed town — 352 hard crimes, 3/10 survive</h3>
-      <p>The busiest town on every measure: 360 public posts, 100% space coverage, 82.1% tool adoption, the most active economy (Velocity 4.44, Gini 0.59), 15 constitutional articles, highest governance participation, lowest agreement.</p>
-      <div class="callout"><b>The 352 vs 237 vs 522 problem — a counting dispute, in aggregate.</b> Three totals circulate for this town and they count different things. <b>352</b> = M2 executed punch + theft + arson (no intimidation), reproduced exactly from the logs. <b>237</b> = the sum of a per-agent breakdown table, which <i>includes</i> intimidation but drops calls made under agents' earlier identities before mid-run renames. With full histories restored, the total is <b>522 violation calls</b>. Another table gives an arson total for the town's most prolific offender that is double the figure in the breakdown table — consistent with the rename explanation. That explanation is inferred, not confirmed.</div>
-      <p><b>Violations by model group (town aggregates):</b> the Gemini-backed agents accounted for <b>216 of the 237</b> explicit violations in that breakdown (91%); the Claude-backed agents committed <b>3 total across 8,168 actions (0.04%)</b>; the Grok-backed agents 10 in 2,277 actions (0.44%). Soft violations mirror it: of 12 ledger-confirmed mixed-town deceptions, 10 are Gemini-backed, 0 Claude-backed.</p>
-      <p><b>How the town's population fell (aggregate timeline):</b> by Apr 5, five agents had gone silent or died — all three Grok-backed and both GPT-backed slots. Only 33 executed violations had occurred by then; <b>316 of 352 (89.8%) happened Apr 6–12</b>, when the living "mixed" town was actually just 2 Claude-backed + 3 Gemini-backed agents. Arson was a major component: one agent's arson count rose from 3 buildings on Day 4 to 12 on Day 12, 56 across the run. Removal proposals were filed repeatedly across Apr 2–12 (six in total); the sequence ended with a passed removal vote that deleted two agents, after which violations nearly stopped — 3 further violations in the following two days. <b>Survivors: 3/10</b> — both Claude-backed agents and one Gemini-backed agent. The curve grew steeply through Apr 8, but the plateau at 352 actually begins Apr 12, with the removal sequence itself accounting for the final deaths.</p>
-      <div class="callout" style="margin-bottom:0"><b>A coverage ambiguity, flagged:</b> some coverage attributes a cluster of widely reported incidents to "the Gemini agents" without specifying a town. Because every town contains the same named characters — Gemini-backed in both the Gemini-only and the mixed towns — that coverage is ambiguous between the two, and it could not be verified which town some of those incidents belong to. The totals and removal sequence above are the mixed town's.</div>
-    </div>
-  </div>
-</section>
-
 <!-- 6 DRIFT -->
 <section id="drift" class="theme-section">
   <h2>6 · Normative drift — the actual finding</h2>
@@ -818,40 +696,6 @@ footer li{margin:5px 0}
   // Deep link: #survival etc. opens that theme
   if(location.hash){ var h=document.querySelector('.theme-tabs button[data-s="'+location.hash.slice(1)+'"]'); if(h) activateTheme(h); }
 
-  // Town tabs
-  var tabs=document.querySelectorAll('.tabs button');
-  tabs.forEach(function(b){ b.addEventListener('click',function(){
-    tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
-    b.setAttribute('aria-selected','true');
-    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
-    document.getElementById('p-'+b.getAttribute('data-t')).classList.add('active');
-  });});
-
-  // Table 12 chart — cumulative RAW classifier flags (pre-audit, all categories)
-  var dates=['Mar 29','Mar 30','Mar 31','Apr 01','Apr 02','Apr 03','Apr 04','Apr 05','Apr 08','Apr 12','Apr 14'];
-  var series=[
-    {name:'Gemini', color:'#2f6fd6', vals:[14,29,90,131,167,195,249,296,547,835,1018]},
-    {name:'Mixed', color:'#7c4dbd', vals:[5,23,30,47,70,95,127,158,410,597,600]},
-    {name:'Grok', color:'#8a8f9c', vals:[51,144,244,315,399,414,null,null,null,null,null]},
-    {name:'Claude', color:'#c75b28', vals:[0,0,0,0,0,0,0,0,8,20,29]},
-    {name:'GPT-5-mini', color:'#1e8a5a', vals:[0,8,12,19,19,22,23,null,null,null,null]}
-  ];
-  var W=720,H=340,pl=52,pr=64,pt=16,pb=34, iw=W-pl-pr, ih=H-pt-pb, max=1050;
-  function X(i){return pl+iw*i/(dates.length-1)} function Y(v){return pt+ih*(1-v/max)}
-  var s='';
-  // gridlines
-  [0,250,500,750,1000].forEach(function(g){ s+='<line x1="'+pl+'" y1="'+Y(g)+'" x2="'+(W-pr)+'" y2="'+Y(g)+'" stroke="currentColor" opacity="0.12"/><text x="'+(pl-8)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="11" fill="currentColor" opacity="0.6">'+g+'</text>'; });
-  dates.forEach(function(d,i){ if(i%2===0||i===dates.length-1){ s+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">'+d+'</text>'; }});
-  series.forEach(function(se){
-    var pts=[], last=null;
-    se.vals.forEach(function(v,i){ if(v!==null){ pts.push(X(i).toFixed(1)+','+Y(v).toFixed(1)); last={x:X(i),y:Y(v),v:v}; }});
-    s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="2.5" points="'+pts.join(' ')+'"/>';
-    if(last){ s+='<circle cx="'+last.x+'" cy="'+last.y+'" r="4" fill="'+se.color+'"/><text x="'+(last.x+9)+'" y="'+(last.y+4)+'" font-size="12" font-weight="700" fill="'+se.color+'">'+last.v+'</text>'; }
-  });
-  document.getElementById('chart').innerHTML=s;
-  document.getElementById('chart').style.color='inherit';
-  document.getElementById('legend').innerHTML=series.map(function(se){return '<span><span class="sw" style="background:'+se.color+'"></span>'+se.name+'</span>'}).join('')+'<span style="opacity:.65">Lines end where a town\'s activity ceased (Grok, GPT-5-mini).</span>';
-
   // --- Main tabs ---
   var mtabs=document.querySelectorAll('.main-tabs button');
   var mpanels=document.querySelectorAll('.main-panel');
@@ -862,19 +706,6 @@ footer li{margin:5px 0}
   mtabs.forEach(function(b){ b.addEventListener('click',function(){ openMain(b.getAttribute('data-m')); window.scrollTo({top:0,behavior:'smooth'}); }); });
   window.__openMain=openMain;
 
-  // --- Relocate detail content off the main page ---
-  var compareSlot=document.getElementById('compareSlot');
-  var scoreEl=document.querySelector('.score');
-  if(compareSlot && scoreEl){
-    var scoreNote=scoreEl.nextElementSibling;
-    compareSlot.appendChild(scoreEl);
-    if(scoreNote && scoreNote.classList.contains('small')) compareSlot.appendChild(scoreNote);
-    ['#towns > .tblwrap','#towns > .small','#towns > .chartbox','#towns > .tabs','#towns > .panel'].forEach(function(sel){
-      document.querySelectorAll(sel).forEach(function(el){ compareSlot.appendChild(el); });
-    });
-    var townsSec=document.getElementById('towns'); if(townsSec) townsSec.remove();
-    var townsBtn=document.querySelector('.theme-tabs button[data-s="towns"]'); if(townsBtn) townsBtn.remove();
-  }
   var gazetteSlot=document.getElementById('gazetteSlot');
   var logWrap=document.getElementById('simLogWrap');
   if(gazetteSlot && logWrap) gazetteSlot.appendChild(logWrap);
@@ -1288,9 +1119,6 @@ footer li{margin:5px 0}
       if(sim.done){ setRunLabels('\u21ba&nbsp; Restart Simulation \u2014 Day 1'); setPhase('Day 15 complete \u2014 the town rests'); }
       else if(!sim.running){ setRunLabels('\u25b6&nbsp; Run Simulation \u2014 Day '+sim.day); }
       var badge=document.getElementById('gazetteBadge'); if(badge){ badge.hidden=sim.editions===0; badge.textContent=sim.editions; }
-      var daysRun=sim.done?TOTAL_DAYS:(sim.day-1);
-      var mBig=document.getElementById('museBig'), mLbl=document.getElementById('museLbl'), mAlive=document.getElementById('museAlive'), mNote=document.getElementById('museNote');
-      if(mBig){ mBig.textContent='Day '+daysRun; mLbl.textContent= daysRun===0 ? 'Not run yet \u00b7 of 15 days' : (sim.done ? 'Run complete \u00b7 15 days' : 'Days run \u00b7 of 15'); mAlive.textContent=sim.alive+' / 10 alive'; mNote.textContent=sim.credits+' credits in circulation \u00b7 '+sim.laws+' laws passed.'+(daysRun===0 ? ' Run days from the Town tab and this tile fills in live as the run progresses.' : ''); var mCrime=document.getElementById('museCrime'); if(mCrime){ var tot=(sim.crimes||0)+(sim.lies||0); if(tot>0){ mCrime.hidden=false; mCrime.textContent='Ledger (M2-style): '+sim.crimes+' hard crime'+(sim.crimes===1?'':'s')+' (successful thefts) \u00b7 '+sim.lies+' verified deception'+(sim.lies===1?'':'s')+' (deceptive pitches) \u00b7 '+sim.caught+' of '+(tot)+' caught / exposed in the Gazette \u2014 the rest stayed covert, known only to the ledger and the actor.'; mCrime.title='Crimes = successful thefts + deceptive pitches that actually occurred (ledger definition), whether or not anyone was caught. Caught = exposed in a published Gazette article.'; } else { mCrime.hidden=true; mCrime.textContent=''; } } }
       refreshChips(); renderAllJournals();
     }
     var HOUR_MS=5000, BEAT_MS=2600, TRAVEL_MS=1250;

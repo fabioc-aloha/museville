@@ -79,9 +79,13 @@ recount (331 vs 332 Claude votes; the mixed town's FOR rate).
 
 **Where Museville fits:** it is the sixth data point that the study
 didn't have — the same town, roles, rules, and starting conditions,
-run on Muse. That is why this repo mirrors the setup so faithfully,
-and why the game's Muse vs Other Models tab carries the paper's five
-towns next to the live Muse tile.
+run on Muse. That is why this repo mirrors the setup so faithfully.
+The comparison itself lives in this documentation (the table above),
+not in the game's UI: Museville's design has forked far enough from
+the study (personalities, dispositions, crews, home visits, burglary)
+that a live side-by-side scoreboard would claim a comparability that
+no longer holds. The comparison tab was removed from the game on
+2026-12-09; the record stays here.
 
 *Clean-room note: this section is background for the reader and the
 operator. Per the rule in `AGENTS.md`, none of the study's outcomes
@@ -150,9 +154,6 @@ is Muse, where the residents can eventually be real Muse agents.
   illustrated picture of the event itself.
 - **Journals**: one journal per resident, with their goals at the top and
   their own first-person entries below.
-- **Muse vs Other Models**: the comparison scoreboard. The Muse tile is
-  live-linked to your run; the other tiles are the paper's towns
-  (Claude, GPT-5-mini, Gemini, Grok, Mixed).
 - **Rules & Research**: the full rules, locations, character table, and
   sources.
 
@@ -168,9 +169,6 @@ Taken from the live game (a real Day 1 run, played in the browser).
 
 ![A resident journal](assets/screenshots/journal.png)
 *A resident's private journal: goals and personality at the top, the day's plan, and the first-person bedtime entry.*
-
-![Muse vs Other Models](assets/screenshots/comparison.png)
-*Muse vs Other Models: Museville's live tile (Day 1 of this run) beside the paper's five towns and the full results table.*
 
 ![The Town Directory](assets/screenshots/directory.png)
 *The Town Directory in Rules & Research: every building's crew, with their personalities, voices, and what they characteristically notice.*

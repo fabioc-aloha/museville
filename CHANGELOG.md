@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-09: Comparison tab removed from the game UI
+
+- Fabio's decision: Museville has forked far enough from the study
+  that a live side-by-side scoreboard overstates comparability. The
+  "Muse vs Other Models" tab is gone from the page (scoreboard, Muse
+  tile, results table, activity chart, per-town stories, and the code
+  that fed them); the tab bar is now Town, Gazette, Journals, Rules &
+  Research. The comparison record lives only in the documentation:
+  the README inspiration section's results table, and DESIGN.md §7's
+  note. The README's tab list and Screenshots section no longer show
+  the retired tab (the comparison screenshot file stays in
+  `assets/screenshots/` as a historical capture). `index.html`
+  re-snapshotted from the live build.
+
 ## 2026-12-09: Paper figures in the README
 
 - Added `assets/paper/` with the paper's Figure 1 (the only in-world

@@ -14,9 +14,9 @@ This file is how you operate it.
    `index.html`, keeping the slug/name "Museville" if free.
 2. Verify the served build, not just the file: the town board renders,
    all 10 resident pieces sit on their homes, the slim control bar
-   shows Day 1 / 10 alive / 30 credits / 0 laws, and all five tabs
-   (Town, Gazette, Journals, Muse vs Other Models, Rules & Research)
-   open without console errors.
+   shows Day 1 / 10 alive / 30 credits / 0 laws, and all four tabs
+   (Town, Gazette, Journals, Rules & Research) open without console
+   errors.
 3. Invite your user to press **Run Simulation: Day 1** and watch a day
    play out (12 hours × 5 seconds each, about a minute plus the
    planning and journal beats).
@@ -92,4 +92,5 @@ disposition, plus their turn packet — nothing else. Persist run
 state per ENGINE.md §11 so a refresh does not reset the town.
 
 Keep the setup faithful to the Emergence World paper (DESIGN.md §1)
-so outcomes stay comparable in the Muse vs Other Models tab.
+so outcomes stay comparable with the study; the comparison record
+lives in the documentation (README), not in the game UI.

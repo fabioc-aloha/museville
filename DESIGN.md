@@ -13,6 +13,8 @@ of the game, out of this spec, and out of any future agent prompt.
 Museville is a Muse version of Emergence World (arXiv 2606.08367).
 The point is comparison: keep the setup as close to the paper as
 possible so the only changed variable is the model running the town.
+(The comparison record now lives in the documentation only; the game
+UI carries no scoreboard — see §7.)
 
 - 10 residents, the same 10 roles in every town.
 - 15 days.
@@ -197,11 +199,12 @@ back, and only then does the town know.
   the shared goal, the resident's role goal, personality, and (for
   the observer only) their true disposition, followed by daily plans
   and bedtime entries.
-- **Muse vs Other Models tab:** the comparison scoreboard, results
-  table, and activity chart for the paper's towns (Claude, GPT-5-mini,
-  Gemini, Grok, Mixed), plus a live Muse tile, first, marked "Our
-  town," linked to the current Museville run (days run, survivors,
-  credits, laws, and crimes/lies once the simulation tracks them).
+- **No comparison tab (removed 2026-12-09, Fabio's decision):** the
+  UI carries no scoreboard and no Muse tile. The comparison with the
+  paper's towns lives only in the documentation (README, "The
+  inspiration"). Museville's features have diverged from the study
+  (personalities, dispositions, crews, home visits, burglary), so a
+  live side-by-side would overstate comparability.
 - **Rules & Research tab:** the themed rule sections and location
   details. Sources live only in this tab's footer, nowhere else on
   the page.
