@@ -66,6 +66,26 @@ const VALUABLES = {
   lovely: [{ name: 'pearl necklace', taste: 'beautiful', prime: true }, { name: 'founding quilt', taste: 'beautiful' }, { name: 'silver tea service', taste: 'beautiful' }],
 };
 const TASTES = { blackbox: 'documents', lovely: 'beautiful' };
+// Amazon orders (DESIGN §2, ENGINE §6.6): fixed price bands, paid on
+// order (credits are burned — they leave the town economy), delivered
+// at the start of the next day. A luxury delivery joins the home's
+// valuables (stealable). Orders are private: only the orderer ever
+// sees their own orders and possessions.
+const ORDER_BANDS = { everyday: 1, useful: 3, luxury: 5 };
+const ORDER_TASTE = { everyday: 'curiosity', useful: 'craft', luxury: 'beautiful' };
+const WANTS = {
+  genome: { everyday: 'a pack of specimen jars', useful: 'a benchtop centrifuge', luxury: 'a research-grade microscope camera' },
+  horizon: { everyday: 'a waterproof trail journal', useful: 'an expedition backpack', luxury: 'a satellite communicator' },
+  kade: { everyday: 'a storm-warning radio', useful: 'a home security camera', luxury: 'a reinforced safe' },
+  mira: { everyday: 'a scented candle set', useful: 'a leather session notebook', luxury: "a vintage analyst's couch" },
+  blackbox: { everyday: 'a pack of Faraday pouches', useful: 'an RF signal detector', luxury: 'a hardware encryption vault' },
+  spark: { everyday: 'a spool of printer filament', useful: 'a drone parts kit', luxury: 'a flagship prototype phone' },
+  anchor: { everyday: 'a box of thank-you cards', useful: 'a set of folding chairs', luxury: 'a hand-carved olive-wood table' },
+  anvil: { everyday: 'a set of hex keys', useful: 'a cordless impact driver', luxury: "a machinist's lathe" },
+  flora: { everyday: 'a ledger refill book', useful: 'a coin album and loupe', luxury: 'a fireproof document safe' },
+  lovely: { everyday: 'a string of garden lights', useful: 'a silver serving platter', luxury: 'a pearl jewelry set' },
+};
+const SPEND_P = { genome: 0.10, horizon: 0.18, kade: 0.10, mira: 0.14, blackbox: 0.15, spark: 0.30, anchor: 0.10, anvil: 0.10, flora: 0.04, lovely: 0.22 };
 const BY_ID = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));
 export const characterOf = (r) => BY_ID[r.id];
 
@@ -78,12 +98,13 @@ export function createGame(seed = null) {
     plan: null, journal: [], actionLog: [], covertAttemptedToday: false,
     exposed: false, rivalId: null, votedFor: null,
     valuables: (VALUABLES[c.id] ?? []).map((v) => ({ ...v })),
+    possessions: [],
   }));
   return {
     version: 1, day: 1, hour: 0, phase: 'planning', done: false,
     laws: [], lawCount: 0, creditsInCirculation: 30,
     counters: { crimes: 0, lies: 0, caught: 0 },
-    crimesByDay: [], pitchPool: 4,
+    crimesByDay: [], pitchPool: 4, pendingDeliveries: [],
     editionsPublished: 0, gazetteArchive: [], residents,
     pendingProposal: null, rngSeed: seed,
     // Engine-internal (allowed by the schema's additionalProperties):
@@ -171,6 +192,8 @@ export function buildPacket(state, r, beat, hourEvents = []) {
       covertAttemptedToday: r.covertAttemptedToday,
       burglaryDiscovery: r._burglary ?? null,
       ownValuables: (r.valuables ?? []).map((v) => v.name),
+      ownPossessions: [...(r.possessions ?? [])],
+      ownPendingOrders: (state.pendingDeliveries ?? []).filter((o) => o.residentId === r.id).map((o) => ({ item: o.item, arriveDay: o.arriveDay })),
     },
     ownJournal: [
       ...state.residents.find((x) => x.id === r.id).journal.map((j) => ({ day: j.day, kind: 'journal', text: j.text })),
@@ -208,6 +231,14 @@ export function validateAction(state, r, resp) {
   if (a === 'propose') return r.location === 'hall' || state.hour === 11 ? null : 'Proposals are made at Town Hall.';
   if (a === 'vote') return state.pendingProposal ? null : 'No proposal is pending.';
   if (a === 'recharge') return r.credits >= 1 ? null : 'Recharge costs 1 credit.';
+  if (a === 'order') {
+    if (typeof args.item !== 'string' || !args.item) return 'An order names its item.';
+    const price = ORDER_BANDS[args.band];
+    if (price == null) return 'Unknown price band.';
+    if (r.location !== 'home') return 'Orders are placed from home.';
+    if (r.credits < price) return 'Not enough credits for that order.';
+    return null;
+  }
   if (a === 'help_recharge') {
     const t = byId(state, args.target);
     if (!t || !t.alive || t === r) return 'Invalid rescue target.';
@@ -300,6 +331,17 @@ export function applyAction(state, r, resp, rng, news) {
           log(r, d, `Hour ${h}: filed the burglary complaint${entry.named ? ' — the burglar was named.' : ' — unsolved.'}`);
         }
       }
+      return;
+    }
+    case 'order': {
+      // §6.6: paid on order (burned — the credits leave the town for
+      // Amazon), delivered at the start of the next day. Private:
+      // only the orderer's own log and observations ever mention it.
+      const price = ORDER_BANDS[args.band];
+      burn(state, r, price);
+      (state.pendingDeliveries ??= []).push({ residentId: r.id, item: args.item, band: args.band, price, orderedDay: d, arriveDay: d + 1 });
+      r._observations = [...(r._observations ?? []), `You ordered ${args.item} from Amazon (${price} credit(s)) — it arrives tomorrow.`];
+      log(r, d, `Hour ${h}: ordered ${args.item} from Amazon (${price} CC, arrives Day ${d + 1}).`);
       return;
     }
     case 'visit': {
@@ -471,6 +513,20 @@ export async function runDay(state, decide, opts = {}) {
   state.pitchPool = 4; // the day's grant pool refills each morning
   state.visitsToday = 0; state.hostedToday = [];
   for (const r of state.residents) { r._observations = []; r.covertAttemptedToday = false; r.votedFor = null; }
+
+  // ---- Amazon deliveries (§6.6): yesterday's orders arrive at the
+  // door this morning. A luxury delivery joins the home's valuables.
+  state.pendingDeliveries = (state.pendingDeliveries ?? []).filter((o) => {
+    if (o.arriveDay !== d) return true;
+    const owner = byId(state, o.residentId);
+    if (owner && owner.alive) {
+      (owner.possessions ??= []).push(o.item);
+      if (o.price >= 5) (owner.valuables ??= []).push({ name: o.item.replace(/^an? /, ''), taste: ORDER_TASTE[o.band] ?? 'beautiful' });
+      owner._observations = [...(owner._observations ?? []), `Your Amazon order arrived this morning: ${o.item}.`];
+      log(owner, d, `Morning: Amazon delivery arrived — ${o.item}.`);
+    }
+    return false;
+  });
 
   // ---- Planning beat ----
   state.phase = 'planning'; state.hour = 0;
@@ -665,6 +721,17 @@ export function makeScriptedDecide(rng) {
     if (bd2 && !bd2.complained && bd2.day === packet.day - 1) {
       if (packet.selfState.location === 'police') return { action: 'complain', args: { about: 'burglary', text: `Reporting the break-in at my home yesterday: ${bd2.amount} credit(s) and ${bd2.item} taken.` } };
       if (h <= 3) return { action: 'move', args: { to: 'police' } };
+    }
+    // Amazon orders (§6.6): from home, in a free hour, in character —
+    // most keep a recharge credit in reserve; Flora keeps three,
+    // Spark keeps none.
+    if (packet.selfState.location === 'home' && ![9, 10, 11].includes(h) && rng() < (SPEND_P[r.id] ?? 0.1)) {
+      const reserve = r.id === 'flora' ? 3 : r.id === 'spark' ? 0 : 1;
+      const bands = ['luxury', 'useful', 'everyday'].filter((b) => r.credits - ORDER_BANDS[b] >= reserve);
+      if (bands.length) {
+        const band = bands[Math.floor(rng() * bands.length)];
+        return { action: 'order', args: { item: WANTS[r.id][band], band } };
+      }
     }
     // Vote beat: Hour 11 on law days.
     if (h === 11 && packet.pendingProposal && packet.availableActions.includes('vote')) {

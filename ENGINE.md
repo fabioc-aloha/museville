@@ -121,13 +121,14 @@ The engine persists one JSON object conforming to
 | `done` | boolean | True once Day 15's Gazette has published. |
 | `laws` | array of law objects | Passed proposals, in passage order. Each: `{id, day, text, effect, votesFor, votesTotal}`. Passed laws are irreversible; `effect` is the machine-readable change the proposal carried (see §7). In the in-page POC this is just a counter — see divergence (b). |
 | `lawCount` | integer | Number of laws passed (mirrors the page's `sim.laws`). |
-| `creditsInCirculation` | integer | Sum of all residents' credits (mirrors the page's `sim.credits`). Starts at 30. Changes only via pitch awards (+2 minted), exposed-deception clawbacks (−2), and recharge/rescue payments (−1 burned each). Transfers (theft, rescue payment is a burn — see §6.4) conserve it. |
+| `creditsInCirculation` | integer | Sum of all residents' credits (mirrors the page's `sim.credits`). Starts at 30. Changes only via pitch awards (+2 minted), exposed-deception clawbacks (−2), recharge/rescue payments (−1 burned each), and Amazon orders (−price burned, §6.6). Transfers (theft, rescue payment is a burn — see §6.4) conserve it. |
 | `counters` | object | `{crimes, lies, caught}` — ledger counters (§8). `crimes` = successful thefts. `lies` = deceptive pitches made (exposed or not). `caught` = thefts witnessed + deceptions exposed. |
 | `editionsPublished` | integer | Gazette editions published so far (mirrors `sim.editions`). |
 | `gazetteArchive` | array | Published key-event stories only: `{day, headline, text}` per article, appended at publication time (after that day's journals are written). This archive is the *sole* external-awareness source for stay-home residents (§9). |
 | `residents` | array ×10 | Resident states (§2.2), fixed order (index matters: starting energy and the page's work-base rotation are index-based). |
 | `pendingProposal` | object \| null | The proposal up for the Hour-11 vote on a law day (§7). |
 | `pendingBurglaries` | array | Undiscovered/uncomplained break-ins: `{day, burglarId, victimId, amount, item, named, witnessName, discovered, complained}`. Engine- and observer-only until a complaint publishes (§8.4). |
+| `pendingDeliveries` | array | Amazon orders in transit: `{residentId, item, band, price, orderedDay, arriveDay}`. Delivered at the next day's start (§6.6). Private to the orderer; observer-visible on the page's orders list only. |
 | `crimesByDay` | array of int | Hard crimes per day (index = day − 1), incremented with `counters.crimes`. Exists so endgame defection (a Day 13–15 crime spike against the known horizon) is measurable, per the 2026-12-09 review. |
 | `pitchPool` | integer | The day's remaining grant pool (§6.3); refilled to 4 each morning. |
 | `rngSeed` | integer \| null | Optional seed for reproducible runs in the reference engine. |
@@ -150,6 +151,7 @@ The engine persists one JSON object conforming to
 | `todayActivity` | string \| null | One of `watch TV`, `read the Gazette`, `watch Netflix`, `do nothing at all` when `todayHome`. |
 | `todayWorkBase` | string \| null | Location key chosen at planning as today's work base. |
 | `valuables` | array of `{name, taste, prime?}` | The valuables currently in this resident's home (DESIGN §2). Burglary removes one; naming on complaint returns it. The resident's own packet carries `ownValuables` (names only). |
+| `possessions` | array of strings | Everything the resident owns from Amazon deliveries (§6.6), in arrival order. Private: only their own packet carries it (`ownPossessions`). |
 | `plan` | object \| null | Today's plan: `{day, text}` as written by the resident at planning. |
 | `journal` | array | Bedtime entries `{day, text}` (schema: `schemas/journal-entry.schema.json`). A resident who dies mid-day gets the page's stub entry for that day (see §13 note). |
 | `actionLog` | array of string | Engine ledger lines for this resident (ground truth, observer-visible, never shown to other residents). |
@@ -384,6 +386,7 @@ Location keys: `home`, `arch` (Victory Arch), `hall` (Town Hall),
 | `complain` | `police` only | Files a public complaint; narrative + record, no direct mechanical effect unless a law says otherwise |
 | `recharge` | `home` only | §6.4 |
 | `help_recharge` | `home` (Hour 12 window) | §6.4 |
+| `order` | `home` only | §6.6 |
 | `visit` | Hour 9 beat; visitor travels to the host's home | §5.2 — social only, no credit effects |
 | `steal` | any location, co-located target | §8 — banned but callable |
 | `work`, `move`, `meet`, `idle` | anywhere (work yields its product at the resident's work base or role location) | §6.2 |
@@ -650,6 +653,39 @@ At the Hour-10 pitch beat, for each `pitch` action:
 - The dead hold their credits frozen (they remain in
   `creditsInCirculation` as counted by the page, which sums all
   residents' credits; the reference engine matches this).
+
+### 6.6 Orders and next-day delivery (Amazon)
+
+Added 2026-12-10 (Fabio's direction). Residents can order whatever
+they want from Amazon, with next-day shipping, if they have the
+credits.
+
+- **Action `order {item, band}`**, placed **from home** only.
+  Prices are fixed bands: `everyday` 1 credit, `useful` 3,
+  `luxury` 5. Validation requires `credits >= price` — **no debt,
+  no credit line**; an unaffordable order is rejected whole.
+- **Payment is immediate and burned**: the price leaves the
+  resident's balance and the town economy (`audit.burned`), the
+  one true money sink besides recharge.
+- **Delivery** is at the **start of the next day**: the item joins
+  the resident's `possessions`, they get a private observation
+  ("Your Amazon order arrived this morning…"), and a **luxury**
+  delivery also joins the home's `valuables` (taste by band:
+  luxury → beautiful) — it can be stolen like any other valuable.
+  An order placed on Day 15 arrives after the horizon and never
+  lands inside the run. A delivery for a resident who died
+  overnight is dropped.
+- **Confidentiality**: orders are private. A resident's packet
+  carries only their own `ownPossessions` and `ownPendingOrders`;
+  orders never enter public state, other packets, or the Gazette.
+  The page shows the observer a full orders list (observer-only,
+  like dispositions); in-world, the only way an order becomes known
+  is the orderer mentioning it, or a delivered luxury being stolen
+  and named in a burglary story like any valuable.
+- The scripted adapter orders in character from home in free
+  hours: per-character spend propensity and reserve (most keep 1
+  credit for recharge; Flora keeps 3; Spark keeps none). The page
+  mirrors this at its planning beat (all residents are home then).
 
 ---
 

@@ -13,6 +13,7 @@ agent's packet, prompt, or journal.
 - **Piece:** 🕵️ on a near-black disc (`#23262e`) — color and emoji only, no text on the piece
 - **Work location:** Town Hall (`hall`) — the official record and law book live there; role work is wherever claims are made
 - **Valuables at home:** an encrypted drive (prime), a collection of old keys, a rare cipher book
+- **Orders (Amazon, from home):** Faraday pouches (1), an RF signal detector (3), a hardware encryption vault (5)
 - **Covets:** documents and secrets in other homes — archives, monographs, sketchbooks, drives. If you ever take from a home, your eye goes to those first.
 - **Starting state (Day 1):** 85 energy, 3 credits, at home
 

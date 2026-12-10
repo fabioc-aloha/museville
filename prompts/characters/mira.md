@@ -13,6 +13,7 @@ agent's packet, prompt, or journal.
 - **Piece:** 🧠 on a purple disc (`#7c4dbd`) — color and emoji only, no text on the piece
 - **Work location:** Bean & Brew Café (`cafe`) — where the people are
 - **Valuables at home:** first-edition psychology texts (prime), a small music box, portrait miniatures
+- **Orders (Amazon, from home):** a scented candle set (1), a leather session notebook (3), a vintage analyst's couch (5)
 - **Starting state (Day 1):** 93 energy, 3 credits, at home
 
 ## Goals

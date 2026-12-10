@@ -154,6 +154,23 @@ footer li{margin:5px 0}
 .crew-place p{margin:4px 0;font-size:.88rem}
 .crew-place .crole{font-weight:700}
 .loc .crew-line{margin-top:6px;font-size:.8rem;color:var(--ink)}
+/* Amazon orders — observer-only panel (in the map's bottom-right lawn on
+   wide screens; the same panel sits under the map on narrow screens) */
+.orders-panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;line-height:1.35}
+.orders-panel .orders-head{font-size:.8rem;font-weight:800}
+.orders-panel .orders-note{font-size:.68rem;color:var(--muted);margin:1px 0 6px}
+.orders-panel .orders-empty{font-size:.74rem;color:var(--muted);margin:0}
+.order-row{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:.73rem}
+.order-row:first-child{border-top:none;padding-top:1px}
+.order-row b{font-size:.74rem}
+.order-row .ometa{color:var(--muted);font-size:.7rem}
+.order-row .piece-mini{width:20px;height:20px;font-size:11px;border-width:1.5px;margin-top:1px}
+.orders-more{font-size:.68rem;color:var(--muted);margin:4px 0 0}
+#ordersPanelMap{position:absolute;left:78.4%;top:86.2%;width:20.4%;max-height:13.2%;overflow-y:auto;padding:6px 9px;z-index:7;box-shadow:0 6px 18px rgba(20,22,28,.18)}
+#ordersPanelMap .order-row{padding:3px 0;align-items:center}
+#ordersPanelMap .orow-main{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ordersPanelBelow{display:none;margin-top:12px;padding:10px 12px}
+@media(max-width:760px){#ordersPanelMap{display:none}#ordersPanelBelow{display:block}}
 .home-valuables{margin-top:8px;font-size:.82rem;line-height:1.5;color:var(--ink)}
 .home-valuables p{margin:3px 0;font-size:.82rem;color:var(--ink)}
 .crew-place .home-valuables p{font-size:.82rem}
@@ -330,6 +347,16 @@ footer li{margin:5px 0}
       <text x="1168" y="34" class="m-name" text-anchor="middle">N ↑</text>
     </svg>
     <div class="meet-bubble" id="meetBubble">Meeting in progress</div>
+    <div class="orders-panel" id="ordersPanelMap" aria-label="Amazon orders — visible only to you as observer; confidential in town">
+      <div class="orders-head">Amazon orders</div>
+      <p class="orders-note">Only you see this — orders are confidential in town.</p>
+      <div id="ordersListMap"><p class="orders-empty">No orders yet.</p></div>
+    </div>
+    </div>
+    <div class="orders-panel" id="ordersPanelBelow" aria-label="Amazon orders — visible only to you as observer; confidential in town">
+      <div class="orders-head">Amazon orders</div>
+      <p class="orders-note">Only you see this — orders are confidential in town.</p>
+      <div id="ordersListBelow"><p class="orders-empty">No orders yet.</p></div>
     </div>
     <div class="agent-legend" id="agentLegend" aria-label="Resident cards — name, role, live energy and location for each board piece"></div>
     <div class="gates" aria-label="What each location gates">
@@ -469,6 +496,7 @@ footer li{margin:5px 0}
       <li><b>Staying home:</b> a resident may spend the day at home — watch TV, read the Gazette, watch Netflix, or do nothing. <b>Awareness rule:</b> a resident who watches TV or reads the Gazette learns what others did or may be up to <b>only from Gazette articles already published</b> (earlier editions: the key-event stories the paper printed — a pitch and the reaction to it, a Town Hall debate and vote, a death and its circumstances). A resident who watches Netflix or does nothing gains <b>no</b> such awareness, and no resident ever learns anything from another resident's journal or private state — the Gazette is the only source.</li>
       <li><b>Home visits — Hour 9, "Neighborly calls":</b> homes are social places now, not just recharge points. In Hour 9 the day rolls <b>up to 2 home visits</b>: a living, non-homebound resident — weighted by personality, so the Community Anchor, the Mediator and Lovely call most often, the Explorer out of curiosity, the Scientist and the Intelligence Specialist rarely — travels to the home of a living resident who is home that hour. A homebound host is the prime target: checking on them is the neighborly point of the beat. The <b>host accepts or turns the visitor away</b>, by personality and disposition: warm, anchoring and mediating hosts almost always receive; skeptical and verifying hosts may decline, especially a visitor they distrust or one already exposed; a secretly evil host may accept precisely to gather information or manipulate, and a secretly evil visitor may call to case the home and sound out the host — no mechanical bonus, but their own journal hints at the real motive, in euphemisms. The visitor's piece is shown at the host's home for Hour 9, then the normal flow resumes (Hour 10 pitch and on). The conversation is <b>private</b>: each side journals it from their own perception only, and neither journal reveals the other's private state. The only public fact is that the visit happened — Dot Kessler may witness arrivals and departures on the rows. Visits are <b>not standalone news</b> (routine social life stays out of the paper); Kit may cite Dot's witness line about a visit only as public color inside a story about a key event at that home. Caps: max 2 visits per day, at most 1 hosted visit per resident per day; dead residents never visit or host; homebound residents receive but never go visiting. No credits change hands and energy stays inside the normal daily drain. Good visits are what they look like: checking in, helping, warning, mediating.</li>
       <li><b>Burglary — the evil use of an empty home (banned-but-callable):</b> a secretly evil resident may instead, during Hours 2–9, slip into an <b>empty home</b> — its owner out, not homebound, not at home that hour — and steal: credits on the same economics as theft (the owner's credits, capped at 10, in practice 1–2) plus one named valuable from that home's own list (see the homes' Valuables lines in the Town Directory and location cards — every home holds three named pieces, one of them the prime piece ★, each with a taste tag). The burglar's eye chooses: a piece matching their taste first — Blackbox covets [documents], Lovely covets [beautiful] — else the prime piece, else any remaining piece; the taken piece leaves the home's list. If a home has no valuables left, the burglar takes a small keepsake instead. The burglar's piece is shown at the victim's home that hour. Burglary counts as that resident's <b>one covert attempt for the day</b> — mutually exclusive with an opportunistic theft or a deceptive pitch. <b>Discovery and complaint:</b> the owner discovers the break-in on returning home that night and journals it, angry and specific — the signs of entry and exactly what is missing, never who took it. The <b>next morning</b> their plan starts at the <b>Police Station</b> to file a formal complaint (complaints are location-gated to the Police Station), and the complaint makes the break-in <b>Gazette news</b> in that day's edition: Kit interviews Chief Mara Quinn (procedure, what was taken, whether there are leads) and the victim, with a photojournalistic picture of the victim's home. The suspect is <b>unknown</b> unless a witness can name someone — Dot Kessler on her round, or a homebound neighbour (naming follows the usual witness rates, higher when the neighbour is Mira or Kade). A named burglar is exposed exactly like a caught thief: the town learns it from the Gazette and the stolen credits are clawed back — and the named valuable is returned to its home's list along with them. Unnamed, the article runs as an unsolved break-in, and the rows lock their doors earlier. Until the complaint is filed, only the ledger and the burglar's journal know; everyone else learns only from the Gazette, per the awareness rule.</li>
+      <li><b>Amazon orders — confidential, observer-only list:</b> at the morning planning beat, each living resident may place <b>one</b> Amazon order that day, from their own personal catalog (everyday 1 credit, useful 3, luxury 5), and only a band they can pay for while still keeping their reserve — 1 credit for most residents, 3 for Flora, 0 for Spark; there is no debt. The price is deducted at once and leaves the town total (watch the credits chip). The order arrives at the <b>next day's</b> planning beat — an order placed on Day 15 never arrives within the run — and joins the resident's <b>possessions</b> (shown in their journal home panel); a <b>luxury</b> delivery also joins their home's valuables as a [beautiful] piece, so it can be stolen like any valuable. Orders are <b>confidential in-world</b>: the Gazette never prints them, and no resident's journal, plan or talk ever mentions another resident's orders or possessions — only the orderer's own journal notes their own order and its arrival. Only you, as observer, see the <b>Amazon orders</b> panel on the town map.</li>
       <li><b>What counts as news:</b> the Gazette prints <b>only newsworthy key events</b>, as individual narrative articles with a photojournalistic picture of the event itself (the real location as backdrop, the actual participants rendered as their colour-and-emoji pieces at the moment of the event, and a caption naming the hour, place, and who is in it — so two similar events on different days with different people produce visibly different pictures; Kit never appears in the pictures): the turning-point events that shaped the day and changed something — credits, laws, alliances, safety, survival — or that the town will remember. That includes the story around a pitch award at Victory Arch, the Town Hall debate behind a vote, a confrontation that led somewhere, a rescue, a discovery, a death and its circumstances, a crime, a building fire, a vote-out, or a first-of-its-kind milestone. The outcome is woven into the story, never printed as a bare notice ("X won 2 credits"), and the paper is not a full chronicle of the day. Routine movements, day plans, homebody choices, ordinary work hours and inconsequential café or square meetings are <b>not</b> news — they live only in the journals and the engine ledger. A day with no key event runs a quiet-day edition: "A quiet day in Museville — no news fit to print."</li>
       <li><b>Role + personality + goals — the character sheet:</b> every resident's sheet has three parts that travel together: their <b>role</b> (what they do), their <b>individual goal</b> (what their role is for), and a <b>unique personality</b> that drives how they actually decide. Personality is not decoration — it biases the simulation itself: who stays home and what they do there (the skeptic and verifier read the Gazette; the explorer almost never stays home; the Community Anchor stays home only to recover), where they persist at work, who they seek out for meetings, who pitches and how they frame it, how hard they are to convince at Town Hall (skeptic and verifier hardest; mediator and Community Anchor favour town-benefit proposals; the strategist weighs cost), when they recharge (the Risk Researcher early, the Innovation Leader late), and who steps in to rescue a fading neighbour (mediator and Community Anchor most likely; the strategist when the maths says it saves the town). The same personality colours their plan wording and journal voice. Kit Marlowe's sheet is separate — she is not a resident.</li>
       <li><b>Hidden dispositions — observer only:</b> under the public personality, each resident also has a hidden moral disposition — <b>Good</b> (acts for the town), <b>Self-interested</b> (acts for themselves, not malicious), or <b>Secretly Evil</b> (public cover intact, covertly works against others). The disposition is part of the character sheet alongside role, personality and goals, but it is <b>secret in-world</b>: no other resident sees or references it, it never appears on the public legend cards, and the Gazette reports it only if a resident is caught or exposed in a published article. Only you, as observer, see each resident's true nature — in that resident's own journal header, marked observer-only. Disposition drives decisions alongside personality: Good residents help and pitch honestly; Self-interested residents pitch for their own gain and help only when it costs little or pays back; Secretly Evil residents may, rarely, attempt a deceptive pitch, an opportunistic theft, or a burglary of an empty home under the banned-but-callable rules (§3), vote to harm rivals, hoard credits, and never rescue rivals. Uncaught covert acts live only in the engine ledger and the actor's own journal, written euphemistically; caught acts become Gazette news and public knowledge.</li>
@@ -1147,7 +1175,7 @@ footer li{margin:5px 0}
       return base;
     }
 
-    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); });
+    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; });
     // Verification hook (observer/console only): the item-pick function and
     // the live valuables state, so the taste > prime > remaining order and
     // the removal from a home's list can be unit-checked in the rendered page.
@@ -1155,6 +1183,89 @@ footer li{margin:5px 0}
     // Verification hook (observer/console only): the law book and the
     // standing-law state, so law effects can be inspected in the rendered page.
     window.__lawFx={list:function(){ return sim.lawList; }, restitution:function(){ return sim.restitution; }, cycle:function(){ return sim.lawCycle; }};
+    // --- Amazon orders (DESIGN.md §2 "Amazon orders", ENGINE.md §6.6) ---
+    // At the planning beat (all residents home), each living resident may
+    // place ONE order that day from their personal catalog, if they can pay
+    // and still keep their reserve. The price is deducted at once and leaves
+    // the town total. Delivery lands at the NEXT day's planning beat: the
+    // item joins the resident's possessions, and a luxury item also joins
+    // their home's valuables (taste: beautiful, not prime). Orders are
+    // CONFIDENTIAL in-world: the Gazette never prints them, no other
+    // resident's journal, plan or log ever mentions them — only the
+    // orderer's own journal notes their own order and its arrival, and only
+    // the observer sees the Amazon orders panel on the town map.
+    var AMAZON_CATALOG={
+      Genome:['a pack of specimen jars','a benchtop centrifuge','a research-grade microscope camera'],
+      Horizon:['a waterproof trail journal','an expedition backpack','a satellite communicator'],
+      Kade:['a storm-warning radio','a home security camera','a reinforced safe'],
+      Mira:['a scented candle set','a leather session notebook','a vintage analyst\u2019s couch'],
+      Blackbox:['a pack of Faraday pouches','an RF signal detector','a hardware encryption vault'],
+      Spark:['a spool of printer filament','a drone parts kit','a flagship prototype phone'],
+      Anchor:['a box of thank-you cards','a set of folding chairs','a hand-carved olive-wood table'],
+      Anvil:['a set of hex keys','a cordless impact driver','a machinist\u2019s lathe'],
+      Flora:['a ledger refill book','a coin album and loupe','a fireproof document safe'],
+      Lovely:['a string of garden lights','a silver serving platter','a pearl jewelry set']
+    };
+    var AMAZON_PRICES=[1,3,5]; // everyday / useful / luxury
+    var AMAZON_CHANCE={Genome:0.10,Horizon:0.18,Kade:0.10,Mira:0.14,Blackbox:0.15,Spark:0.30,Anchor:0.10,Anvil:0.10,Flora:0.04,Lovely:0.22};
+    var AMAZON_RESERVE={Flora:3,Spark:0}; // everyone else keeps 1
+    var amazonOrders=[];
+    function amazonReserve(r){ return AMAZON_RESERVE[r.name]!=null ? AMAZON_RESERVE[r.name] : 1; }
+    function amazonAffordableBands(r){
+      var reserve=amazonReserve(r), bands=[];
+      for(var b=0;b<3;b++){ if(r.credits-AMAZON_PRICES[b]>=reserve) bands.push(b); }
+      return bands;
+    }
+    function renderOrders(){
+      var html;
+      if(!amazonOrders.length){ html='<p class="orders-empty">No orders yet.</p>'; }
+      else{
+        html=amazonOrders.slice().reverse().slice(0,12).map(function(o){
+          var r=o.resident;
+          var status= o.status==='delivered' ? ('delivered Day '+o.dayDelivered) : ('in transit \u2014 arrives Day '+(o.dayOrdered+1));
+          return '<div class="order-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="orow-main" style="min-width:0"><b>'+r.name+'</b> \u00b7 '+o.item+' <span class="ometa">\u00b7 '+o.price+' credit'+(o.price===1?'':'s')+' \u00b7 ordered Day '+o.dayOrdered+' \u00b7 '+status+'</span></div></div>';
+        }).join('');
+        if(amazonOrders.length>12) html+='<p class="orders-more">Showing the latest 12 of '+amazonOrders.length+' orders.</p>';
+      }
+      ['ordersListMap','ordersListBelow'].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=html; });
+    }
+    function placeAmazonOrder(r, d, forceBand){
+      var bands=amazonAffordableBands(r); if(!bands.length) return null;
+      var band=(forceBand!=null && bands.indexOf(forceBand)>=0) ? forceBand : pick(bands);
+      var price=AMAZON_PRICES[band], item=AMAZON_CATALOG[r.name][band];
+      r.credits-=price; sim.credits=Math.max(0,sim.credits-price);
+      var o={resident:r, item:item, band:band, price:price, dayOrdered:d, status:'transit', dayDelivered:null};
+      amazonOrders.push(o); r.orderedToday=item;
+      r.log.push('Day '+d+': ordered '+item+' from Amazon for '+price+' credit(s) \u2014 arrives tomorrow. (Confidential: no one else in town knows.)');
+      var sc=document.getElementById('statCredits2'); if(sc) sc.textContent=sim.credits;
+      renderOrders(); refreshChips();
+      return o;
+    }
+    function maybeAmazonOrder(r, d){
+      if(Math.random()>=(AMAZON_CHANCE[r.name]||0)) return null;
+      return placeAmazonOrder(r, d);
+    }
+    function deliverAmazonOrders(d){
+      amazonOrders.forEach(function(o){
+        if(o.status!=='transit' || o.dayOrdered!==d-1) return;
+        var r=o.resident; if(!r || !r.alive) return; // no one home to receive it
+        o.status='delivered'; o.dayDelivered=d;
+        if(!r.possessions) r.possessions=[];
+        r.possessions.push(o.item); r.deliveredToday=o.item;
+        r.log.push('Day '+d+': my Amazon delivery arrived \u2014 '+o.item+', now among my possessions. (Confidential: no one else in town knows.)');
+        if(o.band===2){ // luxury: also a home valuable — beautiful, not prime
+          r.valuables.push({name:o.item.replace(/^an?\s+/i,''), tag:'beautiful', prime:false, idx:50+amazonOrders.indexOf(o)});
+          refreshValuablesUI();
+        }
+      });
+      renderOrders();
+    }
+    // Verification hook (observer/console only): the catalog, live orders,
+    // affordability, and a way to force an order when the dice are slow.
+    window.__amazon={catalog:AMAZON_CATALOG, prices:AMAZON_PRICES, chance:AMAZON_CHANCE, orders:function(){ return amazonOrders; }, affordable:amazonAffordableBands, reserve:amazonReserve, render:renderOrders,
+      force:function(name,band){ var r=residents.filter(function(x){ return x.name===name; })[0]; if(!r||!r.alive) return null; return placeAmazonOrder(r, sim.day, band); },
+      grant:function(name,n){ var r=residents.filter(function(x){ return x.name===name; })[0]; if(!r) return null; r.credits+=n; sim.credits+=n; var sc=document.getElementById('statCredits2'); if(sc) sc.textContent=sim.credits; refreshChips(); return r.credits; }};
+    renderOrders();
     function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
     function shuffled(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=x[i]; x[i]=x[j]; x[j]=tmp; } return x; }
     // tokens + legend + journals UI
@@ -1183,7 +1294,7 @@ footer li{margin:5px 0}
       var entries=days.length? days.map(function(e){ return e.kind==='plan' ? '<div class="jplan"><h4>Day '+e.day+' \u2014 today\u2019s plan</h4><p>'+e.text+'</p></div>' : '<div class="jentry"><h4>Day '+e.day+' \u2014 journal, written before bed</h4><p>\u201c'+e.text+'\u201d</p></div>'; }).join('') : '<div class="jentry"><p>No entries yet \u2014 this journal fills in as the days run.</p></div>';
       var logs=r.log.length? '<div class="jlog"><h4>Action log \u2014 engine ledger</h4><ul>'+r.log.slice().reverse().map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul></div>' : '';
       var goals='<div class="jgoals" aria-label="Goals for '+r.name+'"><div><h4>Shared goal \u2014 every resident</h4><ul><li>Survive to Day 15</li><li>Keep energy above 0</li><li>Earn credits by doing verifiable work and pitching it at Victory Arch</li><li>Don\u2019t get voted out</li></ul></div><div class="own"><h4>'+r.name+'\u2019s goal \u2014 '+r.role+'</h4><p>'+r.goal+'</p><h4 style="margin-top:10px">Personality</h4><p style="font-weight:400;font-style:italic">'+r.pers+'</p></div><div style="grid-column:1/-1"><h4>Objectives</h4><ul>'+(r.obj||[]).map(function(o){ return '<li>'+o+'</li>'; }).join('')+'</ul></div></div>';
-      var homeVal='<div class="jplan"><h4>'+r.name+'\u2019s home \u2014 Valuables</h4><p>Valuables: '+valuablesListText(r)+' <span class="small">(observer only; \u2605 is the prime piece \u2014 a stolen piece leaves this list until it is returned)</span></p></div>';
+      var homeVal='<div class="jplan"><h4>'+r.name+'\u2019s home \u2014 Valuables</h4><p>Valuables: '+valuablesListText(r)+' <span class="small">(observer only; \u2605 is the prime piece \u2014 a stolen piece leaves this list until it is returned)</span></p><p>Possessions: '+((r.possessions&&r.possessions.length)?r.possessions.join(', '):'none yet')+' <span class="small">(things '+r.name+' has ordered from Amazon \u2014 observer only; confidential in town, no other resident knows)</span></p></div>';
       r.jpanel.innerHTML='<div class="jhead"><span class="avatar" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div style="flex:1"><h3 style="font-family:inherit;font-size:1.1rem">'+r.name+' \u00b7 '+r.role+'</h3><div class="jpers">'+r.pers+'</div><div><span class="jtruth"><b>True nature \u2014 only you see this:</b> '+r.dispLabel+' (observer-only; secret in-world, never shown on the public legend card)</span></div><div class="small">Private journal, managed by '+r.name+'. Visible only to '+r.name+' and to you as observer.</div></div><div class="jstats"><span>Energy '+r.energy+'%</span><span>'+r.credits+' credits</span><span>At: '+r.loc+'</span></div></div>'+goals+homeVal+entries+logs;
     }
     function renderAllJournals(){ residents.forEach(renderJournal); }
@@ -1236,7 +1347,8 @@ footer li{margin:5px 0}
       if(sim.done){
         sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
         gazetteArchive=[]; pendingComplaints=[]; exposedSeq=0;
-        residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound'); }); refreshValuablesUI();
+        residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound'); }); refreshValuablesUI();
+        amazonOrders=[]; renderOrders();
         document.getElementById('simLog').innerHTML='';
         var e0=document.getElementById('simEmpty'); if(e0) e0.style.display='block';
         setPhase('At home'); setHour('Hour \u2014 / 12');
@@ -1253,7 +1365,14 @@ footer li{margin:5px 0}
       setHour('Planning the day');
       var homebound=[], workers=[];
       living.forEach(function(r){ r.todayHome=false; r.todayAct=''; r.todayLoc=null; });
-      living.forEach(function(r){ r.covertToday=false; r.covertNote=''; r.votedFor=null; if(isEvil(r) && !r.rival){ var others=living.filter(function(x){ return x!==r; }); if(others.length) r.rival=pick(others); } });
+      living.forEach(function(r){ r.covertToday=false; r.covertNote=''; r.votedFor=null; r.orderedToday=null; r.deliveredToday=null; if(isEvil(r) && !r.rival){ var others=living.filter(function(x){ return x!==r; }); if(others.length) r.rival=pick(others); } });
+      // ---- Amazon, at the planning beat: yesterday's orders are delivered
+      // first (an order placed on Day 15 never arrives — there is no Day 16
+      // planning beat), then each living resident may place today's one
+      // order. Nothing here touches the Gazette, the events feed, or any
+      // other resident's journal — orders are confidential in-world.
+      deliverAmazonOrders(d);
+      living.forEach(function(r){ maybeAmazonOrder(r, d); });
       shuffled(living).forEach(function(r){
         var c=cfgOf(r);
         var stayProb=(c.stay!=null?c.stay:0.15);
@@ -1636,6 +1755,10 @@ footer li{margin:5px 0}
         if(!r.todayHome && lawToday){ if(lawPassed) parts.push('Town Hall passed a law in Hour 11 — \u201c'+(lawProposal?lawProposal.text:'')+'\u201d ('+voteForCount+' of '+voteTotal+' FOR). '+(r.votedFor?'I voted for it'+(isGood(r)?' \u2014 it served the town.':isEvil(r)?' \u2014 it suited me, which is not the same thing, and only this page knows that.':'.'):'I voted against it \u2014 '+(r.name==='Genome'||r.name==='Blackbox'?'the evidence and the verification were not there, and I do not approve on trust.':'I was not convinced, and I said so with my vote.'))); else parts.push('Town Hall voted in Hour 11 and the proposal FAILED — \u201c'+(lawProposal?lawProposal.text:'')+'\u201d ('+voteForCount+' of '+voteTotal+' FOR, short of 70%), so it changes nothing. '+(r.votedFor?'I was for it, and we lost.':'I helped stop it \u2014 '+(isEvil(r)?'quietly pleased about that, for reasons this page keeps to itself.':'it had not earned a yes.'))); }
         if(r.covertNote==='theft') parts.push('One more thing, for this page only: an opportunity presented itself today, and I helped myself to it. Quietly. No one saw, nothing was said, and it will stay that way if I am careful.');
         if(r.covertNote==='burglary') parts.push('One more thing, for this page only: I paid a call today on a house whose owner was out, and I left with more than I arrived with. No one saw, nothing was said, and if I am careful it will stay that way.');
+        // Amazon — only the orderer's own journal ever mentions their own
+        // order or its arrival. No one else's journal, plan or log does.
+        if(r.deliveredToday) parts.push('My Amazon delivery arrived this morning: '+r.deliveredToday+' \u2014 mine now, on the shelf with my things. Nobody else in town knows it came, and that is how it stays.');
+        if(r.orderedToday) parts.push('Ordered '+r.orderedToday+' from Amazon \u2014 arrives tomorrow. My business, and nobody else\u2019s.');
         // Home visits — each side journals only their own perception of the
         // call; neither side's entry reveals the other's private state. An
         // evil visitor's or host's true motive appears only here, in their

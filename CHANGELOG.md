@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-10: Amazon orders
+
+- Fabio's direction: residents can order whatever they want from
+  Amazon with next-day shipping, if they have enough credits; the
+  orders list lives on the page for the observer only and is
+  confidential to everyone in the game. Specified in DESIGN.md §2
+  and ENGINE.md §6.6; `order` added to the action schema; the
+  resident template and all ten character sheets carry the rule and
+  each resident's catalog (everyday 1 / useful 3 / luxury 5).
+- Mechanics: placed from home, paid in full on ordering (the price
+  is burned — the town's one consumer money sink), no debt.
+  Delivered at the next day's start into the resident's
+  possessions; a luxury delivery also joins the home's valuables
+  and can be stolen. Day-15 orders never arrive in-run. Orders
+  never enter public state, other packets, or the Gazette.
+- On the page: ordering happens at the planning beat with
+  per-resident spend propensity and reserves (Flora keeps 3, Spark
+  keeps 0); the observer-only "Amazon orders" panel sits in the
+  map's bottom-right lawn (below the map on phone widths), headed
+  "Only you see this — orders are confidential in town."
+  Verified live with a natural Day-1 order (Lovely, garden lights,
+  town credits 30 → 29) and by 17/17 unit checks on the shipped
+  delivery code; confidentiality verified by source scan.
+  `index.html` re-snapshotted.
+
 ## 2026-12-10: Piece legend line removed
 
 - Fabio's direction: the standalone "Piece legend:" text line under

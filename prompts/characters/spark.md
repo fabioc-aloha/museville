@@ -13,6 +13,7 @@ agent's packet, prompt, or journal.
 - **Piece:** 💡 on a gold disc (`#e3a008`) — color and emoji only, no text on the piece
 - **Work location:** the TechHub (`techhub`) — prototypes need benches and compute; role work is wherever the next project is
 - **Valuables at home:** a prototype drone (prime), a patent sketchbook, a shelf of prototype devices
+- **Orders (Amazon, from home):** printer filament (1), a drone parts kit (3), a flagship prototype phone (5)
 - **Starting state (Day 1):** 88 energy, 3 credits, at home
 
 ## Goals

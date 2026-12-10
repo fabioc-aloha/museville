@@ -17,6 +17,7 @@
         "recharge",
         "help_recharge",
         "complain",
+        "order",
         "visit",
         "burgle",
         "steal",

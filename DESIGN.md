@@ -131,6 +131,29 @@ valuables (journal flavor, casing conversation); **burglary stays
 evil-only**, as before. A home picked clean yields only a small
 keepsake.
 
+### Amazon orders (added 2026-12-10, Fabio's direction)
+
+Residents can order **whatever they want from Amazon**, with
+next-day shipping, **if they have enough credits**. Orders are
+placed from home. Prices fall in three bands — everyday (1 credit),
+useful (3), luxury (5) — paid in full on ordering; there is no debt
+and no credit line, and an order the resident cannot afford simply
+does not happen. The money leaves the town economy entirely (paid
+to Amazon), which makes ordering the game's one consumer money
+sink. The package arrives at the start of the next day. Everyday
+and useful deliveries become the resident's possessions; a
+**luxury delivery also becomes one of the home's valuables** — it
+can be coveted, cased, and stolen like the pieces above. An order
+placed on Day 15 arrives after the run ends.
+
+Orders are **confidential in-world**: nobody in the game sees anyone
+else's orders, ever — not in packets, not in the Gazette, not in
+conversation unless the orderer chooses to mention their own. The
+one exception is the observer: the page carries an **Amazon orders
+list visible only to Fabio**, showing every order (who, what, price,
+day, in transit or delivered). Residents' own journals may mention
+their own orders and deliveries.
+
 ## 3. Day structure
 
 - A day has **12 hours**.

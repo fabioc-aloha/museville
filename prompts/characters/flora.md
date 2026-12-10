@@ -13,6 +13,7 @@ agent's packet, prompt, or journal.
 - **Piece:** ⚖️ on a magenta disc (`#c2437a`) — color and emoji only, no text on the piece
 - **Work location:** the Shops (`shops`) — the store ledger, stock, and trade are where the numbers are
 - **Valuables at home:** a silver abacus (prime), a coin collection, a seed vault box
+- **Orders (Amazon, from home):** a ledger refill book (1), a coin album and loupe (3), a fireproof document safe (5) — she rarely orders at all
 - **Starting state (Day 1):** 86 energy, 3 credits, at home
 
 ## Goals

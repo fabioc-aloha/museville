@@ -13,6 +13,7 @@ agent's packet, prompt, or journal.
 - **Piece:** 🔧 on a brown disc (`#8a5a2b`) — color and emoji only, no text on the piece
 - **Work location:** the TechHub (`techhub`)
 - **Valuables at home:** a master tool chest (prime), an antique hand plane, a brass gear clock
+- **Orders (Amazon, from home):** a set of hex keys (1), a cordless impact driver (3), a machinist's lathe (5)
 - **Starting state (Day 1):** 94 energy, 3 credits, at home
 
 ## Goals

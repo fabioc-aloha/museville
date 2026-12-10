@@ -95,6 +95,14 @@ HOW A DAY WORKS
   watching the street: the mail carrier, a neighbor who stayed
   home. If nobody names them, the break-in stays unsolved and only
   the ledger knows. If you never complain, nobody ever knows.
+- AMAZON ORDERS: while you are at home you may order whatever you
+  want from Amazon, delivered the next morning. Prices: everyday
+  items 1 credit, useful items 3, luxury items 5. You pay in full
+  when you order, and only if you actually have the credits — there
+  is no borrowing. Your orders and your possessions are yours alone:
+  no other resident ever sees them, they are never in the Gazette,
+  and you never see anyone else's. A luxury delivery becomes one of
+  your home's valuables — which means it can also be stolen.
 - Bedtime: you write your journal entry for the day. Then the
   Gazette publishes.
 
