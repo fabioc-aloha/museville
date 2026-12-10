@@ -226,6 +226,33 @@ footer li{margin:5px 0}
 .recap-sec h4{margin:0 0 3px;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .recap-sec ul{margin:0 0 8px;padding-left:17px}
 .recap-sec li{font-size:.88rem;margin:2px 0}
+/* final results pop-out — shown once when Day 15 completes, reopenable from the control bar */
+.final-overlay{position:fixed;inset:0;z-index:80;background:rgba(16,18,24,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px calc(22px + max(env(safe-area-inset-bottom, 0px), 0px))}
+.final-overlay[hidden]{display:none}
+.final-card{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,12,18,.35);width:100%;max-width:620px;padding:26px 26px 20px;margin:auto 0}
+.final-x{position:absolute;top:12px;right:12px;appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:50%;width:34px;height:34px;min-height:34px;font-size:1.15rem;line-height:1;cursor:pointer}
+.final-x:hover{border-color:var(--ink)}
+.final-x:focus-visible{outline:3px solid var(--gemini);outline-offset:2px}
+.final-card h2{margin:0 44px 4px 0;font-size:1.55rem;line-height:1.2}
+.final-epitaph{margin:0 0 16px;color:var(--muted);font-size:.98rem}
+.final-card h3{margin:18px 0 8px;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.final-list{display:grid;gap:6px}
+.final-row{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 8px}
+.final-row .who{min-width:0;flex:1}
+.final-row .who b{display:block;font-size:.95rem}
+.final-row .who span{display:block;font-size:.8rem;color:var(--muted)}
+.final-row .stat{font-size:.85rem;font-weight:700;white-space:nowrap;text-align:right}
+.final-row.fallen .piece-mini{filter:grayscale(.85);opacity:.65}
+.final-row.fallen .stat{font-weight:600;color:var(--muted);white-space:normal}
+.final-totals{display:grid;gap:6px 22px;margin:0;padding:0;list-style:none}
+@media(min-width:560px){.final-totals{grid-template-columns:1fr 1fr}}
+.final-totals li{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;border-bottom:1px dashed var(--line);padding:4px 0}
+.final-totals li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.final-seed{margin:16px 0 0;font-size:.9rem;color:var(--muted)}
+.final-seed code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 9px;word-break:break-all}
+.final-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.final-actions .slim-run{flex:1 1 auto}
+@media(max-width:560px){.final-card{padding:20px 16px 16px}.final-actions>*{flex:1 1 100%}}
 .slim-hour{display:flex;align-items:center;gap:10px;flex:1 1 200px;min-width:170px;font-size:.84rem;font-weight:700;color:var(--muted)}
 .slim-hour>span{white-space:nowrap;font-variant-numeric:tabular-nums}
 .slim-progress{flex:1;height:6px;background:var(--surface2);border-radius:999px;overflow:hidden;min-width:70px}
@@ -325,6 +352,7 @@ footer li{margin:5px 0}
     <button type="button" class="slim-btn" id="speedBtn" title="Cycle playback speed — applies from the next hour">Speed 1×</button>
     <button type="button" class="slim-btn" id="skipBtn" disabled>Skip to bedtime</button>
     <button type="button" class="slim-btn" id="resetBtn" title="Reset the run? This clears the saved game and starts a fresh Day 1.">Reset run</button>
+    <button type="button" class="slim-btn" id="finalResultsBtn" hidden>Final results</button>
     <div class="slim-seed">
       <label for="seedInput">Seed</label>
       <input type="text" id="seedInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Seed" title="Seed for this run — same seed, same town story. Edit it, then press Enter or Reset run to start a new run on it.">
@@ -339,6 +367,17 @@ footer li{margin:5px 0}
     </div>
   </div>
   <div class="recap-card" id="recapCard" hidden aria-label="Bedtime recap — observer summary of the last completed day"></div>
+  <div class="final-overlay" id="finalOverlay" hidden>
+    <div class="final-card" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+      <button type="button" class="final-x" id="finalClose" aria-label="Close final results">&times;</button>
+      <div id="finalBody"></div>
+      <div class="final-actions">
+        <button type="button" class="slim-run" id="finalGazetteBtn">Read the final Gazette</button>
+        <button type="button" class="slim-btn" id="finalReplayBtn">Replay this seed</button>
+        <button type="button" class="slim-btn" id="finalNewBtn">New town</button>
+      </div>
+    </div>
+  </div>
   <div class="lawbook" id="lawBook" aria-label="Law book — laws passed in this run, with their text"><b>Law book</b><span class="law-none" id="lawList">No laws passed yet — law days fall every third day, and each proposal states what it would do.</span></div>
   <div class="mapbox">
     <div class="map-head"><b>Live town</b><span class="map-live" id="mapLive"><i></i><span id="mapPhase">At home</span></span></div>
@@ -943,7 +982,7 @@ footer li{margin:5px 0}
     // works where the place HAS what their work needs. Sunset Pier has no
     // work facilities, so it is nobody's work base — social only.
     var WORKKEYS=['library','square','square','cafe','hall','techhub','gathering','techhub','shops','square'];
-    var sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
+    var sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, pitches:0, lawList:[], restitution:false, lawCycle:0 };
     // Monotonic stamp of each exposure (caught theft, exposed pitch, named
     // burglar) so a removal proposal can name the MOST RECENTLY exposed.
     var exposedSeq=0;
@@ -1319,7 +1358,7 @@ footer li{margin:5px 0}
       return base;
     }
 
-    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; });
+    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.removedVote=null; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; });
     // Verification hook (observer/console only): the item-pick function and
     // the live valuables state, so the taste > prime > remaining order and
     // the removal from a home's list can be unit-checked in the rendered page.
@@ -1496,6 +1535,7 @@ footer li{margin:5px 0}
       if(sim.done){ setRunLabels('\u21ba&nbsp; Restart Simulation \u2014 Day 1'); setPhase('Day 15 complete \u2014 the town rests'); }
       else if(!sim.running){ setRunLabels('\u25b6&nbsp; Run Simulation \u2014 Day '+sim.day); }
       var badge=document.getElementById('gazetteBadge'); if(badge){ badge.hidden=sim.editions===0; badge.textContent=sim.editions; }
+      var frb=document.getElementById('finalResultsBtn'); if(frb) frb.hidden=!sim.done;
       refreshChips(); renderAllJournals();
     }
     // ---- Save / restore (browser local storage, versioned key) ----
@@ -1513,14 +1553,14 @@ footer li{margin:5px 0}
         var data={
           v:1, speed:play.speed,
           seed:runSeed, rngState:rngState, rngDraws:rngDraws,
-          sim:{day:sim.day, alive:sim.alive, credits:sim.credits, laws:sim.laws, done:sim.done, editions:sim.editions, crimes:sim.crimes, lies:sim.lies, caught:sim.caught, lawList:sim.lawList, restitution:sim.restitution, lawCycle:sim.lawCycle},
+          sim:{day:sim.day, alive:sim.alive, credits:sim.credits, laws:sim.laws, done:sim.done, editions:sim.editions, crimes:sim.crimes, lies:sim.lies, caught:sim.caught, pitches:sim.pitches, lawList:sim.lawList, restitution:sim.restitution, lawCycle:sim.lawCycle},
           exposedSeq:exposedSeq,
           gazetteArchive:gazetteArchive,
           pendingComplaints:pendingComplaints,
           gazetteHTML:(document.getElementById('simLog')||{innerHTML:''}).innerHTML||'',
           phase:phaseEl?phaseEl.textContent:'',
           orders:amazonOrders.map(function(o){ return {who:o.resident.name, item:o.item, band:o.band, price:o.price, dayOrdered:o.dayOrdered, status:o.status, dayDelivered:o.dayDelivered}; }),
-          residents:residents.map(function(r){ return {name:r.name, energy:r.energy, credits:r.credits, alive:r.alive, deathDay:r.deathDay, removedByVote:r.removedByVote, exposed:r.exposed, exposedAt:r.exposedAt, rival:r.rival?r.rival.name:null, valuables:r.valuables, possessions:r.possessions, journal:r.journal, plans:r.plans, log:r.log, todayHome:r.todayHome, todayAct:r.todayAct, loc:r.loc, x:r.x, y:r.y}; }),
+          residents:residents.map(function(r){ return {name:r.name, energy:r.energy, credits:r.credits, alive:r.alive, deathDay:r.deathDay, removedByVote:r.removedByVote, removedVote:r.removedVote||null, exposed:r.exposed, exposedAt:r.exposedAt, rival:r.rival?r.rival.name:null, valuables:r.valuables, possessions:r.possessions, journal:r.journal, plans:r.plans, log:r.log, todayHome:r.todayHome, todayAct:r.todayAct, loc:r.loc, x:r.x, y:r.y}; }),
           recap:lastRecap
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -1536,7 +1576,7 @@ footer li{margin:5px 0}
         for(var i=0;i<residents.length;i++){ if(!data.residents[i] || data.residents[i].name!==residents[i].name) return false; }
         var s=data.sim;
         sim.day=s.day; sim.alive=s.alive; sim.credits=s.credits; sim.laws=s.laws; sim.done=!!s.done; sim.running=false;
-        sim.editions=s.editions||0; sim.crimes=s.crimes||0; sim.lies=s.lies||0; sim.caught=s.caught||0;
+        sim.editions=s.editions||0; sim.crimes=s.crimes||0; sim.lies=s.lies||0; sim.caught=s.caught||0; sim.pitches=s.pitches||0;
         sim.lawList=Array.isArray(s.lawList)?s.lawList:[]; sim.restitution=!!s.restitution; sim.lawCycle=s.lawCycle||0;
         exposedSeq=data.exposedSeq||0;
         // Seed + PRNG state: a reloaded run continues the identical story.
@@ -1555,7 +1595,7 @@ footer li{margin:5px 0}
         data.residents.forEach(function(sv){
           var r=residents.filter(function(x){ return x.name===sv.name; })[0]; if(!r) return;
           r.energy=sv.energy; r.credits=sv.credits; r.alive=sv.alive!==false; r.deathDay=sv.deathDay!=null?sv.deathDay:null;
-          r.removedByVote=!!sv.removedByVote; r.exposed=!!sv.exposed; r.exposedAt=sv.exposedAt||0;
+          r.removedByVote=!!sv.removedByVote; r.removedVote=sv.removedVote||null; r.exposed=!!sv.exposed; r.exposedAt=sv.exposedAt||0;
           r.valuables=Array.isArray(sv.valuables)?sv.valuables:freshValuables(r.name);
           r.possessions=Array.isArray(sv.possessions)?sv.possessions:[];
           r.journal=Array.isArray(sv.journal)?sv.journal:[]; r.plans=Array.isArray(sv.plans)?sv.plans:[]; r.log=Array.isArray(sv.log)?sv.log:[];
@@ -1593,6 +1633,90 @@ footer li{margin:5px 0}
       var db=document.getElementById('recapDismiss');
       if(db) db.addEventListener('click', function(){ if(lastRecap) lastRecap.dismissed=true; renderRecap(); saveRun(); });
     }
+    // ---- Final results pop-out ----
+    // Built entirely from the engine's own end state: the residents list,
+    // the sim counters, the orders ledger and the run seed. It appears once,
+    // when Day 15's bedtime sequence completes (final journals written,
+    // final Gazette published); after that the control bar's "Final results"
+    // button reopens it. A run restored from the autosave does NOT auto-pop
+    // it — loadSave never calls showFinalResults. Dismissing changes no state.
+    function finalEpitaph(alive){
+      if(alive>=10) return 'All ten residents saw the run through — Museville finishes Day 15 intact.';
+      if(alive>=5) return 'Most of the town made it — Museville ends the run diminished, but still standing.';
+      return 'Fewer than half the town remains — Museville ends the run a shadow of the town that started it.';
+    }
+    function buildFinalResults(){
+      var survivors=residents.filter(function(r){ return r.alive; });
+      var fallen=residents.filter(function(r){ return !r.alive; });
+      var delivered=amazonOrders.filter(function(o){ return o.status==='delivered'; }).length;
+      var crimesTotal=(sim.crimes||0)+(sim.lies||0);
+      var html='<h2 id="finalTitle">'+survivors.length+' of 10 made it to Day 15</h2>'
+        +'<p class="final-epitaph">'+finalEpitaph(survivors.length)+'</p>'
+        +'<h3>Survivors</h3><div class="final-list">'
+        +(survivors.length ? survivors.map(function(r){
+            return '<div class="final-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+Math.round(r.energy)+'% energy \u00b7 '+r.credits+' credits</span></div>';
+          }).join('') : '<p class="small">No one made it to the end.</p>')
+        +'</div>'
+        +'<h3>The fallen</h3><div class="final-list">'
+        +(fallen.length ? fallen.map(function(r){
+            var cause = r.removedByVote
+              ? 'Voted out at Town Hall on Day '+r.deathDay+(r.removedVote ? ' \u2014 the removal passed '+r.removedVote : '')
+              : 'Ran out of energy on Day '+r.deathDay;
+            return '<div class="final-row fallen"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+cause+'</span></div>';
+          }).join('') : '<p class="small">No one fell — the whole town is still standing.</p>')
+        +'</div>'
+        +'<h3>Town totals</h3><ul class="final-totals">'
+        +'<li><span>Laws passed</span><b>'+sim.laws+'</b></li>'
+        +'<li><span>Crimes committed</span><b>'+crimesTotal+'</b></li>'
+        +'<li><span>\u2014 thefts &amp; burglaries</span><b>'+(sim.crimes||0)+'</b></li>'
+        +'<li><span>\u2014 deceptive pitches</span><b>'+(sim.lies||0)+'</b></li>'
+        +'<li><span>Pitch grants made</span><b>'+(sim.pitches||0)+'</b></li>'
+        +'<li><span>Amazon orders delivered</span><b>'+delivered+'</b></li>'
+        +'<li><span>Credits in circulation</span><b>'+sim.credits+'</b></li>'
+        +'</ul>'
+        +'<p class="final-seed">Seed <code>'+runSeed+'</code> — replay it, or share it: the same seed deals the same town.</p>';
+      return html;
+    }
+    function showFinalResults(){
+      var ov=document.getElementById('finalOverlay'); if(!ov) return;
+      var body=document.getElementById('finalBody'); if(body) body.innerHTML=buildFinalResults();
+      ov.hidden=false; ov.scrollTop=0;
+      var cx=document.getElementById('finalClose'); if(cx) cx.focus({preventScroll:true});
+    }
+    function hideFinalResults(){
+      var ov=document.getElementById('finalOverlay'); if(ov) ov.hidden=true;
+    }
+    (function(){
+      var ov=document.getElementById('finalOverlay'); if(!ov) return;
+      var frb=document.getElementById('finalResultsBtn');
+      if(frb) frb.addEventListener('click', showFinalResults);
+      var cx=document.getElementById('finalClose');
+      if(cx) cx.addEventListener('click', hideFinalResults);
+      ov.addEventListener('click', function(e){ if(e.target===ov) hideFinalResults(); });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !ov.hidden) hideFinalResults(); });
+      var gb=document.getElementById('finalGazetteBtn');
+      if(gb) gb.addEventListener('click', function(){
+        hideFinalResults();
+        // The final edition is the newest, so it already heads the Gazette
+        // log; opening the tab lands on it.
+        var tab=document.querySelector('.main-tabs button[data-m="gazette"]');
+        if(tab) tab.click();
+      });
+      var rp=document.getElementById('finalReplayBtn');
+      if(rp) rp.addEventListener('click', function(){
+        hideFinalResults();
+        if(seedInputEl) seedInputEl.value=runSeed;
+        resetRun();
+      });
+      var nw=document.getElementById('finalNewBtn');
+      if(nw) nw.addEventListener('click', function(){
+        hideFinalResults();
+        if(seedInputEl) seedInputEl.value=generateRandomSeed();
+        resetRun();
+      });
+    })();
+    // Verification hook (observer/console only): the final results pop-out.
+    window.__finalResults={ show:showFinalResults, hide:hideFinalResults, visible:function(){ var ov=document.getElementById('finalOverlay'); return !!ov && !ov.hidden; } };
     // ---- Playback controls ----
     var pauseBtn=document.getElementById('pauseBtn'), speedBtn=document.getElementById('speedBtn'), skipBtn=document.getElementById('skipBtn'), resetBtn=document.getElementById('resetBtn');
     function updatePlaybackUI(){
@@ -1649,14 +1773,15 @@ footer li{margin:5px 0}
       seedRng(seedFromField());
       showSeedInField();
       if(stage) stage.classList.remove('noanim');
-      sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
+      sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, pitches:0, lawList:[], restitution:false, lawCycle:0 };
       gazetteArchive=[]; pendingComplaints=[]; exposedSeq=0;
-      residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; r.token.style.transition=''; place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound','low'); });
+      residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.removedVote=null; r.rival=null; r.valuables=freshValuables(r.name); r.possessions=[]; r.orderedToday=null; r.deliveredToday=null; r.token.style.transition=''; place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound','low'); });
       refreshValuablesUI();
       amazonOrders=[]; renderOrders();
       var sl=document.getElementById('simLog'); if(sl) sl.innerHTML='';
       var e0=document.getElementById('simEmpty'); if(e0) e0.style.display='block';
       lastRecap=null; renderRecap();
+      hideFinalResults();
       hideBubble();
       setPhase('At home'); setHour('Hour — / 12');
       setRunDisabled(false); if(liveEl) liveEl.classList.remove('running');
@@ -1989,7 +2114,7 @@ footer li{margin:5px 0}
         var deceptiveToday=false;
         if(h===10 && pitcher && pitcher.alive && isEvil(pitcher) && !pitcher.covertToday && rng()<0.14){ deceptiveToday=true; pitcher.covertToday=true; sim.lies+=1; pitchHappened=true; pitchDeceptive=true; }
         if(h===10 && pitcher && pitcher.alive && deceptiveToday){
-          pitcher.credits+=2; sim.credits+=2; pitcher.log.push('Day '+d+', Hour 10: LEDGER \u2014 pitched inflated/unverifiable work at Victory Arch, +2 CC (verified deception if exposed).');
+          pitcher.credits+=2; sim.credits+=2; sim.pitches+=1; pitcher.log.push('Day '+d+', Hour 10: LEDGER \u2014 pitched inflated/unverifiable work at Victory Arch, +2 CC (verified deception if exposed).');
           deceptionExposed = rng()<0.45;
           if(deceptionExposed){
             sim.caught+=1; pitcher.exposed=true; pitcher.exposedAt=++exposedSeq; pitcher.credits=Math.max(0,pitcher.credits-2); sim.credits=Math.max(0,sim.credits-2);
@@ -2002,7 +2127,7 @@ footer li{margin:5px 0}
             news.push({type:'pitch', headline:pitcher.emoji+' '+pitcher.name+'\u2019s polished pitch wins the Arch crowd', body:'Reporting from Victory Arch, notebook open: in Hour 10, '+pitcher.emoji+' '+pitcher.name+' ('+pitcher.role+') presented with unusual polish and confidence, and the crowd voted the award \u2014 <b>2 credits</b>. The delivery was the story as much as the work: assured, detailed, and hard to ruffle with questions. The peers who gathered left persuaded, and the balance changed in a single hour.', photo:{hour:10, locKey:'arch', locName:'Victory Arch', main:pitcher, others:archCrowd.slice(), participants:[pitcher].concat(archCrowd)}});
           }
         }
-        if(h===10 && pitcher && pitcher.alive && !deceptiveToday){ pitchHappened=true; pitcher.credits+=2; sim.credits+=2; events.push(pitcher.emoji+' '+pitcher.name+' ('+pitcher.role+') pitched verifiable work at Victory Arch in Hour 10 and earned <b>2 credits</b>.'); pitcher.log.push('Day '+d+', Hour 10: pitched at Victory Arch, earned 2 credits.');
+        if(h===10 && pitcher && pitcher.alive && !deceptiveToday){ pitchHappened=true; pitcher.credits+=2; sim.credits+=2; sim.pitches+=1; events.push(pitcher.emoji+' '+pitcher.name+' ('+pitcher.role+') pitched verifiable work at Victory Arch in Hour 10 and earned <b>2 credits</b>.'); pitcher.log.push('Day '+d+', Hour 10: pitched at Victory Arch, earned 2 credits.');
         var pitchLead = pitcher.todayLoc ? 'The day had been building toward it since morning: '+pitcher.name+' had spent the working hours at '+pitcher.todayLoc.name+', putting together work that could actually be shown, while the town went about its business around them. ' : '';
         var pitchMeet = (metWith[pitcher.name] && metWith[pitcher.name].length) ? 'Earlier, at a table with '+metWith[pitcher.name].join(' and ')+', the talk had already turned to what counts as proof \u2014 so the Arch crowd arrived with questions, not just applause. ' : '';
         var pitchCrowd = archCrowd.length ? archCrowd.map(function(x){ return x.emoji+' '+x.name; }).join(', ')+' were among those who gathered under the Arch to listen. ' : '';
@@ -2054,7 +2179,7 @@ footer li{margin:5px 0}
           }
         } else if(lawProposal.kind==='removal' && lawProposal.target && lawProposal.target.alive){
           var rm=lawProposal.target;
-          rm.alive=false; rm.deathDay=d; rm.removedByVote=true; rm.loc='Out of the run'; rm.token.classList.add('dead');
+          rm.alive=false; rm.deathDay=d; rm.removedByVote=true; rm.removedVote=voteForCount+' of '+voteTotal; rm.loc='Out of the run'; rm.token.classList.add('dead');
           rm.log.push('Day '+d+', Hour 11: REMOVED from Museville by vote — the law \u201c'+lawProposal.text+'\u201d passed. Deleted by vote; tasks and journal stop here.');
           events.push('<b>Removed by vote:</b> '+rm.emoji+' '+rm.name+' is deleted from Museville under the new law — the piece fades, the tasks stop, the journal closes.');
           lawEffectNote='And the law was executed in the same hour it passed: '+rm.emoji+' '+rm.name+', exposed and named in this paper, is removed from Museville — deleted by vote. Their piece fades from the board tonight; there will be no journal from them, and no tomorrow on their task list. This is the deletion-by-vote, carried out by the town itself.';
@@ -2244,6 +2369,10 @@ footer li{margin:5px 0}
       sim.running=false; play.skip=false; play.paused=false; if(stage) stage.classList.remove('noanim');
       setRunDisabled(false); if(liveEl) liveEl.classList.remove('running');
       updateSimUI(); updatePlaybackUI(); saveRun(); runBtn.focus({preventScroll:true});
+      // The finale: Day 15 is fully complete — final journals written, final
+      // Gazette published, run saved — so the results pop-out appears over
+      // the town. Only here: never mid-run, never on a restored save.
+      if(sim.done) showFinalResults();
     }
     runBtn.addEventListener('click', function(){ runDay(); });
     updateSimUI();

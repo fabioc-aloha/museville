@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-10: End-of-game results pop-out
+
+- Fabio's direction ("the end is anticlimatic as it is today"):
+  when Day 15 completes, a **results pop-out** closes the run — a
+  headline verdict (how many of the 10 made it) with a one-line
+  epitaph, the survivors with final energy and credits, the fallen
+  with the day and cause (ran out of energy, or voted out at Town
+  Hall with the removal vote count), town totals from the engine's
+  counters (laws, crimes by kind, pitch grants, deliveries,
+  credits in circulation), and the run's seed. Buttons: read the
+  final Gazette, replay this seed, new town, dismiss. A **Final
+  results** button in the control bar reopens it anytime; a
+  restored completed run shows the button, never an auto-pop.
+  Verified over a full seeded 15-day run: the pop-out fired
+  exactly at completion and every number matched the town state;
+  the voted-out row was not exercised live (that run's removal
+  proposal failed) — its data is persisted at removal and rendered
+  from state. Snapshot at `dumb/index.html`; public copy
+  redeployed to correax.com/museville.
+
 ## 2026-12-10: Seed field and piece legend
 
 - Fabio's direction: since the dumb version is random, the control
