@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10: Map label removed, orders panel enlarged
+
+- Fabio's direction: "The 10 homes" map label and its "one per
+  resident · recharge at home" subline are removed; the houses and
+  tokens are untouched. The Amazon orders panel now fills the
+  freed lawn area alone — centered in the bottom-right region and
+  about 60% taller (roughly double the visible rows before
+  scrolling); on phone widths it stays below the map with the
+  taller bound. No behavior changed. `index.html` re-snapshotted.
+
 ## 2026-12-10: Amazon orders
 
 - Fabio's direction: residents can order whatever they want from
