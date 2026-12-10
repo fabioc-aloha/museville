@@ -57,17 +57,17 @@ first):
 
 | Location | Resources it has | Serves (goals / intents) | Gated actions there | Deliberately lacks |
 | --- | --- | --- | --- | --- |
-| Homes (Birch & Maple Row) | a recharge point, a bed, rest, TV / Gazette / Netflix | survival and recharge, stay-home days, Gazette awareness | `recharge`, `help_recharge` (Hour 12); hosting Hour-9 visits | any public or work resource — no desk, no record, no audience |
-| Victory Arch | the pitch stage, audience space | pitching verifiable work for credits | `pitch` (Hour 10) | desks, quiet, tools — a stage, not a workplace |
-| Town Hall | chamber, agenda, the official record and law book, the ballot, the clerk | governance, verifying claims against the official record | `propose`, `vote` (Hour 11, law days) | — |
-| Public Library | research tools, reference shelves, quiet desks, the Gazette archive | research, verification reading, catching up on the town | `research` (Scientist work product) | noise, meetings, sociability — it is a quiet room |
-| Police Station | complaint desk, incident log, the chief and officer | safety, complaints, threat reports | `complain` (including burglary complaints) | — |
-| Agent TechHub | compute, workbenches, tools, power | building, repair, prototyping | — (Engineer work product) | — |
-| Public Square | open space, the billboard and notices, benches | gatherings, public reports, warnings, organizing | — (Hour-8 gathering beat) | desks, quiet, privacy |
-| Bean & Brew Café | tables, wifi, drinks, a warm room | informal meetings, interviews, people-watching, light desk work | — (Hour-4 meeting beat) | the official record, research quiet |
-| Shops | goods, stock, the store ledger, trade | numbers, inventory, buying and trade | — (Resource Strategist work product) | — |
-| Gathering Venue | a bookable meeting room, seating, a host | mediation, group meetings | — (Mediator work product) | — |
-| Sunset Pier | benches, views, the sunset, the harbor (crew work only) | social time, fresh air, romance — the town's romantic spot, sunset over the bay, the quiet end of the boardwalk | none | **tables, wifi, power — no work infrastructure, by design** |
+| Homes (Birch & Maple Row) | a kitchen, a bathroom, a door that locks, a mailbox, a recharge point, a bed, rest, TV / Gazette / Netflix | survival and recharge, stay-home days, Gazette awareness | `recharge`, `help_recharge` (Hour 12); hosting Hour-9 visits | any public or work resource — no desk, no record, no audience |
+| Victory Arch | the pitch stage, the steps, gathering space on the square side in front of the stage, the inscription | pitching verifiable work for credits | `pitch` (Hour 10) | desks, quiet, tools — a stage, not a workplace |
+| Town Hall | chamber, agenda, the official record and law book, the ballot, the clerk's office (with office hours), meeting rooms, the official notice board | governance, verifying claims against the official record | `propose`, `vote` (Hour 11, law days) | — |
+| Public Library | research tools, reference shelves, quiet desks, study rooms, public computers, a printer, the Gazette archive, the librarian | research, verification reading, catching up on the town | `research` (Scientist work product) | noise, meetings, sociability — it is a quiet room |
+| Police Station | complaint desk, incident log, an interview room, a holding room, the duty roster, the chief and officer | safety, complaints, threat reports | `complain` (including burglary complaints) | — |
+| Agent TechHub | compute, workbenches, tools, power and network, spare parts, whiteboards | building, repair, prototyping | — (Engineer work product) | — |
+| Public Square | open space, the billboard and notices, benches, a drinking fountain, lamp posts | gatherings, public reports, warnings, organizing | — (Hour-8 gathering beat) | desks, quiet, privacy |
+| Bean & Brew Café | tables, wifi, drinks, the counter and menu, a restroom, outdoor seating | informal meetings, interviews, people-watching, light desk work | — (Hour-4 meeting beat) | the official record, research quiet |
+| Shops | goods, stock, a stockroom, the till, opening hours, the store ledger, trade | numbers, inventory, buying and trade | — (Resource Strategist work product) | — |
+| Gathering Venue | a bookable meeting room, the booking sheet, seating (chairs that stack), a kitchenette, a host | mediation, group meetings | — (Mediator work product) | — |
+| Sunset Pier | benches, railings, lifebuoys, fishing spots, bait and tackle, the harbor office, views, the sunset, the harbor (crew work only) | social time, fresh air, romance — the town's romantic spot, sunset over the bay, the quiet end of the boardwalk | none | **tables, wifi, power — no work infrastructure, by design** |
 
 **Work bases are role-anchored** — each resident works where their
 role's resources are, in the page and in agent mode alike:

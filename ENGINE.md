@@ -391,13 +391,18 @@ served intents, gated actions, deliberate lacks, per location) lives
 in DESIGN.md §2, "Location resources and work bases" — it is the
 single source; this rule is its operational form, so edit there
 first. Every location declares what it has (Library:
-research tools, desks, Gazette archive; TechHub: compute, benches,
-tools; Town Hall: chamber, official record, law book; Police Station:
-complaint desk, incident log; Café: tables, wifi; Shops: goods, stock,
-store ledger; Square: open space, billboard; Gathering Venue:
-bookable room; Pier: benches and views only — no work infrastructure,
-but the town's romantic spot, a positive draw for social meetings;
-Home: recharge). An intent that needs a resource may only resolve to
+research tools, desks, study rooms, public computers, Gazette
+archive; TechHub: compute, benches, tools, power and network, spare
+parts, whiteboards; Town Hall: chamber, official record, law book,
+meeting rooms, official notice board; Police Station: complaint desk,
+incident log, interview room, duty roster; Café: tables, wifi,
+counter, outdoor seating; Shops: goods, stock, stockroom, till, store
+ledger; Square: open space, billboard, drinking fountain; Gathering
+Venue: bookable room, booking sheet, kitchenette; Pier: benches,
+railings, fishing spots, harbor office, views only — no work
+infrastructure, but the town's romantic spot, a positive draw for
+social meetings; Home: kitchen, bathroom, a door that locks, mailbox,
+recharge). An intent that needs a resource may only resolve to
 a location that has it: work resolves to the resident's canonical
 work base (§12.1), social movement may use the social set (square,
 cafe, shops, gathering, pier), and the Pier is never a valid work

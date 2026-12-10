@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-09: Expectations audit — expected resources added
+
+- Fabio asked for the resources a person would expect at each place,
+  not just the minimal set. The canonical table (DESIGN.md §2,
+  ENGINE.md §5.1, the page's Rules & Research table, and every "Has:"
+  line) now includes them: Homes gain a kitchen, bathroom, a door
+  that locks, and a mailbox; the Library study rooms, public
+  computers, a printer, the librarian; the Café the counter and menu,
+  a restroom, outdoor seating; Town Hall the clerk's office, meeting
+  rooms, the official notice board; the Station an interview room, a
+  holding room, the duty roster; the TechHub network, spare parts,
+  whiteboards; the Square a drinking fountain and lamp posts; the
+  Shops a stockroom, the till, opening hours; the Venue the booking
+  sheet, stacking chairs, a kitchenette; the Arch its steps and the
+  square-side gathering space; the Pier railings, lifebuoys, fishing
+  spots, bait and tackle, the harbor office. The Pier's deliberate
+  lack (no tables/wifi/power) is unchanged. Flavor only — flagged,
+  not wired: the lockable door does not change burglary, the holding
+  room adds no arrest mechanic, the Library computers move no gate.
+  `index.html` re-snapshotted from the live build.
+
 ## 2026-12-09: Location resources and role-anchored work bases
 
 - Fabio's direction: places must be compatible with what a resident
