@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-09: People polish — objectives and profiles
+
+- Fabio's direction: polish the people's objectives and profiles
+  against everything added since the sheets were written (location
+  resources and work bases, the Pier rule, visits, burglary and
+  complaints, home valuables). Every resident sheet gained an
+  **Objectives** pair under the role goal: a work objective grounded
+  in their location's resources, and a town objective grounded in
+  the current mechanics (Kade pushes complaints into print, Mira
+  watches for casing, Anchor mediates break-in disputes, Horizon
+  treats the Pier as evenings-only, never work).
+- The two evil sheets sharpened: Blackbox's drivers now include
+  casing on Hour-9 visits; Lovely's visits are "warm and entirely
+  genuine, and also inventory." Public objectives stay clean; the
+  teeth stay in the private sections.
+- Crew fix: Dot Kessler's profile (prompts/crew/homes.md) gained
+  her missing witness role — she may name a burglar, and gives it
+  to Chief Quinn, not to gossip.
+- The page's journal goals blocks show the same Objectives pairs
+  (synced verbatim); role goals, personality lines, dispositions,
+  and mechanics untouched. `index.html` re-snapshotted.
+
 ## 2026-12-09: Home valuables
 
 - Fabio's direction: every home should hold valuables that could
