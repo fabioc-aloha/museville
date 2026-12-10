@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-10: Real billboard, icons, iPhone pass
+
+- **Billboard looks like a billboard** (Fabio): the painted sign is
+  covered by a proper billboard overlay — cream panel 1.65× the
+  painted face in the same slanted plane, deep wood frame with
+  brass trim, three spotlights on a top rail, two posts and a
+  cross brace. Headlines wrap at 21 chars/line on the bigger face;
+  content rules unchanged.
+- **Favicon + Apple touch icon** (Fabio): a gold-rimmed teal coin
+  with the Victory Arch. Favicon inlined as a data URI;
+  apple-touch-icon ships as `dumb/apple-touch-icon.png` beside the
+  page (the snapshot copies link it relatively — iOS ignores
+  data-URI touch icons); theme-color #014552 and the
+  mobile-web-app-capable metas for fullscreen home-screen use.
+- **iPhone pass** (Fabio picked the full pass): at ≤480px the
+  board is a zoomable viewport (pinch, double-tap to 2×, pan,
+  2.5× cap) with a **Follow camera** (on by default, toggle in the
+  control bar) that eases to each hour's action at 1.8× — Café
+  Hour 4, Square Hour 8, Arch Hour 10, Town Hall Hour 11 — returns
+  to fit-width at planning/bedtime, suspends on manual gestures
+  until the next hour, and holds under Pause/Skip. All phone touch
+  targets ≥44px, no horizontal overflow at 390px; desktop
+  untouched. Verified for layout/targets in the rendered page; the
+  follow framings rest on the shared camera code path exercised
+  at the planning beat (probe timer throttling blocked live
+  mid-day captures, as before). Known leftover: the Rules &
+  Research tables still scroll sideways at phone width —
+  pre-existing, out of scope for this pass.
+
 ## 2026-12-10: Slim coins, status aligned to the puck
 
 - Fabio: the pucks were too thick and the status "not aligned
