@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-10: Seed field and piece legend
+
+- Fabio's direction: since the dumb version is random, the control
+  bar now has a **Seed field** (plus a shuffle button). All
+  simulation randomness runs through a seeded mulberry32 PRNG —
+  no unseeded draws remain — so a run is reproducible: the same
+  seed replays the same town. The field shows the current seed
+  (fresh pages generate and show one; an empty field falls back to
+  a generated seed), Enter or Reset starts a new run on the field's
+  seed, Reset alone replays the same run, and the autosave stores
+  the seed and PRNG state so a reload continues the identical
+  story. Verified by double-run: one seed played twice produced
+  identical days (Gazette editions byte-identical), a different
+  seed diverged, and a mid-run reload continued the same story.
+- Also at Fabio's direction (he had removed the text legend line
+  that morning; seeing unexplained red rings in his own run changed
+  his mind): a slim visual **Pieces legend** under the map shows
+  the five token states with the tokens' own ring styling — out in
+  town, stayed home (dashed grey), recharging (gold), low energy
+  under 25% (red), dead or voted out (faded). Snapshot updated at
+  `dumb/index.html`; the public copy at correax.com/museville was
+  redeployed to match.
+
 ## 2026-12-10: Repo reorganized around two versions — dumb and smart
 
 - Fabio's direction: the repo now names Museville's two versions

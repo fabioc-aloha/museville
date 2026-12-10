@@ -8,8 +8,22 @@ set is extracted verbatim in `../smart/ENGINE.md` §12). Every hour
 the engine shuffles who acts first, rolls against those parameters,
 and applies the fixed rules; plans, journals, and Gazette stories
 are assembled from templates wrapped around what actually happened
-that day. Rule-bound and random — not deterministic, and nobody is
-thinking in there.
+that day. Rule-bound and random, and nobody is thinking in there —
+but the randomness runs on a **seeded generator** (mulberry32 over
+an FNV-1a hash of the seed string), so a run is reproducible: the
+same seed replays the same town.
+
+The control bar carries a **Seed field**: it shows the current
+run's seed (a fresh page generates one and shows it; an empty field
+falls back to a generated seed). Editing it and pressing Enter, or
+clicking Reset run, starts a new run on that seed; Reset alone
+replays the same run; the shuffle button fills the field with a
+fresh random seed without touching the running town. The autosave
+stores the seed and the generator's state, so a reloaded run
+continues the identical story. A slim **Pieces legend** under the
+map shows the five token states (out in town, stayed home,
+recharging, low energy, dead or voted out) using the tokens' own
+ring styling.
 
 Its role in the vision: **the public, watchable demo.** Instant,
 free, anyone can run a town today. It proves the town machinery

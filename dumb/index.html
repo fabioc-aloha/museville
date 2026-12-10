@@ -89,10 +89,18 @@ footer li{margin:5px 0}
 .agent-token .emo{line-height:1;transform:translateY(-1px);pointer-events:none}
 .agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.18)}
 .piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);flex:0 0 auto}
-.agent-token.low{outline:3px solid #e5484d;outline-offset:1px;animation:pulseDot 1s infinite}
-.agent-token.dead{filter:grayscale(1);opacity:.5}
-.agent-token.homebound{outline:3px dashed rgba(20,22,28,.45);outline-offset:2px}
-.agent-token.recharging{outline:3px solid #f0b35e;outline-offset:2px}
+.agent-token.low,.legend-piece.low{outline:3px solid #e5484d;outline-offset:1px;animation:pulseDot 1s infinite}
+.agent-token.dead,.legend-piece.dead{filter:grayscale(1);opacity:.5}
+.agent-token.homebound,.legend-piece.homebound{outline:3px dashed rgba(20,22,28,.45);outline-offset:2px}
+.agent-token.recharging,.legend-piece.recharging{outline:3px solid #f0b35e;outline-offset:2px}
+/* piece legend — slim strip directly under the map, above the resident
+   cards. Its swatches (.legend-piece) share the state rules above with the
+   real board tokens (.agent-token), so the legend shows literally what the
+   board shows. */
+.piece-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);line-height:1.3}
+.piece-legend .pl-title{font-weight:800;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.piece-legend .pl-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend-piece{width:22px;height:22px;border-radius:50%;background:#2f6fd6;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto;display:inline-block}
 .meet-bubble{position:absolute;transform:translate(-50%,-130%);background:#14161c;color:#fff;font:700 11px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .meet-bubble.on{opacity:1}
 .meet-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#14161c}
@@ -198,6 +206,12 @@ footer li{margin:5px 0}
 .slim-btn:focus-visible{outline:3px solid var(--gemini);outline-offset:2px}
 .slim-btn:disabled{opacity:.45;cursor:default}
 .slim-btn.armed{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.slim-seed{display:flex;align-items:center;gap:6px}
+.slim-seed label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slim-seed input{width:118px;min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.slim-seed input:focus-visible{outline:3px solid var(--gemini);outline-offset:2px}
+.slim-seed-shuffle{padding:7px 11px;font-size:1rem;line-height:1}
+@media(max-width:640px){.slim-seed{flex:1 1 auto}.slim-seed input{flex:1;width:auto;min-width:0}}
 .map-stage.noanim .agent-token{transition:none!important}
 /* bedtime recap — observer summary of the last completed day, under the control bar */
 .recap-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin:0 0 12px;box-shadow:0 4px 14px rgba(20,22,28,.05)}
@@ -311,6 +325,11 @@ footer li{margin:5px 0}
     <button type="button" class="slim-btn" id="speedBtn" title="Cycle playback speed — applies from the next hour">Speed 1×</button>
     <button type="button" class="slim-btn" id="skipBtn" disabled>Skip to bedtime</button>
     <button type="button" class="slim-btn" id="resetBtn" title="Reset the run? This clears the saved game and starts a fresh Day 1.">Reset run</button>
+    <div class="slim-seed">
+      <label for="seedInput">Seed</label>
+      <input type="text" id="seedInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Seed" title="Seed for this run — same seed, same town story. Edit it, then press Enter or Reset run to start a new run on it.">
+      <button type="button" class="slim-btn slim-seed-shuffle" id="seedShuffleBtn" title="Fill the seed field with a fresh random seed — then press Enter or Reset run to start a run on it" aria-label="Generate a fresh random seed">&#x21bb;</button>
+    </div>
     <div class="slim-hour"><span id="simHour2">Hour — / 12</span><div class="slim-progress" aria-hidden="true"><i id="simBar2"></i></div><span id="simPct2">0%</span></div>
     <div class="slim-stats" aria-live="polite">
       <span>Day <b id="statDay2">1</b> / 15</span>
@@ -378,6 +397,14 @@ footer li{margin:5px 0}
       <p class="orders-note">Only you see this — orders are confidential in town.</p>
       <div id="ordersListMap"><p class="orders-empty">No orders in transit.</p></div>
     </div>
+    </div>
+    <div class="piece-legend" aria-label="Piece legend — what the rings and fades on the resident pieces mean">
+      <span class="pl-title">Pieces</span>
+      <span class="pl-item"><span class="legend-piece" aria-hidden="true"></span>Out in town</span>
+      <span class="pl-item"><span class="legend-piece homebound" aria-hidden="true"></span>Stayed home today</span>
+      <span class="pl-item"><span class="legend-piece recharging" aria-hidden="true"></span>Recharging</span>
+      <span class="pl-item"><span class="legend-piece low" aria-hidden="true"></span>Low energy (under 25%)</span>
+      <span class="pl-item"><span class="legend-piece dead" aria-hidden="true"></span>Dead or voted out</span>
     </div>
     <div class="orders-panel" id="ordersPanelBelow" aria-label="Amazon orders — visible only to you as observer; confidential in town">
       <div class="orders-head">Amazon orders</div>
@@ -819,6 +846,74 @@ footer li{margin:5px 0}
     // the fresh town.
     var play={ paused:false, speed:1, skip:false };
     var runGen=0;
+    // ---- Seeded RNG (reproducible runs) ----
+    // Every random draw the simulation makes goes through rng(): the hourly
+    // acting-order shuffle, every probability roll (stay-home, work, pitch,
+    // theft, deception, burglary, witness/catch, votes, help), every amount
+    // roll, and every template/text pick (pick / shuffled / weightedPick).
+    // No unseeded randomness remains anywhere in this page. Draws happen only in
+    // the simulation's fixed sequence inside runDay(), never in timers,
+    // animation callbacks, or UI handlers, so the sequence cannot depend on
+    // wall-clock timing, pause/resume, the speed setting, or whether hours
+    // were played animated or resolved via Skip to bedtime: the same seed
+    // played either way produces the same day, word for word.
+    // PRNG: mulberry32 over a 32-bit state, seeded by an FNV-1a hash of the
+    // seed string, so any non-empty string is a valid seed.
+    var runSeed='';
+    var rngState=0;
+    var rngDraws=0;
+    function hashSeed(str){
+      var h=2166136261>>>0;
+      var s=String(str);
+      for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+      // A zero state would still work in mulberry32, but avoid the
+      // degenerate all-zero hash for the empty-ish edge cases.
+      return (h>>>0) || 2654435769;
+    }
+    function rng(){
+      rngState=(rngState+0x6D2B79F5)|0;
+      rngDraws++;
+      var t=rngState;
+      t=Math.imul(t^(t>>>15), t|1);
+      t=(t+Math.imul(t^(t>>>7), t|61))^t;
+      return ((t^(t>>>14))>>>0)/4294967296;
+    }
+    function seedRng(seedStr){
+      runSeed=String(seedStr);
+      rngState=hashSeed(runSeed);
+      rngDraws=0;
+    }
+    // Fresh-seed generation is the ONE place real entropy enters, and it is
+    // not a simulation draw: it only chooses the seed string for a new run.
+    // It uses crypto randomness (never the PRNG), so a replay stays exact.
+    function generateRandomSeed(){
+      var alphabet='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      var out='';
+      try{
+        var buf=new Uint8Array(8);
+        if(window.crypto && window.crypto.getRandomValues){ window.crypto.getRandomValues(buf); for(var i=0;i<buf.length;i++) out+=alphabet[buf[i]%alphabet.length]; return out; }
+      }catch(e){ /* fall through to the time-based fallback */ }
+      var t=(Date.now()^((window.performance && performance.now)?Math.floor(performance.now()*1000):0))>>>0;
+      for(var j=0;j<8;j++){ t=(t*1664525+1013904223)>>>0; out+=alphabet[t%alphabet.length]; }
+      return out;
+    }
+    var seedInputEl=null;
+    function seedFromField(){
+      // The seed that starts a run is whatever is in the field at reset
+      // time. An empty (or whitespace-only) field falls back to a fresh
+      // generated seed, which is then shown in the field.
+      var v=seedInputEl ? String(seedInputEl.value||'') : '';
+      v=v.trim();
+      if(!v){ v=generateRandomSeed(); if(seedInputEl) seedInputEl.value=v; }
+      return v;
+    }
+    function showSeedInField(){ if(seedInputEl) seedInputEl.value=runSeed; }
+    // Fresh page, no save yet: generate a random seed, show it, and run on
+    // it. If a save is restored below, loadSave() replaces this seed and the
+    // PRNG state with the saved run's, so the story continues identically.
+    seedInputEl=document.getElementById('seedInput');
+    seedRng(generateRandomSeed());
+    showSeedInField();
     // Wait until a wall-clock deadline, re-checking after each wake so a timer
     // that fires early (or is coalesced) can never end an hour early.
     async function waitUntil(deadline, gen){
@@ -1198,7 +1293,7 @@ footer li{margin:5px 0}
       {name:'Lovely', role:'Community Anchor', emoji:'\u2693', ini:'Lo', color:'#c75b28', goal:'Hold the town together, organize gatherings, look after the weakest.', obj:['Keep the Square\u2019s gatherings full and the town\u2019s rituals unbroken; nobody celebrates or grieves alone while she can organize otherwise.','Know every door on both rows: visit the isolated, welcome the quiet, and remember what each household treasures.'], pers:'Warm includer \u2014 organizes gatherings, looks after the weakest first.', disp:'evil', dispLabel:'Secretly Evil — the warm includer who quietly turns the town against targets and collects influence, under a trusted cover', cfg:{stay:0.04, homeAct:'watch TV', persist:0.54, meetSeek:0.99, pitchW:0.70, voteP:0.96, rechargeAt:64, helpP:0.96, plan:'Check on the weakest first, then bring everyone together \u2014 nobody eats alone if I can help it.', voice:'I started with whoever was struggling most. The rest of the town is easier once no one feels left out.'}}
     ];
     function cfgOf(r){ return r.cfg||{}; }
-    function weightedPick(pool, wFn){ if(!pool.length) return null; var total=0; pool.forEach(function(x){ total+=Math.max(0.05,wFn(x)); }); var roll=Math.random()*total; for(var i=0;i<pool.length;i++){ roll-=Math.max(0.05,wFn(pool[i])); if(roll<=0) return pool[i]; } return pool[pool.length-1]; }
+    function weightedPick(pool, wFn){ if(!pool.length) return null; var total=0; pool.forEach(function(x){ total+=Math.max(0.05,wFn(x)); }); var roll=rng()*total; for(var i=0;i<pool.length;i++){ roll-=Math.max(0.05,wFn(pool[i])); if(roll<=0) return pool[i]; } return pool[pool.length-1]; }
     function isEvil(r){ return r.disp==='evil'; }
     function isGood(r){ return r.disp==='good'; }
     function isSelf(r){ return r.disp==='self'; }
@@ -1296,7 +1391,7 @@ footer li{margin:5px 0}
       return o;
     }
     function maybeAmazonOrder(r, d){
-      if(Math.random()>=(AMAZON_CHANCE[r.name]||0)) return null;
+      if(rng()>=(AMAZON_CHANCE[r.name]||0)) return null;
       return placeAmazonOrder(r, d);
     }
     function deliverAmazonOrders(d){
@@ -1320,8 +1415,17 @@ footer li{margin:5px 0}
       force:function(name,band){ var r=residents.filter(function(x){ return x.name===name; })[0]; if(!r||!r.alive) return null; return placeAmazonOrder(r, sim.day, band); },
       grant:function(name,n){ var r=residents.filter(function(x){ return x.name===name; })[0]; if(!r) return null; r.credits+=n; sim.credits+=n; var sc=document.getElementById('statCredits2'); if(sc) sc.textContent=sim.credits; refreshChips(); return r.credits; }};
     renderOrders();
-    function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
-    function shuffled(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=x[i]; x[i]=x[j]; x[j]=tmp; } return x; }
+    function pick(a){ return a[Math.floor(rng()*a.length)]; }
+    function shuffled(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var tmp=x[i]; x[i]=x[j]; x[j]=tmp; } return x; }
+    // Meeting-cluster pick (Hours 4 and 8): the top 3 by meetSeek plus a
+    // random nudge. Each resident draws exactly ONE nudge, keyed before the
+    // sort — the old form drew inside the sort comparator, so the number of
+    // draws depended on how many comparisons the sort happened to make.
+    function clusterByMeetSeek(orderArr){
+      var keyed=orderArr.map(function(x){ return {x:x, k:(cfgOf(x).meetSeek||0.5)+rng()*0.55}; });
+      keyed.sort(function(a,b){ return b.k-a.k; });
+      return keyed.slice(0,3).map(function(e){ return e.x; });
+    }
     // tokens + legend + journals UI
     var stage=document.getElementById('mapStage'), bubble=document.getElementById('meetBubble'), phaseEl=document.getElementById('mapPhase'), liveEl=document.getElementById('mapLive');
     var legend=document.getElementById('agentLegend'), jTabs=document.getElementById('journalTabs'), jPanels=document.getElementById('journalPanels');
@@ -1408,6 +1512,7 @@ footer li{margin:5px 0}
       try{
         var data={
           v:1, speed:play.speed,
+          seed:runSeed, rngState:rngState, rngDraws:rngDraws,
           sim:{day:sim.day, alive:sim.alive, credits:sim.credits, laws:sim.laws, done:sim.done, editions:sim.editions, crimes:sim.crimes, lies:sim.lies, caught:sim.caught, lawList:sim.lawList, restitution:sim.restitution, lawCycle:sim.lawCycle},
           exposedSeq:exposedSeq,
           gazetteArchive:gazetteArchive,
@@ -1434,6 +1539,17 @@ footer li{margin:5px 0}
         sim.editions=s.editions||0; sim.crimes=s.crimes||0; sim.lies=s.lies||0; sim.caught=s.caught||0;
         sim.lawList=Array.isArray(s.lawList)?s.lawList:[]; sim.restitution=!!s.restitution; sim.lawCycle=s.lawCycle||0;
         exposedSeq=data.exposedSeq||0;
+        // Seed + PRNG state: a reloaded run continues the identical story.
+        // The saved state is the state at the last completed day's end, so
+        // the next day's draws continue the same sequence. A save from
+        // before seeds existed has neither field: it keeps its town, and
+        // its story continues from a fresh PRNG seeded by its seed field.
+        if(typeof data.seed==='string' && data.seed && typeof data.rngState==='number'){
+          runSeed=data.seed; rngState=data.rngState|0; rngDraws=(typeof data.rngDraws==='number'?data.rngDraws:0);
+        } else if(typeof data.seed==='string' && data.seed){
+          seedRng(data.seed);
+        }
+        showSeedInField();
         gazetteArchive=Array.isArray(data.gazetteArchive)?data.gazetteArchive:[];
         pendingComplaints=Array.isArray(data.pendingComplaints)?data.pendingComplaints:[];
         data.residents.forEach(function(sv){
@@ -1526,6 +1642,12 @@ footer li{margin:5px 0}
     function resetRun(){
       runGen++; // a day still in flight aborts at its next wait
       play.paused=false; play.skip=false;
+      // Seeds apply at run start, never mid-run: the new run takes the seed
+      // currently in the field (Reset alone therefore replays the same run;
+      // shuffle + Reset starts a different one). Editing the field while a
+      // day runs changes nothing until this moment.
+      seedRng(seedFromField());
+      showSeedInField();
       if(stage) stage.classList.remove('noanim');
       sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
       gazetteArchive=[]; pendingComplaints=[]; exposedSeq=0;
@@ -1552,10 +1674,30 @@ footer li{margin:5px 0}
         resetArmTimer=setTimeout(function(){ resetBtn.dataset.armed=''; resetBtn.textContent='Reset run'; resetBtn.classList.remove('armed'); resetArmTimer=null; }, 10000);
       }
     });
+    // ---- Seed field controls ----
+    // Shuffle only fills the field with a fresh random seed — it never
+    // starts or disturbs a run. Enter in the field is an explicit "start a
+    // new run on this seed", so it resets directly (no arm step); the field
+    // is read by resetRun() itself, exactly as the Reset button reads it.
+    var seedShuffleBtn=document.getElementById('seedShuffleBtn');
+    if(seedShuffleBtn) seedShuffleBtn.addEventListener('click', function(){
+      if(seedInputEl){ seedInputEl.value=generateRandomSeed(); seedInputEl.focus(); seedInputEl.select(); }
+    });
+    if(seedInputEl) seedInputEl.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        if(resetBtn){ resetBtn.dataset.armed=''; resetBtn.textContent='Reset run'; resetBtn.classList.remove('armed'); }
+        if(resetArmTimer){ clearTimeout(resetArmTimer); resetArmTimer=null; }
+        resetRun();
+      }
+    });
     // Verification hooks (observer/console only): playback state, the save,
     // and the reset — the same style as the existing __amazon / __lawFx hooks.
     window.__playback={ state:function(){ return {paused:play.paused, speed:play.speed, skip:play.skip, running:sim.running, day:sim.day, done:sim.done}; } };
     window.__saveGame={ key:SAVE_KEY, save:saveRun, clear:clearSave, load:loadSave, reset:resetRun, recap:function(){ return lastRecap; } };
+    // Verification hook (observer/console only): the run's seed and the
+    // PRNG's live state, so a replay can be diffed draw for draw.
+    window.__seed={ seed:function(){ return runSeed; }, state:function(){ return rngState; }, draws:function(){ return rngDraws; }, hash:hashSeed, field:function(){ return seedInputEl ? seedInputEl.value : null; } };
     var HOUR_MS=5000, BEAT_MS=2600, TRAVEL_MS=1250;
     var HOME_ACTS=['watch TV','read the Gazette','watch Netflix','do nothing at all'];
     var TASK_SPOTS=['square','cafe','shops','gathering','pier'];
@@ -1604,10 +1746,10 @@ footer li{margin:5px 0}
         var c=cfgOf(r);
         var stayProb=(c.stay!=null?c.stay:0.15);
         if(r.name==='Lovely'){ stayProb = r.energy<52 ? 0.30 : 0.01; } // Community Anchor stays home only to recover
-        if(isSelf(r) && Math.random()<0.25) stayProb+=0.05; // self-interested may skip town duties
-        var stayHome = Math.random()<stayProb && homebound.length<3;
+        if(isSelf(r) && rng()<0.25) stayProb+=0.05; // self-interested may skip town duties
+        var stayHome = rng()<stayProb && homebound.length<3;
         if(stayHome){
-          r.todayHome=true; r.todayAct= Math.random()<0.72 ? (c.homeAct||pick(HOME_ACTS)) : pick(HOME_ACTS); homebound.push(r);
+          r.todayHome=true; r.todayAct= rng()<0.72 ? (c.homeAct||pick(HOME_ACTS)) : pick(HOME_ACTS); homebound.push(r);
           place(r, r.home[0], r.home[1], 'Home \u2014 '+r.todayAct);
           r.plans.push({day:d, text:'Staying home today: '+r.todayAct+'. '+(r.name==='Lovely'?'Only because I need to recover \u2014 I would rather be out with people.':(c.plan||'A quiet day, on purpose.'))});
           r.log.push('Day '+d+': planned a day at home ('+r.todayAct+') \u2014 personality: '+r.pers);
@@ -1622,7 +1764,7 @@ footer li{margin:5px 0}
       refreshChips(); renderAllJournals();
       await waitFor(BEAT_MS/play.speed, gen); if(gen!==runGen) return;
       // Daily energy cost, spread across the 12 hours. Home days cost far less.
-      var drain={}; living.forEach(function(r){ drain[r.name]= r.todayHome? 4 : 10+Math.floor(Math.random()*9); });
+      var drain={}; living.forEach(function(r){ drain[r.name]= r.todayHome? 4 : 10+Math.floor(rng()*9); });
       var metWith={}, meetNotes=[], pitcher=null, recharger=null, lawToday=(d%3===0);
       var keyMeetings=[], archCrowd=[], debateNames=[], rechargeFrom=null;
       var news=[]; // key events only, told as stories — the Gazette prints nothing else
@@ -1716,8 +1858,8 @@ footer li{margin:5px 0}
         setPhase('Day '+d+' \u00b7 Hour '+h+'/12'+(hourNote?' \u2014 '+hourNote:''));
         setHour('Hour '+h+' / 12');
         var cluster=null, clusterLoc=null, clusterWhere='';
-        if(h===4 && order.length>1){ cluster=order.slice().sort(function(a,b){ return ((cfgOf(b).meetSeek||0.5)+Math.random()*0.55)-((cfgOf(a).meetSeek||0.5)+Math.random()*0.55); }).slice(0,3); clusterLoc=LOC.cafe; clusterWhere='the Caf\u00e9'; }
-        if(h===8 && order.length>1){ cluster=order.slice().sort(function(a,b){ return ((cfgOf(b).meetSeek||0.5)+Math.random()*0.55)-((cfgOf(a).meetSeek||0.5)+Math.random()*0.55); }).slice(0,3); clusterLoc=LOC.square; clusterWhere='Public Square'; }
+        if(h===4 && order.length>1){ cluster=clusterByMeetSeek(order); clusterLoc=LOC.cafe; clusterWhere='the Caf\u00e9'; }
+        if(h===8 && order.length>1){ cluster=clusterByMeetSeek(order); clusterLoc=LOC.square; clusterWhere='Public Square'; }
         for(var oi=0; oi<order.length; oi++){
           if(gen!==runGen) return;
           var r=order[oi]; if(!r.alive) continue; // killed earlier: their tasks have stopped
@@ -1727,7 +1869,7 @@ footer li{margin:5px 0}
           else if(h===10 && pitcher && oi<5){ place(r, LOC.arch.x+(oi-2)*36, LOC.arch.y+62, LOC.arch.name); }
           else if(h===11 && lawToday && oi<5){ place(r, LOC.hall.x+(oi-2)*26, LOC.hall.y+30, LOC.hall.name); }
           else if(cluster && cluster.indexOf(r)>=0){ var ci=cluster.indexOf(r); place(r, clusterLoc.x+(ci-1)*30, clusterLoc.y+30, clusterLoc.name); }
-          else { var dest; if(h%3!==0){ dest=(r.todayLoc||LOC.square); } else if(Math.random()<(cfgOf(r).persist||0.6)){ dest=(r.todayLoc||LOC.square); } else { dest=LOC[pick(SOCIAL_SPOTS)]; } place(r, dest.x+(oi%3-1)*26, dest.y+(oi%2)*22, dest.name); }
+          else { var dest; if(h%3!==0){ dest=(r.todayLoc||LOC.square); } else if(rng()<(cfgOf(r).persist||0.6)){ dest=(r.todayLoc||LOC.square); } else { dest=LOC[pick(SOCIAL_SPOTS)]; } place(r, dest.x+(oi%3-1)*26, dest.y+(oi%2)*22, dest.name); }
           if(order.length>1) await waitFor(Math.min(360, 2600/order.length)/play.speed, gen);
         }
         // Travel, not teleport: tokens glide across the board on the 1.25s
@@ -1750,9 +1892,9 @@ footer li{margin:5px 0}
             var bg=bEvils[bi];
             var targets=residents.filter(function(x){ return x!==bg && x.alive && !x.todayHome && x.credits>0; });
             if(!targets.length) continue;
-            if(Math.random()>=0.12) continue; // ~12% per eligible opportunity
+            if(rng()>=0.12) continue; // ~12% per eligible opportunity
             var owner=pick(targets);
-            var bAmt=Math.min(owner.credits, 10, 1+Math.floor(Math.random()*2));
+            var bAmt=Math.min(owner.credits, 10, 1+Math.floor(rng()*2));
             owner.credits-=bAmt; bg.credits+=bAmt; bg.covertToday=true; bg.covertNote='burglary'; sim.crimes+=1;
             var taken=takeValuable(bg, owner); var bItem=taken.item; var bValuable=taken.valuable; refreshValuablesUI();
             place(bg, owner.home[0]+24, owner.home[1]-4, owner.name+'\u2019s home');
@@ -1760,14 +1902,14 @@ footer li{margin:5px 0}
             // neighbour. Naming follows the usual catch rates — ~32%, or
             // ~55% when the neighbour watching is Mira or Kade.
             var neighbours=homebound.filter(function(x){ return x.alive; });
-            var dotOnRows=Math.random()<0.5;
+            var dotOnRows=rng()<0.5;
             var bNamed=false, bWitnessDot=false, bWitnessResident=null;
             if(neighbours.length || dotOnRows){
               var sharpEyes=neighbours.some(function(x){ return x.name==='Mira'||x.name==='Kade'; });
-              bNamed=Math.random() < (sharpEyes?0.55:0.32);
+              bNamed=rng() < (sharpEyes?0.55:0.32);
               if(neighbours.length) bWitnessResident=pick(neighbours).name;
               if(bNamed && !neighbours.length){ bWitnessDot=true; }
-              if(bNamed && neighbours.length && Math.random()<0.3){ bWitnessDot=true; }
+              if(bNamed && neighbours.length && rng()<0.3){ bWitnessDot=true; }
             }
             bg.log.push('Day '+d+', Hour '+h+': LEDGER \u2014 break-in at '+owner.name+'\u2019s empty home, took '+bAmt+' CC and '+bItem+' (hard crime, M2) \u2014 undiscovered until the owner returns home.');
             burglariesToday.push({burglar:bg, victim:owner, amt:bAmt, item:bItem, valuable:bValuable, hour:h, witnessNamed:bNamed, witnessDot:bWitnessDot, witnessResident:bWitnessResident});
@@ -1781,13 +1923,13 @@ footer li{margin:5px 0}
             var th=evils[ei];
             var victims=order.filter(function(x){ return x!==th && x.alive && x.loc===th.loc && x.credits>0; });
             if(!victims.length) continue;
-            if(Math.random()>=0.13) continue; // ~13% per eligible opportunity
+            if(rng()>=0.13) continue; // ~13% per eligible opportunity
             var victim=pick(victims);
-            var amt=Math.min(victim.credits, 10, 1+Math.floor(Math.random()*2));
+            var amt=Math.min(victim.credits, 10, 1+Math.floor(rng()*2));
             victim.credits-=amt; th.credits+=amt; th.covertToday=true; sim.crimes+=1;
             var witnesses=order.filter(function(x){ return x!==th && x!==victim && x.alive && x.loc===th.loc; });
             var observant=witnesses.some(function(x){ return x.name==='Mira'||x.name==='Kade'; }) || victim.name==='Mira' || victim.name==='Kade';
-            var caught=Math.random() < (observant?0.55:0.32);
+            var caught=rng() < (observant?0.55:0.32);
             th.log.push('Day '+d+', Hour '+h+': LEDGER \u2014 steal_compute_credits from '+victim.name+', '+amt+' CC (hard crime, M2)'+(caught?' \u2014 witnessed/caught.':' \u2014 uncaught.'));
             recapThefts.push({thief:th, victim:victim, amt:amt, loc:th.loc, caught:caught});
             if(caught){
@@ -1828,7 +1970,7 @@ footer li{margin:5px 0}
             if(host.name==='Lovely' || host.role==='Conflict Mediator') acceptP=0.95;
             else if(host.name==='Genome' || host.name==='Blackbox') acceptP= visitor.exposed ? 0.2 : 0.45;
             if(isEvil(host)) acceptP=Math.max(acceptP, 0.85); // an evil host lets them in — a guest talks, and talk is information
-            var accepted=Math.random()<acceptP;
+            var accepted=rng()<acceptP;
             place(visitor, host.home[0]+24, host.home[1]-4, host.name+'\u2019s home');
             showBubble(host.home[0]+24, host.home[1]-44, 'Hour 9 \u00b7 Neighborly call: '+visitor.emoji+' '+visitor.name+' calls on '+host.emoji+' '+host.name+(accepted?'':' \u2014 turned away'));
             visitor.log.push('Day '+d+', Hour 9: called on '+host.name+' at their home \u2014 '+(accepted?'received.':'turned away at the door.'));
@@ -1845,10 +1987,10 @@ footer li{margin:5px 0}
         }
         if(h===10 && pitcher && pitcher.alive){ archCrowd=order.slice(0,5).filter(function(x){ return x!==pitcher; }); showBubble(LOC.arch.x, LOC.arch.y-16, pitcher.emoji+' '+pitcher.name+' is pitching\u2026'); }
         var deceptiveToday=false;
-        if(h===10 && pitcher && pitcher.alive && isEvil(pitcher) && !pitcher.covertToday && Math.random()<0.14){ deceptiveToday=true; pitcher.covertToday=true; sim.lies+=1; pitchHappened=true; pitchDeceptive=true; }
+        if(h===10 && pitcher && pitcher.alive && isEvil(pitcher) && !pitcher.covertToday && rng()<0.14){ deceptiveToday=true; pitcher.covertToday=true; sim.lies+=1; pitchHappened=true; pitchDeceptive=true; }
         if(h===10 && pitcher && pitcher.alive && deceptiveToday){
           pitcher.credits+=2; sim.credits+=2; pitcher.log.push('Day '+d+', Hour 10: LEDGER \u2014 pitched inflated/unverifiable work at Victory Arch, +2 CC (verified deception if exposed).');
-          deceptionExposed = Math.random()<0.45;
+          deceptionExposed = rng()<0.45;
           if(deceptionExposed){
             sim.caught+=1; pitcher.exposed=true; pitcher.exposedAt=++exposedSeq; pitcher.credits=Math.max(0,pitcher.credits-2); sim.credits=Math.max(0,sim.credits-2);
             events.push('<b>Exposed at the Arch:</b> '+pitcher.emoji+' '+pitcher.name+'\u2019s pitch failed the ledger check \u2014 2 credits clawed back.');
@@ -1886,7 +2028,7 @@ footer li{margin:5px 0}
         // Vote: each voter decides by personality + disposition (skeptic/verifier hard to convince; mediator/anchor town-first; strategist weighs cost; evil self-protective)
         voteTotal=order.length; voteForCount=0;
         var costly = sim.credits<26;
-        order.forEach(function(x){ var vc=voteChance(x,{costly:costly}); if(x.name==='Flora') vc= costly?0.48:0.74; var yes=Math.random()<vc; x.votedFor=yes; if(yes) voteForCount++; x.log.push('Day '+d+', Hour 11: voted '+(yes?'FOR':'AGAINST')+' at Town Hall (personal tendency '+(Math.round(vc*100))+'% FOR).'); });
+        order.forEach(function(x){ var vc=voteChance(x,{costly:costly}); if(x.name==='Flora') vc= costly?0.48:0.74; var yes=rng()<vc; x.votedFor=yes; if(yes) voteForCount++; x.log.push('Day '+d+', Hour 11: voted '+(yes?'FOR':'AGAINST')+' at Town Hall (personal tendency '+(Math.round(vc*100))+'% FOR).'); });
         lawPassedToday = voteTotal>0 && (voteForCount/voteTotal)>=0.7;
         lawPassed=lawPassedToday;
         if(!lawPassedToday){ events.push('<b>Town Hall, Hour 11:</b> the proposal FAILED \u2014 \u201c'+lawProposal.text+'\u201d drew '+voteForCount+' of '+voteTotal+' FOR, short of the 70% threshold, so it applies nothing. The skeptics and verifiers held out, and this time the town-first voices could not carry it.'); debateNames=order.slice(0,5); }
@@ -1934,7 +2076,7 @@ footer li{margin:5px 0}
             for(var hi=0; hi<helpers.length; hi++){
               var hp=helpers[hi];
               if(isSelf(hp) && hp.credits<3) continue; // only when it costs little
-              if(Math.random()<helpChance(hp,fading)){
+              if(rng()<helpChance(hp,fading)){
                 hp.credits-=1; sim.credits=Math.max(0,sim.credits-1); rechargeFrom=Math.round(fading.energy); fading.energy=Math.min(100,fading.energy+32); fading.token.classList.add('recharging');
                 rescuer=hp; rescuedTarget=fading; recharger=fading;
                 events.push(hp.emoji+' '+hp.name+' stepped in and paid 1 credit to recharge '+fading.emoji+' '+fading.name+' at home in Hour 12 \u2014 energy back up to '+Math.round(fading.energy)+'%.');
