@@ -126,49 +126,64 @@ footer li{margin:5px 0}
 .bb-line{display:block;font:700 clamp(3px,.66cqw,13px)/1.26 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;white-space:nowrap}
 /* phone board camera rules live at the very end of this stylesheet,
    after every rule they override — see the final block of the sheet. */
-/* pieces: two renderings of the same piece. ON THE BOARD (and in the
-   Pieces legend, which explains the board) a piece is a thick physical
-   puck standing on the town: an elliptical top face in the painting's own
-   perspective (its ground circles measure ≈0.62 as tall as wide), a
-   metallic gold rim where top meets side, a slim extruded side wall
-   beneath the top face shaded darker than the top — a coin's depth,
-   about 5px against the top face's 27px vertical diameter (≈18%) — a
-   domed highlight on the top face, and a soft ground shadow. A token's
-   anchor point is the GROUND CONTACT point its base stands on
-   (doorsteps, plaza ground — never a roof or wall): the top face rises
-   exactly the wall height above that base centre, and the ground
-   shadow and every state glow (red low-energy, gold recharging, dashed
-   pale stayed-home halo) are centred on that same base centre and
-   sized to the puck's footprint, so the halo rings the base snugly
-   and a puck in any state reads as one object standing in its light. IN THE CARDS (resident cards, the Journals selector and
-   journal headers) the same piece is a flat disc seen from directly
+/* pieces: two renderings of the same piece. ON THE BOARD a piece is a
+   thick physical puck standing on the town: an elliptical top face in
+   the painting's own perspective (its ground circles measure ≈0.62 as
+   tall as wide), a metallic gold rim where top meets side, a slim
+   extruded side wall beneath the top face shaded darker than the top —
+   a coin's depth, about 5px against the top face's 27px vertical
+   diameter (≈18%) — a domed highlight on the top face, and a soft
+   ground shadow. A token's anchor point is the GROUND CONTACT point
+   its base stands on (doorsteps, plaza ground — never a roof or wall):
+   left/top place that point, and the puck rises from it. The puck's
+   FOOTPRINT — the ground ellipse it actually stands on — is its bottom
+   face: the top-face ellipse (44×27, centre 13.5px below the token's
+   top) shifted down by the 5px wall, so the footprint centre sits
+   18.5px below the token's top. The ground shadow and every state
+   glow (red low-energy, gold recharging, dashed pale stayed-home
+   halo) are centred on that FOOTPRINT centre and sized to the
+   footprint, so each ring encircles the base it belongs to. (Centring
+   them on the anchor point instead — the footprint's lowest tip —
+   left the top arc hidden behind the puck and the bottom arc hanging
+   below it like a dropped hula hoop, in every seating path alike:
+   fresh placement, hourly moves and save/restore all render this same
+   ::after, so the one centre fixes all of them.) IN THE CARDS
+   (resident cards, the Journals selector and journal headers) and in
+   the PIECES LEGEND the same piece is a flat disc seen from directly
    above: a perfect circle, upright pictogram, thin rim, no thickness —
-   see .piece-mini, .agent-chip .dot and .jhead .avatar below. */
+   see .piece-mini, .agent-chip .dot, .jhead .avatar and .legend-piece
+   below. */
 .agent-token{position:absolute;width:44px;height:33px;margin:-32px 0 0 -22px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1),transform .25s}
 .agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.13);transform-origin:50% 32px}
-.agent-token::before{content:"";position:absolute;left:50%;top:32px;transform:translate(-50%,-50%);width:50px;height:calc(50px * var(--flat));border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,16,2,.45),rgba(26,16,2,0) 68%);z-index:-1;pointer-events:none}
+.agent-token::before{content:"";position:absolute;left:50%;top:18.5px;transform:translate(-50%,-50%);width:50px;height:calc(50px * var(--flat));border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,16,2,.45),rgba(26,16,2,0) 68%);z-index:-1;pointer-events:none}
 .agent-token .side{position:absolute;left:0;top:13px;width:44px;height:19px;border-radius:4px 4px 50% 50%/4px 4px 11px 11px;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);pointer-events:none}
 .agent-token .disc{position:absolute;left:0;top:0;width:44px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.85),inset 0 0 0 3.5px rgba(122,84,18,.5),inset 0 -4px 6px rgba(90,55,5,.35),inset 0 4px 6px rgba(255,255,255,.38)}
 .agent-token .pic{width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));transform:scaleY(var(--flat))}
-.agent-token::after,.legend-piece::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none}
-.agent-token::after{width:54px;height:calc(54px * var(--flat));top:32px}
-.legend-piece::after{width:30px;height:calc(30px * var(--flat));top:18px}
-.agent-token.low::after,.legend-piece.low::after{background:radial-gradient(circle,rgba(229,72,77,.55) 30%,rgba(229,72,77,0) 70%);box-shadow:0 0 16px 5px rgba(229,72,77,.5);animation:haloPulse 1s infinite}
-.agent-token.recharging::after,.legend-piece.recharging::after{background:radial-gradient(circle,rgba(240,179,94,.62) 30%,rgba(240,179,94,0) 70%);box-shadow:0 0 16px 5px rgba(240,179,94,.55)}
-.agent-token.homebound::after,.legend-piece.homebound::after{border:2px dashed rgba(255,252,240,.95);background:radial-gradient(circle,rgba(255,252,240,.22) 40%,rgba(255,252,240,0) 72%);box-shadow:0 0 0 1px rgba(60,45,20,.28),0 0 10px 2px rgba(255,252,240,.35)}
+.agent-token::after{content:"";position:absolute;left:50%;top:18.5px;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none;width:54px;height:calc(54px * var(--flat))}
+.agent-token.low::after{background:radial-gradient(circle,rgba(229,72,77,.55) 30%,rgba(229,72,77,0) 70%);box-shadow:0 0 16px 5px rgba(229,72,77,.5);animation:haloPulse 1s infinite}
+.agent-token.recharging::after{background:radial-gradient(circle,rgba(240,179,94,.62) 30%,rgba(240,179,94,0) 70%);box-shadow:0 0 16px 5px rgba(240,179,94,.55)}
+.agent-token.homebound::after{border:2px dashed rgba(255,252,240,.95);background:radial-gradient(circle,rgba(255,252,240,.22) 40%,rgba(255,252,240,0) 72%);box-shadow:0 0 0 1px rgba(60,45,20,.28),0 0 10px 2px rgba(255,252,240,.35)}
 @keyframes haloPulse{50%{opacity:.45}}
 .piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.9),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2px rgba(122,84,18,.4),0 1px 2px rgba(30,20,5,.25);flex:0 0 auto}
 .piece-mini .pic{width:15px;height:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .agent-token.dead,.legend-piece.dead{filter:grayscale(1);opacity:.5}
 /* piece legend — slim strip directly under the map, above the resident
-   cards. Its swatches (.legend-piece) share the state rules above with the
-   real board tokens (.agent-token), so the legend shows literally what the
-   board shows. */
+   cards. Its swatches (.legend-piece) are FLAT top-down discs, the same
+   rendering as the resident cards and journal headers (.piece-mini,
+   .agent-chip .dot): a perfect circle, thin gold rim, no puck, no side
+   wall, no 3D. State is carried on the swatch itself — a dashed outline
+   ring for stayed-home, gold and red box-shadow rings for recharging
+   and low energy, the grey fade for dead — every ring drawn by the
+   swatch's own box, so it is concentric with the disc by construction
+   and there is no separate glow layer that could drift off the piece. */
 .piece-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);line-height:1.3}
 .piece-legend .pl-title{font-weight:800;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .piece-legend .pl-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.legend-piece{position:relative;z-index:0;width:24px;height:18px;border-radius:50% 50% 50% 50%/7px 7px 6px 6px;background-color:#2f6fd6;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));flex:0 0 auto;display:inline-block}
-.legend-piece::before{content:"";position:absolute;left:0;top:0;width:24px;height:15px;border-radius:50%;background-color:#2f6fd6;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),inset 0 -2px 3px rgba(0,0,0,.25)}
+.legend-piece{--linset:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5);position:relative;width:26px;height:26px;border-radius:50%;background-color:#2f6fd6;border:2px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30));box-shadow:var(--linset);flex:0 0 auto;display:inline-block}
+.legend-piece.homebound{outline:2px dashed rgba(169,124,36,.95);outline-offset:3px}
+.legend-piece.recharging{box-shadow:var(--linset),0 0 0 3px #f0b35e,0 0 12px 3px rgba(240,179,94,.55)}
+.legend-piece.low{box-shadow:var(--linset),0 0 0 3px #e5484d,0 0 12px 3px rgba(229,72,77,.5);animation:legendPulse 1s infinite}
+@keyframes legendPulse{50%{box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),0 0 0 3px rgba(229,72,77,.45),0 0 6px 1px rgba(229,72,77,.25)}}
 .meet-bubble{position:absolute;transform:translate(-50%,-130%);background:#14161c;color:#fff;font:700 11px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .meet-bubble.on{opacity:1}
 .meet-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#14161c}

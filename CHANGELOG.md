@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-10: Hula hoops fixed at the root, legend goes flat
+
+- **Root cause found** (Fabio's annotated screenshot of a restored
+  Day 8/9 run): the state glow/halo layer on board tokens was
+  centred on the token's anchor point — the lowest tip of the
+  puck's footprint — so each ring's top arc hid behind the puck
+  and its bottom arc hung below it ("hula hoops"). The glow and
+  the ground shadow are now centred on the footprint's actual
+  centre; one layer serves every seating path (fresh, hourly,
+  planning-beat, save/restore). CSS only.
+- **Legend pieces are flat** (Fabio): the five swatches are flat
+  26px top-down discs like the cards and journals — dashed
+  outline for stayed home, gold/red box-shadow rings for
+  recharging/low energy, grey fade for dead — no separate glow
+  layer to drift.
+- Verified in the rendered page: homebound halos concentric at
+  zoom crops across Days 3–5 and still concentric after a
+  save/reload re-seat; the recharging gold glow hugs its puck;
+  the low-energy red glow is verified in the legend and by
+  construction (identical box and centre — a natural low-energy
+  day-end did not occur in six probe days). Deterministic replay
+  of seed DAR5N47J matched frame-for-frame: engine untouched.
+
 ## 2026-12-10: Real billboard, icons, iPhone pass
 
 - **Billboard looks like a billboard** (Fabio): the painted sign is
