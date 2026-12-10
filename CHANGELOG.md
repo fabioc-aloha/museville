@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-10: Save, playback controls, recap, reset
+
+- Fabio picked all three UX suggestions and added a fourth: the
+  run now **autosaves at the end of every day** (versioned local
+  storage key `museville-save-v1`: full state incl. laws, Gazette,
+  journals, orders, valuables, and the latest recap) and restores
+  exactly on load, not auto-running; a corrupt save is ignored
+  silently. He had just lost a run to a refresh — this is the fix.
+- Playback controls in the control bar: Pause/Resume (freezes the
+  day clock and pins tokens mid-glide), a 1×/2×/4× speed toggle
+  (5000/2500/1250 ms hours), and Skip to bedtime (resolves the
+  remaining hours without animation, then journals/Gazette/recap/
+  save as usual).
+- A bedtime recap card under the control bar summarizes each day
+  from the record: deaths/removals, critical energy, grants,
+  orders and deliveries, thefts/burglaries/complaints with
+  outcomes, the law and its vote, and who enters tomorrow lowest.
+  Dismissible until the next day completes.
+- A **Reset run** button (Fabio's addition): two-step in-page
+  confirmation ("Reset the run? Click to confirm"), then stops any
+  running day, clears the save, and resets to a fresh Day 1 with
+  no reload. (The native confirm() dialog cannot run in the
+  artifact shell, hence the two-step button.)
+- Verified live: three days driven by Skip with recaps
+  spot-checked against the run (a removal law passed 7/10 and
+  removed Lovely; two burglaries resolved exactly as recapped);
+  reload restored the Day-4 state; reset verified armed, confirmed,
+  and mid-run. Real-time pacing (hour gaps at 4×, an hour boundary
+  crossing while paused) could not be watched in the probe browser,
+  which suspends timers between interactions — the pause/speed
+  logic is in the shipped code and all state toggles were driven
+  live. `index.html` re-snapshotted.
+
 ## 2026-12-10: Resident cards open their journal
 
 - Fabio's direction: clicking a resident's card below the town map
