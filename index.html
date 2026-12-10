@@ -110,6 +110,9 @@ footer li{margin:5px 0}
 .jtruth b{text-transform:uppercase;letter-spacing:.04em}
 .agent-chip .ebar{height:5px;background:rgba(127,127,127,.25);border-radius:99px;margin-top:4px;overflow:hidden}
 .agent-chip .ebar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.agent-chip{cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.agent-chip:hover{background:var(--surface);border-color:var(--ink);box-shadow:0 4px 12px rgba(20,22,28,.10)}
+.agent-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .m-water{fill:var(--map-water)} .m-park{fill:var(--map-park)} .m-sand{fill:var(--map-sand)} .m-road{stroke:var(--map-road);stroke-width:20;fill:none;stroke-linecap:round}
 .m-bldg{fill:var(--map-bldg);stroke:var(--line);stroke-width:1.5}
 .m-home{fill:var(--map-home);stroke:var(--line);stroke-width:1.2}
@@ -1274,6 +1277,9 @@ footer li{margin:5px 0}
       var tok=document.createElement('div'); tok.className='agent-token'; tok.tabIndex=0; tok.style.background=r.color; tok.style.left=(r.x/12)+'%'; tok.style.top=(r.y/6.4)+'%';
       tok.innerHTML='<span class="emo" aria-hidden="true">'+r.emoji+'</span>'; tok.setAttribute('aria-label',r.name+', '+r.role+' \u2014 piece: '+r.emoji+' on a colored disc. Match it to the resident cards below the map.'); stage.appendChild(tok); r.token=tok;
       var chip=document.createElement('div'); chip.className='agent-chip';
+      chip.tabIndex=0; chip.setAttribute('role','button'); chip.title='Open '+r.name+'\u2019s journal'; chip.setAttribute('aria-label','Open '+r.name+'\u2019s journal');
+      chip.addEventListener('click',function(){ openJournal(i); });
+      chip.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openJournal(i); } });
       chip.innerHTML='<span class="dot" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div style="flex:1;min-width:0"><b>'+r.name+'</b><span>'+r.role+'</span><span class="pers">'+r.pers+'</span><span class="loc">'+r.loc+' \u00b7 '+r.energy+'% energy</span><div class="ebar"><i style="width:'+r.energy+'%;background:'+r.color+'"></i></div></div>';
       legend.appendChild(chip); r.chip=chip;
       var jb=document.createElement('button'); jb.setAttribute('role','tab'); jb.setAttribute('aria-selected', i===0?'true':'false');
@@ -1284,6 +1290,12 @@ footer li{margin:5px 0}
     // appears on the town board, has no token, energy, credits, vote or journal.
     function selectJournal(i){
       residents.forEach(function(r,j){ r.jtab.setAttribute('aria-selected', i===j?'true':'false'); r.jpanel.classList.toggle('active', i===j); });
+    }
+    function openJournal(i){
+      selectJournal(i);
+      if(window.__openMain) window.__openMain('journals');
+      var panel=document.getElementById('main-journals');
+      if(panel) panel.scrollIntoView({behavior:'smooth',block:'start'});
     }
     function renderJournal(r){
       var days=[];

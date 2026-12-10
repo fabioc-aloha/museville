@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10: Resident cards open their journal
+
+- Fabio's direction: clicking a resident's card below the town map
+  now goes to their journal — the Journals tab opens with that
+  resident selected and their journal scrolled into view. Cards
+  carry pointer/hover/focus affordances and an "Open <Name>'s
+  journal" tooltip; Enter/Space works too. Card content, tokens,
+  and mechanics unchanged. Verified by clicking through in the
+  rendered page (Blackbox, Lovely). `index.html` re-snapshotted.
+
 ## 2026-12-10: Map label removed, orders panel enlarged
 
 - Fabio's direction: "The 10 homes" map label and its "one per
