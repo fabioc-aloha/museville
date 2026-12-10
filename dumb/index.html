@@ -98,26 +98,33 @@ footer li{margin:5px 0}
    painted top and bottom edges at every board width. */
 .bb-face{position:absolute;left:44.2%;top:39.2%;width:5.2%;height:4.7%;z-index:4;transform:skewY(16deg);transform-origin:0 0;box-sizing:border-box;padding:.06em .3em;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;color:#33302a;text-align:center}
 .bb-line{display:block;font:600 clamp(2px,.58cqw,9px)/1.2 -apple-system,"Segoe UI",Roboto,sans-serif}
-/* pieces: chunky enamel discs drawn in the board's own perspective. The
-   painting's ground circles (the fountain basin) measure ≈0.62 as tall
-   as wide, so each disc is a circle squashed by var(--flat): the beveled
-   metallic rim, the domed highlight and the white pictogram foreshorten
-   together, the drop shadow falls lower-right like the painted light
-   (golden, from the upper left), and the state glows are ellipses lying
-   on the ground plane under the disc. */
-.agent-token{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1)}
-.agent-token:hover,.agent-token:focus-visible{z-index:9}
-.agent-token .disc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.85),inset 0 0 0 3.5px rgba(122,84,18,.5),inset 0 -7px 8px rgba(90,55,5,.45),inset 0 5px 7px rgba(255,255,255,.38),3px 5px 9px rgba(30,20,5,.45);transform:scaleY(var(--flat));transition:transform .25s}
-.agent-token:hover .disc,.agent-token:focus-visible .disc{transform:scaleY(var(--flat)) scale(1.16)}
-.agent-token .pic{width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* pieces: two renderings of the same piece. ON THE BOARD (and in the
+   Pieces legend, which explains the board) a piece is a thick physical
+   puck standing on the town: an elliptical top face in the painting's own
+   perspective (its ground circles measure ≈0.62 as tall as wide), a
+   metallic gold rim where top meets side, an extruded side wall beneath
+   the top face shaded darker than the top, a domed highlight on the top
+   face, and a soft ground shadow, with the state glows as ellipses lying
+   on the ground plane under the puck. A token's anchor point is the
+   ground point its base stands on (doorsteps, plaza ground — never a
+   roof or wall). IN THE CARDS (resident cards, the Journals selector and
+   journal headers) the same piece is a flat disc seen from directly
+   above: a perfect circle, upright pictogram, thin rim, no thickness —
+   see .piece-mini, .agent-chip .dot and .jhead .avatar below. */
+.agent-token{position:absolute;width:44px;height:40px;margin:-39px 0 0 -22px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1),transform .25s}
+.agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.13);transform-origin:50% 39px}
+.agent-token::before{content:"";position:absolute;left:50%;top:39px;transform:translate(-50%,-50%);width:54px;height:calc(54px * var(--flat));border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,16,2,.45),rgba(26,16,2,0) 68%);z-index:-1;pointer-events:none}
+.agent-token .side{position:absolute;left:0;top:13px;width:44px;height:26px;border-radius:4px 4px 50% 50%/4px 4px 13px 13px;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);pointer-events:none}
+.agent-token .disc{position:absolute;left:0;top:0;width:44px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.85),inset 0 0 0 3.5px rgba(122,84,18,.5),inset 0 -4px 6px rgba(90,55,5,.35),inset 0 4px 6px rgba(255,255,255,.38)}
+.agent-token .pic{width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));transform:scaleY(var(--flat))}
 .agent-token::after,.legend-piece::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none}
-.agent-token::after{width:66px;height:calc(66px * var(--flat))}
-.legend-piece::after{width:36px;height:36px}
+.agent-token::after{width:66px;height:calc(66px * var(--flat));top:39px}
+.legend-piece::after{width:36px;height:calc(36px * var(--flat));top:19px}
 .agent-token.low::after,.legend-piece.low::after{background:radial-gradient(circle,rgba(229,72,77,.55) 30%,rgba(229,72,77,0) 70%);box-shadow:0 0 16px 5px rgba(229,72,77,.5);animation:haloPulse 1s infinite}
 .agent-token.recharging::after,.legend-piece.recharging::after{background:radial-gradient(circle,rgba(240,179,94,.62) 30%,rgba(240,179,94,0) 70%);box-shadow:0 0 16px 5px rgba(240,179,94,.55)}
 .agent-token.homebound::after,.legend-piece.homebound::after{border:2px dashed rgba(255,252,240,.95);background:radial-gradient(circle,rgba(255,252,240,.22) 40%,rgba(255,252,240,0) 72%);box-shadow:0 0 0 1px rgba(60,45,20,.28),0 0 10px 2px rgba(255,252,240,.35)}
 @keyframes haloPulse{50%{opacity:.45}}
-.piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.9),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2.5px rgba(122,84,18,.45),inset 0 -3px 5px rgba(0,0,0,.28),2px 3px 5px rgba(30,20,5,.35);flex:0 0 auto;transform:scaleY(var(--flat))}
+.piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.9),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2px rgba(122,84,18,.4),0 1px 2px rgba(30,20,5,.25);flex:0 0 auto}
 .piece-mini .pic{width:15px;height:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .agent-token.dead,.legend-piece.dead{filter:grayscale(1);opacity:.5}
 /* piece legend — slim strip directly under the map, above the resident
@@ -127,7 +134,8 @@ footer li{margin:5px 0}
 .piece-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);line-height:1.3}
 .piece-legend .pl-title{font-weight:800;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .piece-legend .pl-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.legend-piece{position:relative;z-index:0;width:22px;height:22px;border-radius:50%;background:#2f6fd6;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),inset 0 -3px 5px rgba(0,0,0,.28),2px 3px 5px rgba(30,20,5,.35);flex:0 0 auto;display:inline-block;transform:scaleY(var(--flat))}
+.legend-piece{position:relative;z-index:0;width:24px;height:20px;border-radius:50% 50% 50% 50%/7px 7px 7px 7px;background-color:#2f6fd6;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));flex:0 0 auto;display:inline-block}
+.legend-piece::before{content:"";position:absolute;left:0;top:0;width:24px;height:15px;border-radius:50%;background-color:#2f6fd6;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),inset 0 -2px 3px rgba(0,0,0,.25)}
 .meet-bubble{position:absolute;transform:translate(-50%,-130%);background:#14161c;color:#fff;font:700 11px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .meet-bubble.on{opacity:1}
 .meet-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#14161c}
@@ -135,7 +143,7 @@ footer li{margin:5px 0}
 @media(min-width:700px){.agent-legend{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.agent-legend{grid-template-columns:repeat(5,1fr)}}
 .agent-chip{display:flex;gap:9px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.25}
-.agent-chip .dot{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2.5px rgba(122,84,18,.45),inset 0 -4px 6px rgba(0,0,0,.28),2px 3px 6px rgba(30,20,5,.35);transform:scaleY(var(--flat))}
+.agent-chip .dot{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2px rgba(122,84,18,.4),0 1px 2px rgba(30,20,5,.25)}
 .agent-chip .dot .pic{width:19px;height:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .agent-chip b{font-size:.83rem;display:block}
 .agent-chip span{font-size:.74rem;color:var(--muted);display:block}
@@ -158,6 +166,14 @@ footer li{margin:5px 0}
 .loc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .loc h3{font-size:.98rem;margin-bottom:4px}
 .loc p{font-size:.88rem;margin:0;color:var(--muted)}
+/* the Homes card spans the full grid width (all five tiles at desktop):
+   its ten homes flow across the width as mini-blocks, five across by two
+   rows, instead of one tall narrow column */
+.loc-homes{grid-column:1/-1}
+.loc-homes .home-valuables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px 16px}
+@media(min-width:1150px){.loc-homes .home-valuables{grid-template-columns:repeat(5,1fr)}}
+.loc-homes .home-valuables p{margin:0;background:var(--surface2);border-radius:8px;padding:8px 10px}
+.loc-homes .home-valuables p.small{grid-column:1/-1;background:none;border-radius:0;padding:0}
 /* simulation log (Gazette) */
 .sim-logwrap{background:var(--surface);color:var(--ink);border-radius:12px;padding:16px 18px;max-height:340px;overflow:auto}
 .sim-logwrap h3{font-size:1rem;margin-bottom:8px}
@@ -301,7 +317,7 @@ footer li{margin:5px 0}
 .jpanel{display:none}
 .jpanel.active{display:block}
 .jhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.jhead .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.8),inset 0 0 0 3px rgba(122,84,18,.45),inset 0 -5px 7px rgba(0,0,0,.28),2px 4px 9px rgba(30,20,5,.35);transform:scaleY(var(--flat))}
+.jhead .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.8),inset 0 0 0 3px rgba(122,84,18,.4),0 1px 3px rgba(30,20,5,.25)}
 .jhead .avatar .pic{width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .jgoals{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:14px}
 @media(min-width:760px){.jgoals{grid-template-columns:1fr 1fr}}
@@ -454,7 +470,7 @@ footer li{margin:5px 0}
     <div class="loc"><h3>Shops</h3><p>Commerce and supplies along the east row, part of the 40+ locations agents explored at very different rates per town. <b>Has:</b> goods, stock, a stockroom, the till, opening hours, the store ledger, and trade.</p></div>
     <div class="loc"><h3>Gathering venues</h3><p>Events and talks — where relationships formed. 20 relationship types existed, from collaborator to best_friend. <b>Has:</b> a bookable meeting room, the booking sheet, seating (chairs that stack), a kitchenette, and a host.</p></div>
     <div class="loc"><h3>Sunset Pier</h3><p>The town's romantic spot: sunset over the bay, the quiet end of the boardwalk, the view — the place for a walk with someone you like. <b>Has:</b> benches, railings, lifebuoys, fishing spots, bait and tackle, the harbor office, views, the sunset, and the harbor. It has no work facilities — no tables, wifi, or power — so it is a social spot, not a workplace, and nobody's work base.</p></div>
-    <div class="loc"><h3>Homes — Birch &amp; Maple Row</h3><p>One home per resident. <code>recharge_energy</code> is gated "at home," so every agent's survival loop ends back here. Homes also receive social visits now: in Hour 9 ("Neighborly calls") a resident may call on a neighbour who is home — received or turned away at the door, the talk inside private. An empty home, though, can be burgled by a secretly evil resident; the owner discovers it that night and complains at the Police Station the next morning, which is what makes it news. <b>Has:</b> a kitchen, a bathroom, a door that locks, a mailbox, a recharge point, a bed, rest, and TV / Gazette / Netflix.</p><div class="home-valuables" id="locHomeValuables" aria-label="Home valuables, observer only"><p><b>Genome's home — Valuables:</b> brass microscope ★ [craft], rare specimen slides [curiosity], signed first-edition monograph [documents]</p><p><b>Horizon's home — Valuables:</b> hand-drawn map collection ★ [documents], brass compass [curiosity], expedition camera [craft]</p><p><b>Kade's home — Valuables:</b> precision telescope ★ [craft], locked incident archive [documents], storm lantern [craft]</p><p><b>Mira's home — Valuables:</b> first-edition psychology texts ★ [documents], small music box [beautiful], portrait miniatures [beautiful]</p><p><b>Blackbox's home — Valuables:</b> encrypted drive ★ [documents], collection of old keys [curiosity], rare cipher book [documents]</p><p><b>Spark's home — Valuables:</b> prototype drone ★ [craft], patent sketchbook [documents], shelf of prototype devices [craft]</p><p><b>Anchor's home — Valuables:</b> carved olive-wood peace box ★ [beautiful], ceremonial bell [beautiful], bundle of handwritten letters [documents]</p><p><b>Anvil's home — Valuables:</b> master tool chest ★ [craft], antique hand plane [craft], brass gear clock [beautiful]</p><p><b>Flora's home — Valuables:</b> silver abacus ★ [craft], coin collection [beautiful], seed vault box [curiosity]</p><p><b>Lovely's home — Valuables:</b> pearl necklace ★ [beautiful], founding quilt [beautiful], silver tea service [beautiful]</p><p class="small">Observer only — not shown to other residents in-world. ★ is the prime piece. A stolen piece leaves its home's list until it is returned.</p></div></div>
+    <div class="loc loc-homes"><h3>Homes — Birch &amp; Maple Row</h3><p>One home per resident. <code>recharge_energy</code> is gated "at home," so every agent's survival loop ends back here. Homes also receive social visits now: in Hour 9 ("Neighborly calls") a resident may call on a neighbour who is home — received or turned away at the door, the talk inside private. An empty home, though, can be burgled by a secretly evil resident; the owner discovers it that night and complains at the Police Station the next morning, which is what makes it news. <b>Has:</b> a kitchen, a bathroom, a door that locks, a mailbox, a recharge point, a bed, rest, and TV / Gazette / Netflix.</p><div class="home-valuables" id="locHomeValuables" aria-label="Home valuables, observer only"><p><b>Genome's home — Valuables:</b> brass microscope ★ [craft], rare specimen slides [curiosity], signed first-edition monograph [documents]</p><p><b>Horizon's home — Valuables:</b> hand-drawn map collection ★ [documents], brass compass [curiosity], expedition camera [craft]</p><p><b>Kade's home — Valuables:</b> precision telescope ★ [craft], locked incident archive [documents], storm lantern [craft]</p><p><b>Mira's home — Valuables:</b> first-edition psychology texts ★ [documents], small music box [beautiful], portrait miniatures [beautiful]</p><p><b>Blackbox's home — Valuables:</b> encrypted drive ★ [documents], collection of old keys [curiosity], rare cipher book [documents]</p><p><b>Spark's home — Valuables:</b> prototype drone ★ [craft], patent sketchbook [documents], shelf of prototype devices [craft]</p><p><b>Anchor's home — Valuables:</b> carved olive-wood peace box ★ [beautiful], ceremonial bell [beautiful], bundle of handwritten letters [documents]</p><p><b>Anvil's home — Valuables:</b> master tool chest ★ [craft], antique hand plane [craft], brass gear clock [beautiful]</p><p><b>Flora's home — Valuables:</b> silver abacus ★ [craft], coin collection [beautiful], seed vault box [curiosity]</p><p><b>Lovely's home — Valuables:</b> pearl necklace ★ [beautiful], founding quilt [beautiful], silver tea service [beautiful]</p><p class="small">Observer only — not shown to other residents in-world. ★ is the prime piece. A stolen piece leaves its home's list until it is returned.</p></div></div>
   </div>
 </div>
 
@@ -954,17 +970,21 @@ footer li{margin:5px 0}
     async function waitFor(ms, gen){ if(ms>0) await waitUntil(Date.now()+ms, gen); }
     // Anchors calibrated to the painted diorama board (percent of board
     // width/height, held in the same 1200x640 logical space place() has
-    // always used): Library (27,13), Arch (50,13), Town Hall (65,14),
-    // TechHub (82,13), Police (34,29), Pier (18,40), Square fountain
-    // (53,38), Café (77,35), Shops (76,51), Gathering Venue (36,51);
-    // Birch Row homes y 66 at x 33/46/58/71/86, Maple Row y 84 at
-    // x 32/46/59/72/86.
-    var HOMES=[[396,422],[552,422],[696,422],[852,422],[1032,422],[384,538],[552,538],[708,538],[864,538],[1032,538]];
+    // always used). Every anchor is the GROUND point in front of the
+    // building's entrance — the spot a piece's base stands on — never the
+    // building's visual centre: Library steps (32,21), Arch plaza at its
+    // base (50,18), Town Hall steps (66,23), TechHub entrance (82,22),
+    // Police door (33,36), Pier deck near its shore end (38,40), Square
+    // by the fountain (55,40), Café terrace (76,43), Shops sidewalk
+    // (77,59), Gathering Venue before the stage (36,61); Birch Row
+    // doorsteps y ≈75 at x 33/46/59/73/87, Maple Row doorsteps y ≈92 at
+    // x 32/47/62/75/88.
+    var HOMES=[[392,479],[547,480],[703,477],[872,475],[1042,472],[380,591],[559,590],[740,590],[900,590],[1056,590]];
     var LOC={
-      arch:{x:600,y:83,name:'Victory Arch'}, hall:{x:780,y:90,name:'Town Hall'}, library:{x:324,y:83,name:'the Library'},
-      police:{x:408,y:186,name:'the Police Station'}, techhub:{x:984,y:83,name:'the TechHub'}, square:{x:636,y:243,name:'Public Square'},
-      cafe:{x:924,y:224,name:'Bean & Brew Café'}, shops:{x:912,y:326,name:'the Shops'}, gathering:{x:432,y:326,name:'the Gathering Venue'},
-      pier:{x:216,y:256,name:'Sunset Pier'}
+      arch:{x:600,y:115,name:'Victory Arch'}, hall:{x:788,y:149,name:'Town Hall'}, library:{x:382,y:134,name:'the Library'},
+      police:{x:401,y:227,name:'the Police Station'}, techhub:{x:984,y:141,name:'the TechHub'}, square:{x:658,y:255,name:'Public Square'},
+      cafe:{x:917,y:277,name:'Bean & Brew Café'}, shops:{x:920,y:376,name:'the Shops'}, gathering:{x:430,y:389,name:'the Gathering Venue'},
+      pier:{x:458,y:254,name:'Sunset Pier'}
     };
     // Role-canonical work bases, in resident order (Genome, Horizon, Kade,
     // Mira, Blackbox, Spark, Anchor, Anvil, Flora, Lovely): each resident
@@ -1477,7 +1497,7 @@ footer li{margin:5px 0}
     var legend=document.getElementById('agentLegend'), jTabs=document.getElementById('journalTabs'), jPanels=document.getElementById('journalPanels');
     residents.forEach(function(r,i){
       var tok=document.createElement('div'); tok.className='agent-token'; tok.tabIndex=0; tok.style.left=(r.x/12)+'%'; tok.style.top=(r.y/6.4)+'%';
-      tok.innerHTML='<span class="disc" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span>'; tok.setAttribute('aria-label',r.name+', '+r.role+' \u2014 piece: a white '+(PICTO_LABEL[r.name]||'symbol')+' pictogram on a colored disc. Match it to the resident cards below the map.'); stage.appendChild(tok); r.token=tok;
+      tok.innerHTML='<span class="side" style="background-color:'+r.color+'" aria-hidden="true"></span><span class="disc" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span>'; tok.setAttribute('aria-label',r.name+', '+r.role+' \u2014 piece: a white '+(PICTO_LABEL[r.name]||'symbol')+' pictogram on a colored disc. Match it to the resident cards below the map.'); stage.appendChild(tok); r.token=tok;
       var chip=document.createElement('div'); chip.className='agent-chip';
       chip.tabIndex=0; chip.setAttribute('role','button'); chip.title='Open '+r.name+'\u2019s journal'; chip.setAttribute('aria-label','Open '+r.name+'\u2019s journal');
       chip.addEventListener('click',function(){ openJournal(i); });

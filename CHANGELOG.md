@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-10: Thick pucks, doorstep placement, wide Homes card
+
+- **Pieces are thick 3D pucks on the board** (Fabio): elliptical
+  gold-rimmed top with domed highlight, an extruded side wall
+  shaded darker, ground shadow, state glows on the ground beneath;
+  the Pieces legend matches. In **resident cards, the Journals
+  selector/headers, and order rows the same pieces are flat discs
+  from directly above** (perfect circles, upright pictograms, thin
+  rims) — two renderings of one piece, per Fabio's direction.
+- **Placement recalibrated to the ground** (Fabio's screenshot
+  showed tokens on the cottages' roofs): every anchor now sits at
+  the ground point in front of the building's entrance — cottage
+  doorsteps, Town Hall steps, Café terrace, Arch plaza base, pier
+  deck, and so on, measured on the painting. Older saves re-seat
+  onto the new anchors on load. Verified by Day 1/Day 2 probe
+  screenshots at the homes; mid-day captures at the Café/Arch/Hall
+  were blocked by probe timer throttling, those anchors rest on
+  the same measurement method and code path.
+- **Homes card is 5 tiles wide** (Fabio): the Town Directory Homes
+  card spans the full grid width, intro on top, the ten homes as
+  mini-blocks five across by two rows (Birch over Maple); content
+  unchanged.
+
 ## 2026-12-10: Billboard angle + pieces in board perspective
 
 - **Billboard text follows the billboard's angle** (Fabio): the
