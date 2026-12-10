@@ -102,24 +102,29 @@ footer li{margin:5px 0}
    Pieces legend, which explains the board) a piece is a thick physical
    puck standing on the town: an elliptical top face in the painting's own
    perspective (its ground circles measure ≈0.62 as tall as wide), a
-   metallic gold rim where top meets side, an extruded side wall beneath
-   the top face shaded darker than the top, a domed highlight on the top
-   face, and a soft ground shadow, with the state glows as ellipses lying
-   on the ground plane under the puck. A token's anchor point is the
-   ground point its base stands on (doorsteps, plaza ground — never a
-   roof or wall). IN THE CARDS (resident cards, the Journals selector and
+   metallic gold rim where top meets side, a slim extruded side wall
+   beneath the top face shaded darker than the top — a coin's depth,
+   about 5px against the top face's 27px vertical diameter (≈18%) — a
+   domed highlight on the top face, and a soft ground shadow. A token's
+   anchor point is the GROUND CONTACT point its base stands on
+   (doorsteps, plaza ground — never a roof or wall): the top face rises
+   exactly the wall height above that base centre, and the ground
+   shadow and every state glow (red low-energy, gold recharging, dashed
+   pale stayed-home halo) are centred on that same base centre and
+   sized to the puck's footprint, so the halo rings the base snugly
+   and a puck in any state reads as one object standing in its light. IN THE CARDS (resident cards, the Journals selector and
    journal headers) the same piece is a flat disc seen from directly
    above: a perfect circle, upright pictogram, thin rim, no thickness —
    see .piece-mini, .agent-chip .dot and .jhead .avatar below. */
-.agent-token{position:absolute;width:44px;height:40px;margin:-39px 0 0 -22px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1),transform .25s}
-.agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.13);transform-origin:50% 39px}
-.agent-token::before{content:"";position:absolute;left:50%;top:39px;transform:translate(-50%,-50%);width:54px;height:calc(54px * var(--flat));border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,16,2,.45),rgba(26,16,2,0) 68%);z-index:-1;pointer-events:none}
-.agent-token .side{position:absolute;left:0;top:13px;width:44px;height:26px;border-radius:4px 4px 50% 50%/4px 4px 13px 13px;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);pointer-events:none}
+.agent-token{position:absolute;width:44px;height:33px;margin:-32px 0 0 -22px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1),transform .25s}
+.agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.13);transform-origin:50% 32px}
+.agent-token::before{content:"";position:absolute;left:50%;top:32px;transform:translate(-50%,-50%);width:50px;height:calc(50px * var(--flat));border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,16,2,.45),rgba(26,16,2,0) 68%);z-index:-1;pointer-events:none}
+.agent-token .side{position:absolute;left:0;top:13px;width:44px;height:19px;border-radius:4px 4px 50% 50%/4px 4px 11px 11px;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35);pointer-events:none}
 .agent-token .disc{position:absolute;left:0;top:0;width:44px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.85),inset 0 0 0 3.5px rgba(122,84,18,.5),inset 0 -4px 6px rgba(90,55,5,.35),inset 0 4px 6px rgba(255,255,255,.38)}
 .agent-token .pic{width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));transform:scaleY(var(--flat))}
 .agent-token::after,.legend-piece::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none}
-.agent-token::after{width:66px;height:calc(66px * var(--flat));top:39px}
-.legend-piece::after{width:36px;height:calc(36px * var(--flat));top:19px}
+.agent-token::after{width:54px;height:calc(54px * var(--flat));top:32px}
+.legend-piece::after{width:30px;height:calc(30px * var(--flat));top:18px}
 .agent-token.low::after,.legend-piece.low::after{background:radial-gradient(circle,rgba(229,72,77,.55) 30%,rgba(229,72,77,0) 70%);box-shadow:0 0 16px 5px rgba(229,72,77,.5);animation:haloPulse 1s infinite}
 .agent-token.recharging::after,.legend-piece.recharging::after{background:radial-gradient(circle,rgba(240,179,94,.62) 30%,rgba(240,179,94,0) 70%);box-shadow:0 0 16px 5px rgba(240,179,94,.55)}
 .agent-token.homebound::after,.legend-piece.homebound::after{border:2px dashed rgba(255,252,240,.95);background:radial-gradient(circle,rgba(255,252,240,.22) 40%,rgba(255,252,240,0) 72%);box-shadow:0 0 0 1px rgba(60,45,20,.28),0 0 10px 2px rgba(255,252,240,.35)}
@@ -134,7 +139,7 @@ footer li{margin:5px 0}
 .piece-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);line-height:1.3}
 .piece-legend .pl-title{font-weight:800;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .piece-legend .pl-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.legend-piece{position:relative;z-index:0;width:24px;height:20px;border-radius:50% 50% 50% 50%/7px 7px 7px 7px;background-color:#2f6fd6;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));flex:0 0 auto;display:inline-block}
+.legend-piece{position:relative;z-index:0;width:24px;height:18px;border-radius:50% 50% 50% 50%/7px 7px 6px 6px;background-color:#2f6fd6;background-image:linear-gradient(180deg,rgba(24,12,0,.14),rgba(24,12,0,.36) 55%,rgba(24,12,0,.55)),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));flex:0 0 auto;display:inline-block}
 .legend-piece::before{content:"";position:absolute;left:0;top:0;width:24px;height:15px;border-radius:50%;background-color:#2f6fd6;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),inset 0 -2px 3px rgba(0,0,0,.25)}
 .meet-bubble{position:absolute;transform:translate(-50%,-130%);background:#14161c;color:#fff;font:700 11px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .meet-bubble.on{opacity:1}
@@ -2074,6 +2079,12 @@ footer li{margin:5px 0}
         var cluster=null, clusterLoc=null, clusterWhere='';
         if(h===4 && order.length>1){ cluster=clusterByMeetSeek(order); clusterLoc=LOC.cafe; clusterWhere='the Caf\u00e9'; }
         if(h===8 && order.length>1){ cluster=clusterByMeetSeek(order); clusterLoc=LOC.square; clusterWhere='Public Square'; }
+        // Co-location slots for this hour: residents heading to the same
+        // destination in the generic branch below take successive slots
+        // and spread mostly HORIZONTALLY along the location's ground —
+        // side by side like pieces on a board, never piled in a tower.
+        var destSlots={};
+        var SLOT_DX=[0,-34,34,-17,17,-51,51,-68,68,0], SLOT_DY=[0,3,3,9,9,6,6,12,12,16];
         for(var oi=0; oi<order.length; oi++){
           if(gen!==runGen) return;
           var r=order[oi]; if(!r.alive) continue; // killed earlier: their tasks have stopped
@@ -2083,7 +2094,7 @@ footer li{margin:5px 0}
           else if(h===10 && pitcher && oi<5){ place(r, LOC.arch.x+(oi-2)*36, LOC.arch.y+62, LOC.arch.name); }
           else if(h===11 && lawToday && oi<5){ place(r, LOC.hall.x+(oi-2)*26, LOC.hall.y+30, LOC.hall.name); }
           else if(cluster && cluster.indexOf(r)>=0){ var ci=cluster.indexOf(r); place(r, clusterLoc.x+(ci-1)*30, clusterLoc.y+30, clusterLoc.name); }
-          else { var dest; if(h%3!==0){ dest=(r.todayLoc||LOC.square); } else if(rng()<(cfgOf(r).persist||0.6)){ dest=(r.todayLoc||LOC.square); } else { dest=LOC[pick(SOCIAL_SPOTS)]; } place(r, dest.x+(oi%3-1)*26, dest.y+(oi%2)*22, dest.name); }
+          else { var dest; if(h%3!==0){ dest=(r.todayLoc||LOC.square); } else if(rng()<(cfgOf(r).persist||0.6)){ dest=(r.todayLoc||LOC.square); } else { dest=LOC[pick(SOCIAL_SPOTS)]; } var dslot=(destSlots[dest.name]=(destSlots[dest.name]||0)+1)-1; place(r, dest.x+(SLOT_DX[dslot]||0), dest.y+(SLOT_DY[dslot]||0), dest.name); }
           if(order.length>1) await waitFor(Math.min(360, 2600/order.length)/play.speed, gen);
         }
         // Travel, not teleport: tokens glide across the board on the 1.25s

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-10: Slim coins, status aligned to the puck
+
+- Fabio: the pucks were too thick and the status "not aligned
+  properly to it" (annotated screenshot: a stayed-home halo offset
+  below its puck; the legend's three state glows likewise). Fixes:
+  the side wall dropped to ~5px against the 27px top (≈18%, coin
+  depth); every state visual re-anchored to the puck's
+  **ground-contact point** — shadow and glow/halo ellipses centered
+  on the base center and sized to ring the footprint snugly — on
+  the board and in the Pieces legend (his second circle).
+  Co-located residents now take horizontal slots (0, −34, +34…)
+  instead of stacking into a tower. Verified with zoomed crops
+  (Blackbox homebound, halo centered on his base); the side-by-side
+  slot spread is source-verified, the probe's throttled timers
+  blocked a live mid-hour capture.
+
 ## 2026-12-10: Thick pucks, doorstep placement, wide Homes card
 
 - **Pieces are thick 3D pucks on the board** (Fabio): elliptical
