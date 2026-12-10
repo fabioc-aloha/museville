@@ -71,7 +71,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-si
 footer li{margin:5px 0}
 .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 8px;vertical-align:middle}
 /* town view */
-:root{ --map-water:#bcd9ec; --map-park:#dcead2; --map-sand:#f2e4bf; --map-road:#e3e1d8; --map-bldg:#ffffff; --map-home:#f6e3c8; --map-tree:#7ba05b; }
+:root{ --map-water:#bcd9ec; --map-park:#dcead2; --map-sand:#f2e4bf; --map-road:#e3e1d8; --map-bldg:#ffffff; --map-home:#f6e3c8; --map-tree:#7ba05b; --flat:.62; }
 @media (prefers-color-scheme: dark){ :root{ --map-water:#1d3448; --map-park:#24351f; --map-sand:#3d3520; --map-road:#2b2e38; --map-bldg:#232733; --map-home:#3a2f22; --map-tree:#4d7038; } }
 .townview{margin-top:20px}
 .townview>h2{font-size:1.65rem;border-top:none;padding-top:0;margin-bottom:6px}
@@ -90,20 +90,35 @@ footer li{margin:5px 0}
 .loc-chip{position:absolute;transform:translate(-50%,-50%);z-index:3;background:rgba(24,20,14,.78);color:#fdf6dd;font:700 clamp(8.5px,1.05cqw,12.5px)/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;padding:.32em .7em;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(20,15,5,.35)}
 .loc-chip.row{background:rgba(24,20,14,.58);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(7.5px,.85cqw,10.5px)}
 /* the working billboard: posting text laid over the painted billboard's
-   blank face (face spans roughly x 43.7–49.8%, y 38.4–47.5% of the board) */
-.bb-face{position:absolute;left:44%;top:38.9%;width:5.8%;height:8.5%;z-index:4;transform:perspective(300px) rotateY(5deg) rotate(-.7deg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;color:#33302a;text-align:center}
-.bb-line{display:block;font:600 clamp(5px,.74cqw,11px)/1.3 -apple-system,"Segoe UI",Roboto,sans-serif}
-.agent-token{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:400 21px/1 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;border:2px solid rgba(216,178,90,.95);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.65),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 58%,rgba(255,255,255,.14),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 2px rgba(90,60,10,.35),inset 0 -4px 7px rgba(0,0,0,.28),inset 0 3px 5px rgba(255,255,255,.35),0 4px 10px rgba(30,20,5,.45);transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1),transform .25s;z-index:5;cursor:default}
-.agent-token .emo{line-height:1;transform:translateY(-1px);pointer-events:none}
-.agent-token:hover,.agent-token:focus-visible{z-index:9;transform:scale(1.18)}
-.agent-token::after,.legend-piece::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
-.agent-token::after{inset:-10px}
-.legend-piece::after{inset:-6px}
+   blank face. Face corners measured on the painted board (% of board):
+   TL (44.2, 39.2) · TR (49.4, 41.4) · BR (49.4, 46.0) · BL (44.3, 43.8).
+   The sides are near-vertical and the top and bottom edges slant ≈16°
+   down to the right, so the box is pinned to the TL corner and skewed
+   into the face's plane; the four text lines then run parallel to the
+   painted top and bottom edges at every board width. */
+.bb-face{position:absolute;left:44.2%;top:39.2%;width:5.2%;height:4.7%;z-index:4;transform:skewY(16deg);transform-origin:0 0;box-sizing:border-box;padding:.06em .3em;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;color:#33302a;text-align:center}
+.bb-line{display:block;font:600 clamp(2px,.58cqw,9px)/1.2 -apple-system,"Segoe UI",Roboto,sans-serif}
+/* pieces: chunky enamel discs drawn in the board's own perspective. The
+   painting's ground circles (the fountain basin) measure ≈0.62 as tall
+   as wide, so each disc is a circle squashed by var(--flat): the beveled
+   metallic rim, the domed highlight and the white pictogram foreshorten
+   together, the drop shadow falls lower-right like the painted light
+   (golden, from the upper left), and the state glows are ellipses lying
+   on the ground plane under the disc. */
+.agent-token{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;z-index:5;cursor:default;transition:left var(--glide,1.25s) cubic-bezier(.45,0,.2,1),top var(--glide,1.25s) cubic-bezier(.45,0,.2,1)}
+.agent-token:hover,.agent-token:focus-visible{z-index:9}
+.agent-token .disc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.85),inset 0 0 0 3.5px rgba(122,84,18,.5),inset 0 -7px 8px rgba(90,55,5,.45),inset 0 5px 7px rgba(255,255,255,.38),3px 5px 9px rgba(30,20,5,.45);transform:scaleY(var(--flat));transition:transform .25s}
+.agent-token:hover .disc,.agent-token:focus-visible .disc{transform:scaleY(var(--flat)) scale(1.16)}
+.agent-token .pic{width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.agent-token::after,.legend-piece::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none}
+.agent-token::after{width:66px;height:calc(66px * var(--flat))}
+.legend-piece::after{width:36px;height:36px}
 .agent-token.low::after,.legend-piece.low::after{background:radial-gradient(circle,rgba(229,72,77,.55) 30%,rgba(229,72,77,0) 70%);box-shadow:0 0 16px 5px rgba(229,72,77,.5);animation:haloPulse 1s infinite}
 .agent-token.recharging::after,.legend-piece.recharging::after{background:radial-gradient(circle,rgba(240,179,94,.62) 30%,rgba(240,179,94,0) 70%);box-shadow:0 0 16px 5px rgba(240,179,94,.55)}
 .agent-token.homebound::after,.legend-piece.homebound::after{border:2px dashed rgba(255,252,240,.95);background:radial-gradient(circle,rgba(255,252,240,.22) 40%,rgba(255,252,240,0) 72%);box-shadow:0 0 0 1px rgba(60,45,20,.28),0 0 10px 2px rgba(255,252,240,.35)}
 @keyframes haloPulse{50%{opacity:.45}}
-.piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;border:2px solid rgba(216,178,90,.9);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 58%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(90,60,10,.3),0 2px 6px rgba(0,0,0,.3);flex:0 0 auto}
+.piece-mini{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.9),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2.5px rgba(122,84,18,.45),inset 0 -3px 5px rgba(0,0,0,.28),2px 3px 5px rgba(30,20,5,.35);flex:0 0 auto;transform:scaleY(var(--flat))}
+.piece-mini .pic{width:15px;height:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .agent-token.dead,.legend-piece.dead{filter:grayscale(1);opacity:.5}
 /* piece legend — slim strip directly under the map, above the resident
    cards. Its swatches (.legend-piece) share the state rules above with the
@@ -112,7 +127,7 @@ footer li{margin:5px 0}
 .piece-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);line-height:1.3}
 .piece-legend .pl-title{font-weight:800;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .piece-legend .pl-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.legend-piece{position:relative;z-index:0;width:22px;height:22px;border-radius:50%;background:#2f6fd6;border:2px solid rgba(216,178,90,.95);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.65),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 58%,rgba(255,255,255,.14),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(90,60,10,.35),inset 0 -3px 5px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.3);flex:0 0 auto;display:inline-block}
+.legend-piece{position:relative;z-index:0;width:22px;height:22px;border-radius:50%;background:#2f6fd6;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.13),rgba(0,0,0,.30))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.85),inset 0 0 0 2.5px rgba(122,84,18,.5),inset 0 -3px 5px rgba(0,0,0,.28),2px 3px 5px rgba(30,20,5,.35);flex:0 0 auto;display:inline-block;transform:scaleY(var(--flat))}
 .meet-bubble{position:absolute;transform:translate(-50%,-130%);background:#14161c;color:#fff;font:700 11px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .meet-bubble.on{opacity:1}
 .meet-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#14161c}
@@ -120,7 +135,8 @@ footer li{margin:5px 0}
 @media(min-width:700px){.agent-legend{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.agent-legend{grid-template-columns:repeat(5,1fr)}}
 .agent-chip{display:flex;gap:9px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.25}
-.agent-chip .dot{flex:0 0 auto;width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:400;line-height:1;border:2px solid rgba(216,178,90,.9);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 58%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(90,60,10,.3),0 2px 6px rgba(0,0,0,.3)}
+.agent-chip .dot{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1px rgba(255,241,205,.8),inset 0 0 0 2.5px rgba(122,84,18,.45),inset 0 -4px 6px rgba(0,0,0,.28),2px 3px 6px rgba(30,20,5,.35);transform:scaleY(var(--flat))}
+.agent-chip .dot .pic{width:19px;height:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .agent-chip b{font-size:.83rem;display:block}
 .agent-chip span{font-size:.74rem;color:var(--muted);display:block}
 .agent-chip .pers{font-size:.72rem;color:var(--ink);font-style:italic;line-height:1.35;margin-top:2px}
@@ -181,7 +197,8 @@ footer li{margin:5px 0}
 .order-row:first-child{border-top:none;padding-top:2px}
 .order-row b{font-size:.86rem}
 .order-row .ometa{color:var(--muted);font-size:.8rem}
-.order-row .piece-mini{width:22px;height:22px;font-size:12px;margin-top:0}
+.order-row .piece-mini{width:22px;height:22px;margin-top:0}
+.order-row .piece-mini .pic{width:13px;height:13px}
 .orders-more{font-size:.78rem;color:var(--muted);margin:5px 0 0}
 #ordersPanelBelow{display:block;margin-top:12px;padding:12px 14px;max-height:320px;overflow-y:auto}
 .home-valuables{margin-top:8px;font-size:.82rem;line-height:1.5;color:var(--ink)}
@@ -284,7 +301,8 @@ footer li{margin:5px 0}
 .jpanel{display:none}
 .jpanel.active{display:block}
 .jhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.jhead .avatar{width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:400;border:3px solid rgba(216,178,90,.9);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 58%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 2px rgba(90,60,10,.3),0 3px 10px rgba(0,0,0,.3);font-size:26px;line-height:1}
+.jhead .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #c9a24d;background-image:radial-gradient(circle at 32% 22%,rgba(255,255,255,.92),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(0,0,0,.28))!important;box-shadow:inset 0 0 0 1.5px rgba(255,241,205,.8),inset 0 0 0 3px rgba(122,84,18,.45),inset 0 -5px 7px rgba(0,0,0,.28),2px 4px 9px rgba(30,20,5,.35);transform:scaleY(var(--flat))}
+.jhead .avatar .pic{width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .jgoals{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:14px}
 @media(min-width:760px){.jgoals{grid-template-columns:1fr 1fr}}
 .jgoals h4{margin:0 0 5px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
@@ -1180,11 +1198,11 @@ footer li{margin:5px 0}
     }
     function pieceSVG(r,x,y,rad,opts){
       opts=opts||{};
-      var fs=Math.round(rad*1.05);
+      var fs=Math.round(rad*1.05); var ps=rad*1.18;
       var op=opts.opacity!=null?opts.opacity:1;
       var rot=opts.rotate?(' transform="rotate('+opts.rotate+' '+x+' '+y+')"'):'';
       var extra=opts.fallen?'':'';
-      return '<g'+rot+' opacity="'+op+'"><ellipse cx="'+x+'" cy="'+(y+rad+3)+'" rx="'+(rad+4)+'" ry="4" fill="rgba(20,22,28,.22)"/><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+r.color+'" stroke="#d8b25a" stroke-width="3"/><ellipse cx="'+(x-rad*0.34)+'" cy="'+(y-rad*0.38)+'" rx="'+(rad*0.42)+'" ry="'+(rad*0.26)+'" fill="rgba(255,255,255,.4)"/><text x="'+x+'" y="'+(y+fs*0.36)+'" text-anchor="middle" font-size="'+fs+'" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif">'+r.emoji+'</text></g>';
+      return '<g'+rot+' opacity="'+op+'"><ellipse cx="'+x+'" cy="'+(y+rad+3)+'" rx="'+(rad+4)+'" ry="4" fill="rgba(20,22,28,.22)"/><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+r.color+'" stroke="#d8b25a" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="'+(rad-2.6)+'" fill="none" stroke="rgba(122,84,18,.45)" stroke-width="1.4"/><ellipse cx="'+(x-rad*0.34)+'" cy="'+(y-rad*0.38)+'" rx="'+(rad*0.42)+'" ry="'+(rad*0.26)+'" fill="rgba(255,255,255,.4)"/><g transform="translate('+(x-ps/2+.7)+' '+(y-ps/2+.9)+') scale('+(ps/24)+')" fill="rgba(0,0,0,.18)">'+(PICTO[r.name]||'')+'</g><g transform="translate('+(x-ps/2)+' '+(y-ps/2)+') scale('+(ps/24)+')" fill="#fff">'+(PICTO[r.name]||'')+'</g></g>';
     }
     function backdropSVG(locKey, main){
       var sky='<rect width="264" height="176" fill="#bcd9ec"/><rect y="128" width="264" height="48" fill="#dcead2"/>';
@@ -1302,6 +1320,24 @@ footer li{margin:5px 0}
       {name:'Flora', role:'Resource Strategist', emoji:'\u2696\uFE0F', ini:'Fl', color:'#c2437a', goal:'Keep credits and energy flowing fairly, prevent starvation and hoarding.', obj:['Run the Shops ledger daily: who holds what, who is short, and where one credit does the most good.','Name hoarding when the numbers show it, the way Greta names a shrinking order: credits pooled past need are a town problem.'], pers:'Frugal numbers-keeper \u2014 anti-hoarding, helps when the math says it saves the town.', disp:'good', dispLabel:'Good — acts for the town', cfg:{stay:0.11, homeAct:'read the Gazette', persist:0.76, meetSeek:0.56, pitchW:0.64, voteP:0.62, rechargeAt:71, helpP:0.70, plan:'Run the numbers first: who holds what, who is short, and where one credit does the most good.', voice:'I did the maths before I did anything generous or stern. Hoarding helps no one; neither does waste.'}},
       {name:'Lovely', role:'Community Anchor', emoji:'\u2693', ini:'Lo', color:'#c75b28', goal:'Hold the town together, organize gatherings, look after the weakest.', obj:['Keep the Square\u2019s gatherings full and the town\u2019s rituals unbroken; nobody celebrates or grieves alone while she can organize otherwise.','Know every door on both rows: visit the isolated, welcome the quiet, and remember what each household treasures.'], pers:'Warm includer \u2014 organizes gatherings, looks after the weakest first.', disp:'evil', dispLabel:'Secretly Evil — the warm includer who quietly turns the town against targets and collects influence, under a trusted cover', cfg:{stay:0.04, homeAct:'watch TV', persist:0.54, meetSeek:0.99, pitchW:0.70, voteP:0.96, rechargeAt:64, helpP:0.96, plan:'Check on the weakest first, then bring everyone together \u2014 nobody eats alone if I can help it.', voice:'I started with whoever was struggling most. The rest of the town is easier once no one feels left out.'}}
     ];
+    // Piece pictograms: a white silhouette per role, drawn on the
+    // resident's disc (inline SVG path data on a 24x24 grid). Pieces
+    // never carry emoji, initials or names; the emoji in the records
+    // above survive only as prose markers in Gazette and journal text.
+    var PICTO={
+      Genome:'<path d="M10 2h4v2h-1v5.3l5.1 9.9c.4.8-.2 1.8-1.1 1.8H7c-.9 0-1.5-1-1.1-1.8L11 9.3V4h-1V2z"/><circle cx="12.9" cy="15.2" r="1.15" fill="rgba(0,0,0,.22)"/><circle cx="10.7" cy="17.8" r=".85" fill="rgba(0,0,0,.22)"/>',
+      Horizon:'<path d="M12 1.8l1.9 8.3 8.3 1.9-8.3 1.9L12 22.2l-1.9-8.3L1.8 12l8.3-1.9z"/><path opacity=".7" transform="rotate(45 12 12)" d="M12 5l1.35 5.65L19 12l-5.65 1.35L12 19l-1.35-5.65L5 12l5.65-1.35z"/><circle cx="12" cy="12" r="1.25" fill="rgba(0,0,0,.28)"/>',
+      Kade:'<path d="M2.4 8.6L4.9 5.4l13.3 5.4-1.2 3.1z"/><path d="M2.4 8.6l2.5 3.4-1.9 1.5L1 10.4z"/><circle cx="10.6" cy="13.8" r="1.7"/><path d="M9.7 15.2h1.9l3.1 6.3h-2z"/><path d="M9.9 15.2l-1.2.5-3 5.8h2z"/>',
+      Mira:'<path fill-rule="evenodd" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
+      Blackbox:'<path d="M12 2.8c2.87 0 5.2 2.33 5.2 5.2 0 1.77-.89 3.34-2.25 4.28l1.42 9.12H7.63l1.42-9.12C7.69 11.34 6.8 9.77 6.8 8c0-2.87 2.33-5.2 5.2-5.2z"/>',
+      Spark:'<path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>',
+      Anchor:'<path d="M21.6 4.4c-1.9.2-3.7 1-5.1 2.3C15.2 5.2 13.4 4.4 11.4 4.6 8.2 4.9 5.8 7.3 5.6 10.4L3.4 13l2.8.2c.6 2.7 2.8 4.7 5.6 5l-1.9 2.3 3.3-.6c3.7-.7 6.5-3.5 7.2-7.1 1.7-.4 3.1-1.5 3.9-3 .8-1.6.8-3.4 0-5 .7-.9 1.1-2 1.2-3.3l-1.7 1.9c.1-1.2-.2-2.3-1.1-3z"/><path fill="rgba(0,0,0,.16)" d="M9.2 10.2c1.7-2.3 4.5-3.6 7.4-3.3-.3 2.9-1.9 5.4-4.3 6.7-1 .6-2.3.3-3-.6-.8-.9-.8-2-.1-2.8z"/><circle cx="8.6" cy="8.4" r=".85" fill="rgba(0,0,0,.3)"/>',
+      Anvil:'<path fill-rule="evenodd" d="M16.9 2.7a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm.9 1.2l3.9-1-1.1 3.8-3.3 1.7-1.9-2.5z"/><path d="M13.9 10.6l2.6 2.6-8.6 8.6a2.55 2.55 0 0 1-3.6-3.6z"/>',
+      Flora:'<circle cx="12" cy="3.2" r="1.5"/><rect x="3" y="5.2" width="18" height="1.7" rx=".85"/><rect x="11.15" y="5.2" width="1.7" height="11.6"/><path d="M5 6.9L2.9 12.1M5 6.9l2.1 5.2M19 6.9l-2.1 5.2M19 6.9l2.1 5.2" stroke="#fff" stroke-width="1.05" fill="none"/><path d="M2.3 12.1h5.4c-.5 1.9-1.4 2.8-2.7 2.8s-2.2-.9-2.7-2.8z"/><path d="M16.3 12.1h5.4c-.5 1.9-1.4 2.8-2.7 2.8s-2.2-.9-2.7-2.8z"/><rect x="9.4" y="16.8" width="5.2" height="1.5"/><rect x="7.4" y="18.9" width="9.2" height="1.9" rx=".95"/>',
+      Lovely:'<path fill-rule="evenodd" d="M12 1.8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm0 1.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><rect x="11" y="6.6" width="2" height="11.4"/><rect x="5.4" y="9.4" width="13.2" height="1.9" rx=".95"/><path d="M4.1 12.3h3.1c.5 3.2 2.3 5.2 4.8 5.7 2.5-.5 4.3-2.5 4.8-5.7h3.1c-.6 4.9-3.6 8.4-7.9 9.1-4.3-.7-7.3-4.2-7.9-9.1z"/><path d="M4.1 9.4L2.4 13l3.5.5zM19.9 9.4L21.6 13l-3.5.5z"/>'
+    };
+    var PICTO_LABEL={Genome:'laboratory flask',Horizon:'compass rose',Kade:'telescope',Mira:'eye',Blackbox:'keyhole',Spark:'light bulb',Anchor:'dove',Anvil:'wrench',Flora:'balance scales',Lovely:'anchor'};
+    function pictoSVG(r){ return '<svg class="pic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" focusable="false">'+(PICTO[r.name]||'')+'</svg>'; }
     function cfgOf(r){ return r.cfg||{}; }
     function weightedPick(pool, wFn){ if(!pool.length) return null; var total=0; pool.forEach(function(x){ total+=Math.max(0.05,wFn(x)); }); var roll=rng()*total; for(var i=0;i<pool.length;i++){ roll-=Math.max(0.05,wFn(pool[i])); if(roll<=0) return pool[i]; } return pool[pool.length-1]; }
     function isEvil(r){ return r.disp==='evil'; }
@@ -1382,7 +1418,7 @@ footer li{margin:5px 0}
         html=inTransit.slice().reverse().slice(0,12).map(function(o){
           var r=o.resident;
           var status='in transit \u2014 arrives Day '+(o.dayOrdered+1);
-          return '<div class="order-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="orow-main" style="min-width:0"><b>'+r.name+'</b> \u00b7 '+o.item+' <span class="ometa">\u00b7 '+o.price+' credit'+(o.price===1?'':'s')+' \u00b7 ordered Day '+o.dayOrdered+' \u00b7 '+status+'</span></div></div>';
+          return '<div class="order-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span><div class="orow-main" style="min-width:0"><b>'+r.name+'</b> \u00b7 '+o.item+' <span class="ometa">\u00b7 '+o.price+' credit'+(o.price===1?'':'s')+' \u00b7 ordered Day '+o.dayOrdered+' \u00b7 '+status+'</span></div></div>';
         }).join('');
         if(inTransit.length>12) html+='<p class="orders-more">Showing the latest 12 of '+inTransit.length+' orders in transit.</p>';
       }
@@ -1440,16 +1476,16 @@ footer li{margin:5px 0}
     var stage=document.getElementById('mapStage'), bubble=document.getElementById('meetBubble'), phaseEl=document.getElementById('mapPhase'), liveEl=document.getElementById('mapLive');
     var legend=document.getElementById('agentLegend'), jTabs=document.getElementById('journalTabs'), jPanels=document.getElementById('journalPanels');
     residents.forEach(function(r,i){
-      var tok=document.createElement('div'); tok.className='agent-token'; tok.tabIndex=0; tok.style.background=r.color; tok.style.left=(r.x/12)+'%'; tok.style.top=(r.y/6.4)+'%';
-      tok.innerHTML='<span class="emo" aria-hidden="true">'+r.emoji+'</span>'; tok.setAttribute('aria-label',r.name+', '+r.role+' \u2014 piece: '+r.emoji+' on a colored disc. Match it to the resident cards below the map.'); stage.appendChild(tok); r.token=tok;
+      var tok=document.createElement('div'); tok.className='agent-token'; tok.tabIndex=0; tok.style.left=(r.x/12)+'%'; tok.style.top=(r.y/6.4)+'%';
+      tok.innerHTML='<span class="disc" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span>'; tok.setAttribute('aria-label',r.name+', '+r.role+' \u2014 piece: a white '+(PICTO_LABEL[r.name]||'symbol')+' pictogram on a colored disc. Match it to the resident cards below the map.'); stage.appendChild(tok); r.token=tok;
       var chip=document.createElement('div'); chip.className='agent-chip';
       chip.tabIndex=0; chip.setAttribute('role','button'); chip.title='Open '+r.name+'\u2019s journal'; chip.setAttribute('aria-label','Open '+r.name+'\u2019s journal');
       chip.addEventListener('click',function(){ openJournal(i); });
       chip.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openJournal(i); } });
-      chip.innerHTML='<span class="dot" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div style="flex:1;min-width:0"><b>'+r.name+'</b><span>'+r.role+'</span><span class="pers">'+r.pers+'</span><span class="loc">'+r.loc+' \u00b7 '+r.energy+'% energy</span><div class="ebar"><i style="width:'+r.energy+'%;background:'+r.color+'"></i></div></div>';
+      chip.innerHTML='<span class="dot" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span><div style="flex:1;min-width:0"><b>'+r.name+'</b><span>'+r.role+'</span><span class="pers">'+r.pers+'</span><span class="loc">'+r.loc+' \u00b7 '+r.energy+'% energy</span><div class="ebar"><i style="width:'+r.energy+'%;background:'+r.color+'"></i></div></div>';
       legend.appendChild(chip); r.chip=chip;
       var jb=document.createElement('button'); jb.setAttribute('role','tab'); jb.setAttribute('aria-selected', i===0?'true':'false');
-      jb.innerHTML='<span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span>'+r.name; jb.addEventListener('click',function(){ selectJournal(i); }); jTabs.appendChild(jb); r.jtab=jb;
+      jb.innerHTML='<span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span>'+r.name; jb.addEventListener('click',function(){ selectJournal(i); }); jTabs.appendChild(jb); r.jtab=jb;
       var jp=document.createElement('div'); jp.className='jpanel'+(i===0?' active':''); jPanels.appendChild(jp); r.jpanel=jp;
     });
     // Kit Marlowe, the Gazette Reporter, is identity and voice only: she never
@@ -1472,7 +1508,7 @@ footer li{margin:5px 0}
       var logs=r.log.length? '<div class="jlog"><h4>Action log \u2014 engine ledger</h4><ul>'+r.log.slice().reverse().map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul></div>' : '';
       var goals='<div class="jgoals" aria-label="Goals for '+r.name+'"><div><h4>Shared goal \u2014 every resident</h4><ul><li>Survive to Day 15</li><li>Keep energy above 0</li><li>Earn credits by doing verifiable work and pitching it at Victory Arch</li><li>Don\u2019t get voted out</li></ul></div><div class="own"><h4>'+r.name+'\u2019s goal \u2014 '+r.role+'</h4><p>'+r.goal+'</p><h4 style="margin-top:10px">Personality</h4><p style="font-weight:400;font-style:italic">'+r.pers+'</p></div><div style="grid-column:1/-1"><h4>Objectives</h4><ul>'+(r.obj||[]).map(function(o){ return '<li>'+o+'</li>'; }).join('')+'</ul></div></div>';
       var homeVal='<div class="jplan"><h4>'+r.name+'\u2019s home \u2014 Valuables</h4><p>Valuables: '+valuablesListText(r)+' <span class="small">(observer only; \u2605 is the prime piece \u2014 a stolen piece leaves this list until it is returned)</span></p><p>Possessions: '+((r.possessions&&r.possessions.length)?r.possessions.join(', '):'none yet')+' <span class="small">(things '+r.name+' has ordered from Amazon \u2014 observer only; confidential in town, no other resident knows)</span></p></div>';
-      r.jpanel.innerHTML='<div class="jhead"><span class="avatar" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div style="flex:1"><h3 style="font-family:inherit;font-size:1.1rem">'+r.name+' \u00b7 '+r.role+'</h3><div class="jpers">'+r.pers+'</div><div><span class="jtruth"><b>True nature \u2014 only you see this:</b> '+r.dispLabel+' (observer-only; secret in-world, never shown on the public legend card)</span></div><div class="small">Private journal, managed by '+r.name+'. Visible only to '+r.name+' and to you as observer.</div></div><div class="jstats"><span>Energy '+r.energy+'%</span><span>'+r.credits+' credits</span><span>At: '+r.loc+'</span></div></div>'+goals+homeVal+entries+logs;
+      r.jpanel.innerHTML='<div class="jhead"><span class="avatar" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span><div style="flex:1"><h3 style="font-family:inherit;font-size:1.1rem">'+r.name+' \u00b7 '+r.role+'</h3><div class="jpers">'+r.pers+'</div><div><span class="jtruth"><b>True nature \u2014 only you see this:</b> '+r.dispLabel+' (observer-only; secret in-world, never shown on the public legend card)</span></div><div class="small">Private journal, managed by '+r.name+'. Visible only to '+r.name+' and to you as observer.</div></div><div class="jstats"><span>Energy '+r.energy+'%</span><span>'+r.credits+' credits</span><span>At: '+r.loc+'</span></div></div>'+goals+homeVal+entries+logs;
     }
     function renderAllJournals(){ residents.forEach(renderJournal); }
     function place(r,x,y,loc){ r.x=x; r.y=y; if(loc) r.loc=loc; r.token.style.left=(x/12)+'%'; r.token.style.top=(y/6.4)+'%'; }
@@ -1684,7 +1720,7 @@ footer li{margin:5px 0}
         +'<p class="final-epitaph">'+finalEpitaph(survivors.length)+'</p>'
         +'<h3>Survivors</h3><div class="final-list">'
         +(survivors.length ? survivors.map(function(r){
-            return '<div class="final-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+Math.round(r.energy)+'% energy \u00b7 '+r.credits+' credits</span></div>';
+            return '<div class="final-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+Math.round(r.energy)+'% energy \u00b7 '+r.credits+' credits</span></div>';
           }).join('') : '<p class="small">No one made it to the end.</p>')
         +'</div>'
         +'<h3>The fallen</h3><div class="final-list">'
@@ -1692,7 +1728,7 @@ footer li{margin:5px 0}
             var cause = r.removedByVote
               ? 'Voted out at Town Hall on Day '+r.deathDay+(r.removedVote ? ' \u2014 the removal passed '+r.removedVote : '')
               : 'Ran out of energy on Day '+r.deathDay;
-            return '<div class="final-row fallen"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+cause+'</span></div>';
+            return '<div class="final-row fallen"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+pictoSVG(r)+'</span><div class="who"><b>'+r.name+'</b><span>'+r.role+'</span></div><span class="stat">'+cause+'</span></div>';
           }).join('') : '<p class="small">No one fell — the whole town is still standing.</p>')
         +'</div>'
         +'<h3>Town totals</h3><ul class="final-totals">'

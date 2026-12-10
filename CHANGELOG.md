@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-10: Billboard angle + pieces in board perspective
+
+- **Billboard text follows the billboard's angle** (Fabio): the
+  overlay is pinned to the painted face's measured quadrilateral
+  (skewY 16°, percent-based), so postings sit in the face's plane
+  like print; verified by zoomed screenshots with the welcome line
+  and a long headline.
+- **Pieces match the concept tokens, in the board's perspective**
+  (Fabio, two directions): chunky domed enamel discs with beveled
+  metallic gold rims and **white pictograms** instead of emoji
+  (flask, compass rose, telescope, eye, keyhole, bulb, dove,
+  wrench, scales, anchor), rendered as ground-plane **ellipses**
+  (0.62 foreshortening, measured from the painting's fountain
+  basin) with shadows falling lower-right like the painted light;
+  state glows are ground ellipses under the discs. Applied
+  everywhere pieces render: board tokens, legend swatches,
+  resident cards, journal selector/headers, and Gazette
+  illustrations. This supersedes the 2026-12-09 emoji-on-pieces
+  rule at Fabio's direction.
+
 ## 2026-12-10: The painting becomes the board
 
 - Fabio judged the vector diorama "better, but nothing like your
