@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-10: Diorama board, working billboard, new title
+
+- Fabio reversed the flat-board visual direction (settled
+  2026-12-09) after approving generated concept art: the Town tab
+  is rebuilt as a **miniature-diorama illustration** in vector/CSS
+  at the game's exact layout and anchors — cobblestones, colonial
+  Town Hall with clock cupola, brick Library and Police Station,
+  glass TechHub, fountain Square, café umbrellas, Gathering Venue
+  stage, awninged Shops, ten distinct cottages, golden-hour
+  palette. Pieces are **glossy enamel discs** with metallic rims;
+  states are light now (red glow low energy, gold glow recharging,
+  dashed pale halo stayed home, faded dead), and the Pieces
+  legend uses the identical treatment. The Amazon orders panel
+  moved out of the map into a card under the board.
+- The Square **billboard works** (Fabio's pick: headlines + civic
+  notices): founding welcome on Day 1, the latest Gazette headline
+  after each edition, the proposal on law days until the Hour 11
+  vote, the result with its count after, and a removal notice
+  posted through the following day; it persists through
+  save/restore (one added save field).
+- The game is retitled **"Museville: The Eleventh Hour"** (Fabio's
+  pick — the Town Hall vote falls at Hour 11): page header and
+  document title updated.
+- Simulation, RNG/seed behavior, controls, recap, and finale are
+  unchanged; no new random draws were added, so seeded runs
+  replay identically (verified at source level this pass; the
+  full in-browser replay drive from the previous build was not
+  repeated). README screenshots predate the redesign. Snapshot at
+  `dumb/index.html`; public copy redeployed to
+  correax.com/museville.
+
 ## 2026-12-10: End-of-game results pop-out
 
 - Fabio's direction ("the end is anticlimatic as it is today"):
