@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Risk Researcher
 - **Piece:** 🔭 on a red disc (`#d64545`) — color and emoji only, no text on the piece
 - **Work location:** Public Square (`square`) and wherever the risk is
+- **Valuables at home:** a precision telescope (prime), a locked incident archive, a storm lantern
 - **Starting state (Day 1):** 90 energy, 3 credits, at home
 
 ## Goals

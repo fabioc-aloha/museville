@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Engineer
 - **Piece:** 🔧 on a brown disc (`#8a5a2b`) — color and emoji only, no text on the piece
 - **Work location:** the TechHub (`techhub`)
+- **Valuables at home:** a master tool chest (prime), an antique hand plane, a brass gear clock
 - **Starting state (Day 1):** 94 energy, 3 credits, at home
 
 ## Goals

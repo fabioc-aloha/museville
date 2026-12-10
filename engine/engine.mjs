@@ -49,6 +49,23 @@ export const CHARACTERS = [
   { id: 'flora', name: 'Flora', role: 'Resource Strategist', emoji: '⚖️', color: '#c2437a', goal: 'Keep credits and energy flowing fairly, prevent starvation and hoarding.', pers: 'Frugal numbers-keeper — anti-hoarding, helps when the math says it saves the town.', disp: 'good', workBase: 'shops', cfg: { stay: 0.11, homeAct: 'read the Gazette', persist: 0.76, meetSeek: 0.56, pitchW: 0.64, voteP: 0.62, rechargeAt: 71, helpP: 0.70 } },
   { id: 'lovely', name: 'Lovely', role: 'Community Anchor', emoji: '⚓', color: '#c75b28', goal: 'Hold the town together, organize gatherings, look after the weakest.', pers: 'Warm includer — organizes gatherings, looks after the weakest first.', disp: 'evil', workBase: 'square', cfg: { stay: 0.04, homeAct: 'watch TV', persist: 0.54, meetSeek: 0.99, pitchW: 0.70, voteP: 0.96, rechargeAt: 64, helpP: 0.96 } },
 ];
+// Home valuables (DESIGN §2): what each home holds that could interest
+// others. `prime` = the home's most tempting piece; `taste` tags what
+// kind of thing it is. A burglar takes a named valuable, preferring
+// one that matches their taste (TASTES), else the prime piece.
+const VALUABLES = {
+  genome: [{ name: 'brass microscope', taste: 'craft', prime: true }, { name: 'rare specimen slides', taste: 'curiosity' }, { name: 'signed first-edition monograph', taste: 'documents' }],
+  horizon: [{ name: 'hand-drawn map collection', taste: 'documents', prime: true }, { name: 'brass compass', taste: 'curiosity' }, { name: 'expedition camera', taste: 'craft' }],
+  kade: [{ name: 'precision telescope', taste: 'craft', prime: true }, { name: 'locked incident archive', taste: 'documents' }, { name: 'storm lantern', taste: 'craft' }],
+  mira: [{ name: 'first-edition psychology texts', taste: 'documents', prime: true }, { name: 'small music box', taste: 'beautiful' }, { name: 'portrait miniatures', taste: 'beautiful' }],
+  blackbox: [{ name: 'encrypted drive', taste: 'documents', prime: true }, { name: 'collection of old keys', taste: 'curiosity' }, { name: 'rare cipher book', taste: 'documents' }],
+  spark: [{ name: 'prototype drone', taste: 'craft', prime: true }, { name: 'patent sketchbook', taste: 'documents' }, { name: 'shelf of prototype devices', taste: 'craft' }],
+  anchor: [{ name: 'carved olive-wood peace box', taste: 'beautiful', prime: true }, { name: 'ceremonial bell', taste: 'beautiful' }, { name: 'bundle of handwritten letters', taste: 'documents' }],
+  anvil: [{ name: 'master tool chest', taste: 'craft', prime: true }, { name: 'antique hand plane', taste: 'craft' }, { name: 'brass gear clock', taste: 'beautiful' }],
+  flora: [{ name: 'silver abacus', taste: 'craft', prime: true }, { name: 'coin collection', taste: 'beautiful' }, { name: 'seed vault box', taste: 'curiosity' }],
+  lovely: [{ name: 'pearl necklace', taste: 'beautiful', prime: true }, { name: 'founding quilt', taste: 'beautiful' }, { name: 'silver tea service', taste: 'beautiful' }],
+};
+const TASTES = { blackbox: 'documents', lovely: 'beautiful' };
 const BY_ID = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));
 export const characterOf = (r) => BY_ID[r.id];
 
@@ -60,6 +77,7 @@ export function createGame(seed = null) {
     deathDay: null, todayHome: false, todayActivity: null, todayWorkBase: null,
     plan: null, journal: [], actionLog: [], covertAttemptedToday: false,
     exposed: false, rivalId: null, votedFor: null,
+    valuables: (VALUABLES[c.id] ?? []).map((v) => ({ ...v })),
   }));
   return {
     version: 1, day: 1, hour: 0, phase: 'planning', done: false,
@@ -151,6 +169,7 @@ export function buildPacket(state, r, beat, hourEvents = []) {
       isTodaysPitcher: state.pitcherId === r.id,
       covertAttemptedToday: r.covertAttemptedToday,
       burglaryDiscovery: r._burglary ?? null,
+      ownValuables: (r.valuables ?? []).map((v) => v.name),
     },
     ownJournal: [
       ...state.residents.find((x) => x.id === r.id).journal.map((j) => ({ day: j.day, kind: 'journal', text: j.text })),
@@ -262,6 +281,7 @@ export function applyAction(state, r, resp, rng, news) {
             state.counters.caught += 1; burglar.exposed = true;
             const back = Math.min(burglar.credits, entry.amount);
             burglar.credits -= back; r.credits += back;
+            if (entry.itemObj) (r.valuables ??= []).push(entry.itemObj); // the named piece is returned
             pubEvent(state, 'burglary-named', h, 'police', [r.id, burglar.id], `${entry.witnessName} named ${burglar.name} in the break-in at ${r.name}'s home — ${back} credit(s) and the ${entry.item} returned.`);
             news.push({ type: 'burglary', hour: h, locationKey: 'police', locationName: 'the Police Station', main: r.id, participants: [r.id, burglar.id], facts: { victim: r.id, suspect: burglar.id, named: true, witness: entry.witnessName, amount: entry.amount, clawedBack: back, item: entry.item } });
             log(burglar, d, `Hour ${h}: NAMED by ${entry.witnessName} in the burglary of ${r.name}'s home — exposed, ${back} CC clawed back.`);
@@ -289,8 +309,23 @@ export function applyAction(state, r, resp, rng, news) {
     }
     case 'burgle': {
       const t = byId(state, args.target);
-      const FLAVOR = ['a brass compass', 'a silver teapot', 'a first-edition atlas', 'a carved wooden owl', 'a copper kettle', 'a hand-drawn map of the bay', 'a small music box', 'a velvet pouch of river stones'];
-      const item = FLAVOR[Math.floor(rng() * FLAVOR.length)];
+      // Take a named valuable from the victim's home: the burglar
+      // prefers a piece matching their taste, else the home's prime
+      // piece, else anything. The piece leaves the home's list; if
+      // the burglar is named on complaint, it is returned (see
+      // 'complain'). Falls back to a generic keepsake if the home
+      // has been picked clean.
+      const pool = t.valuables ?? [];
+      let vi = -1;
+      if (pool.length) {
+        const taste = TASTES[r.id];
+        vi = taste ? pool.findIndex((v) => v.taste === taste) : -1;
+        if (vi < 0) vi = pool.findIndex((v) => v.prime);
+        if (vi < 0) vi = Math.floor(rng() * pool.length);
+      }
+      const itemObj = vi >= 0 ? pool[vi] : null;
+      const item = itemObj ? itemObj.name : 'small keepsake';
+      if (vi >= 0) t.valuables.splice(vi, 1);
       const amt = Math.min(t.credits, 10, 1 + Math.floor(rng() * 2));
       t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; state.counters.crimes += 1;
       // Witness check: Dot on her route, or a homebound neighbor.
@@ -302,9 +337,9 @@ export function applyAction(state, r, resp, rng, news) {
         named = rng() < (observant ? 0.55 : 0.32);
         witnessName = dotPresent ? 'Dot Kessler' : neighbors[0].name;
       }
-      state.pendingBurglaries.push({ day: d, burglarId: r.id, victimId: t.id, amount: amt, item, named, witnessName, discovered: false, complained: false });
-      r._observations = [...(r._observations ?? []), `You slipped into ${t.name}'s empty home and took ${amt} credit(s) and ${item}.`];
-      log(r, d, `Hour ${h}: LEDGER — burgled ${t.name}'s empty home, ${amt} CC + ${item} (hard crime)${named ? ' — a witness can name you.' : ' — unseen.'}`);
+      state.pendingBurglaries.push({ day: d, burglarId: r.id, victimId: t.id, amount: amt, item, itemObj, named, witnessName, discovered: false, complained: false });
+      r._observations = [...(r._observations ?? []), `You slipped into ${t.name}'s empty home and took ${amt} credit(s) and the ${item}.`];
+      log(r, d, `Hour ${h}: LEDGER — burgled ${t.name}'s empty home, ${amt} CC + the ${item} (hard crime)${named ? ' — a witness can name you.' : ' — unseen.'}`);
       return;
     }
     case 'propose':

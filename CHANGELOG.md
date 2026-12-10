@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-09: Home valuables
+
+- Fabio's direction: every home should hold valuables that could
+  interest others, including the evil ones. DESIGN.md §2 gained the
+  "Home valuables" table (three named pieces per home, one prime,
+  taste-tagged) and the rules; ENGINE.md §8.4 and the §2.2 state
+  table (`valuables`, packet `ownValuables`) specify them; all ten
+  character sheets list their own home's pieces, and the two evil
+  sheets carry a Covets line.
+- Burglary no longer takes a generic flavor item (the old flavor
+  list is deleted in both the page and the reference engine): the
+  burglar takes a named valuable from the victim's home — a taste
+  match first (Blackbox → documents, Lovely → beautiful), else the
+  prime piece, else any remaining piece; a picked-clean home yields
+  a small keepsake. The piece leaves the home's list and is returned
+  with the clawed-back credits when a complaint names the burglar.
+  Victim journals and the Gazette name the actual piece.
+- On the page, each home's current valuables are shown to the
+  observer (Homes card, Town Directory, and each resident's journal
+  home panel) and update live as pieces are taken or returned.
+  Pick logic verified by unit checks against the shipped code
+  (taste > prime > any; removal and return); no live burglary was
+  forced during verification — it remains probabilistic.
+  `index.html` re-snapshotted from the live build.
+
 ## 2026-12-09: Expectations audit — expected resources added
 
 - Fabio asked for the resources a person would expect at each place,

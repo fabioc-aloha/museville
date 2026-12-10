@@ -93,9 +93,43 @@ base and never chosen for desk work, because it has nothing to work
 at — but it has a draw of its own: it is where a resident takes
 someone they like, for the sunset and the quiet end of the boardwalk
 (Fabio's addition, 2026-12-09; flavor in the social choice, no
-separate mechanic). Gated actions (research at the Library, complaints at the
-Station, pitches at the Arch, votes at Town Hall, recharge at home)
-are unchanged; this resource logic runs underneath them.
+separate mechanic). Gated actions (research at the Library,
+complaints at the Station, pitches at the Arch, votes at Town Hall,
+recharge at home) are unchanged; this resource logic runs underneath
+them.
+
+### Home valuables (added 2026-12-09, Fabio's direction)
+
+Every home holds things worth wanting. Each resident's home has
+three named valuables; one is the home's prime piece. Valuables are
+why an empty home tempts anyone — and the evil ones in particular.
+
+| Home | Valuables (★ = prime piece) |
+| --- | --- |
+| Genome | ★ brass microscope · rare specimen slides · signed first-edition monograph |
+| Horizon | ★ hand-drawn map collection · brass compass · expedition camera |
+| Kade | ★ precision telescope · locked incident archive · storm lantern |
+| Mira | ★ first-edition psychology texts · small music box · portrait miniatures |
+| Blackbox | ★ encrypted drive · collection of old keys · rare cipher book |
+| Spark | ★ prototype drone · patent sketchbook · shelf of prototype devices |
+| Anchor | ★ carved olive-wood peace box · ceremonial bell · bundle of handwritten letters |
+| Anvil | ★ master tool chest · antique hand plane · brass gear clock |
+| Flora | ★ silver abacus · coin collection · seed vault box |
+| Lovely | ★ pearl necklace · founding quilt · silver tea service |
+
+Rules: a burglary takes **one named valuable** from the victim's
+home (alongside the credits, § ENGINE 8.4) — chosen by the burglar's
+eye: a piece matching their **taste** first (Blackbox covets
+documents and secrets: archives, monographs, sketchbooks, drives;
+Lovely covets beautiful things: miniatures, coins, silver, pearls),
+else the prime piece, else anything left. The piece is **gone from
+the home** until and unless the burglar is named on complaint, when
+it is returned with the clawed-back credits. The victim's journal and
+the Gazette name the actual missing piece — the loss is personal, not
+generic. Self-interested residents may notice and envy a home's
+valuables (journal flavor, casing conversation); **burglary stays
+evil-only**, as before. A home picked clean yields only a small
+keepsake.
 
 ## 3. Day structure
 

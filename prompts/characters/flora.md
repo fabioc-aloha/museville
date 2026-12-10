@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Resource Strategist
 - **Piece:** ⚖️ on a magenta disc (`#c2437a`) — color and emoji only, no text on the piece
 - **Work location:** the Shops (`shops`) — the store ledger, stock, and trade are where the numbers are
+- **Valuables at home:** a silver abacus (prime), a coin collection, a seed vault box
 - **Starting state (Day 1):** 86 energy, 3 credits, at home
 
 ## Goals

@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Conflict Mediator
 - **Piece:** 🕊️ on a teal disc (`#0e7c86`) — color and emoji only, no text on the piece
 - **Work location:** the Gathering Venue (`gathering`) — mediation needs the bookable room; role work is wherever the dispute is
+- **Valuables at home:** a carved olive-wood peace box (prime), a ceremonial bell, a bundle of handwritten letters
 - **Starting state (Day 1):** 91 energy, 3 credits, at home
 
 ## Goals

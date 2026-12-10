@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Explorer
 - **Piece:** 🧭 on a green disc (`#1e8a5a`) — color and emoji only, no text on the piece
 - **Work location:** the Public Square (`square`) — the billboard is his reporting point; the scouting itself is the movement, and role work is wherever is unmapped
+- **Valuables at home:** a hand-drawn map collection (prime), a brass compass, an expedition camera
 - **Starting state (Day 1):** 87 energy, 3 credits, at home
 
 ## Goals

@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Behavior Analyst
 - **Piece:** 🧠 on a purple disc (`#7c4dbd`) — color and emoji only, no text on the piece
 - **Work location:** Bean & Brew Café (`cafe`) — where the people are
+- **Valuables at home:** first-edition psychology texts (prime), a small music box, portrait miniatures
 - **Starting state (Day 1):** 93 energy, 3 credits, at home
 
 ## Goals

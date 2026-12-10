@@ -147,6 +147,7 @@ The engine persists one JSON object conforming to
 | `todayHome` | boolean | Staying home today (set at planning). |
 | `todayActivity` | string \| null | One of `watch TV`, `read the Gazette`, `watch Netflix`, `do nothing at all` when `todayHome`. |
 | `todayWorkBase` | string \| null | Location key chosen at planning as today's work base. |
+| `valuables` | array of `{name, taste, prime?}` | The valuables currently in this resident's home (DESIGN §2). Burglary removes one; naming on complaint returns it. The resident's own packet carries `ownValuables` (names only). |
 | `plan` | object \| null | Today's plan: `{day, text}` as written by the resident at planning. |
 | `journal` | array | Bedtime entries `{day, text}` (schema: `schemas/journal-entry.schema.json`). A resident who dies mid-day gets the page's stub entry for that day (see §13 note). |
 | `actionLog` | array of string | Engine ledger lines for this resident (ground truth, observer-visible, never shown to other residents). |
@@ -767,13 +768,18 @@ The third covert act, and the one with a paper trail:
   empty** — the owner is out (not homebound, not currently home) —
   during **hours 2–9**. They take **credits:
   `min(owner.credits, 10, 1 + ⌊U(0,2)⌋)`** (1–2 in practice, paper
-  cap 10) **plus one flavor item** — a small personal object from
-  the home (the engine picks from a flavor list: a brass compass, a
-  silver teapot, a carved wooden owl…). The flavor item has no
-  mechanical value; it exists so the loss is *personal* in journals
-  and in the Gazette story. `counters.crimes += 1` (burglary is a
-  theft-class hard crime). The burglary consumes the day's single
-  covert attempt (§8 cap).
+  cap 10) **plus one named valuable** from the victim's home
+  (DESIGN §2, "Home valuables": three per home, one prime). The
+  burglar's eye chooses: a piece matching their taste first
+  (Blackbox → documents; Lovely → beautiful), else the prime piece,
+  else any remaining piece. The piece is removed from the home's
+  `valuables` list; if the burglar is later named on complaint, it
+  is returned with the clawed-back credits. A home picked clean
+  yields only "a small keepsake". The valuable has no credit value;
+  it exists so the loss is *personal* and specific in journals and
+  in the Gazette story, which name the actual piece.
+  `counters.crimes += 1` (burglary is a theft-class hard crime).
+  The burglary consumes the day's single covert attempt (§8 cap).
 - **Discovery:** the owner discovers the break-in **on returning
   home** (the Hour-12 homecoming, or their next home arrival): a
   private observation in their next packet — what is missing, the

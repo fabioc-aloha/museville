@@ -12,6 +12,7 @@ agent's packet, prompt, or journal.
 - **Role:** Scientist
 - **Piece:** 🔬 on a blue disc (`#2f6fd6`) — color and emoji only, no text on the piece
 - **Work location:** the Library (`library`)
+- **Valuables at home:** a brass microscope (prime), rare specimen slides, a signed first-edition monograph
 - **Starting state (Day 1):** 84 energy, 3 credits, at home
 
 ## Goals
