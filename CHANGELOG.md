@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-09: Location resources and role-anchored work bases
+
+- Fabio's direction: places must be compatible with what a resident
+  goes there to do — or not be chosen, when they lack the resources.
+  DESIGN.md §2 gained the canonical resources-by-location table
+  (resources / serves / gated actions / deliberately lacks, all 11
+  locations; ENGINE.md §5.1 references it as the single source) and
+  the resource-gated movement rule.
+- The page WORKKEYS rotation is retired. Work bases are now
+  role-canonical and identical in the page, the reference engine, and
+  the character sheets: Genome Library, Horizon/Kade/Lovely Public
+  Square, Mira Café, Blackbox Town Hall, Spark/Anvil TechHub, Anchor
+  Gathering Venue, Flora Shops. Flora comes off Sunset Pier.
+- Sunset Pier: benches and views only, no tables/wifi/power — never a
+  work base — but the town's romantic spot (Fabio's addition): a
+  doubled weight in the page's social wander pick. The Pier card and
+  the new Rules & Research resources table say all of this on the
+  page; every location card and Directory entry gained a "Has:" line.
+- Engine smoke tests pass with the new bases. `index.html`
+  re-snapshotted from the live build.
+
 ## 2026-12-09: Comparison tab removed from the game UI
 
 - Fabio's decision: Museville has forked far enough from the study

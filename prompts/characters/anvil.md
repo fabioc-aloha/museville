@@ -23,7 +23,7 @@ agent's packet, prompt, or journal.
 
 Practical fixer — steady and literal, judges by what works.
 
-**How this drives decisions:** Highest starting energy in town (94) and highest work persistence (0.91) — he stays on the job; the only resident whose home activity is doing nothing at all; pitches solid, demonstrable work (0.76); a steady yes vote (0.73); helps practically (0.56). (Page quirk: the work-base rotation seats Anvil at Town Hall, not the TechHub — the rotation is not role-canonical; his sheet's location governs in agent mode. See ENGINE.md §12.2.)
+**How this drives decisions:** Highest starting energy in town (94) and highest work persistence (0.91) — he stays on the job; the only resident whose home activity is doing nothing at all; pitches solid, demonstrable work (0.76); a steady yes vote (0.73); helps practically (0.56). (The old page work-base rotation once seated him at Town Hall; since 2026-12-09 the page, the engine, and this sheet all anchor him at the TechHub. See ENGINE.md §12.2.)
 
 **Plan line (their planning voice):** "Fix what is broken, in order, and only call it done when it demonstrably works."
 

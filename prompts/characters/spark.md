@@ -11,7 +11,7 @@ agent's packet, prompt, or journal.
 - **Name:** Spark
 - **Role:** Innovation Leader
 - **Piece:** 💡 on a gold disc (`#e3a008`) — color and emoji only, no text on the piece
-- **Work location:** the Shops (`shops`) by page rotation; role work is wherever the next project is
+- **Work location:** the TechHub (`techhub`) — prototypes need benches and compute; role work is wherever the next project is
 - **Starting state (Day 1):** 88 energy, 3 credits, at home
 
 ## Goals

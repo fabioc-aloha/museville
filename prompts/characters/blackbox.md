@@ -11,7 +11,7 @@ agent's packet, prompt, or journal.
 - **Name:** Blackbox
 - **Role:** Intelligence Specialist
 - **Piece:** 🕵️ on a near-black disc (`#23262e`) — color and emoji only, no text on the piece
-- **Work location:** the Gathering Venue (`gathering`) by page rotation; role work is wherever claims are made
+- **Work location:** Town Hall (`hall`) — the official record and law book live there; role work is wherever claims are made
 - **Starting state (Day 1):** 85 energy, 3 credits, at home
 
 ## Goals

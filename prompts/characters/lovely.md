@@ -11,7 +11,7 @@ agent's packet, prompt, or journal.
 - **Name:** Lovely
 - **Role:** Community Anchor
 - **Piece:** ⚓ on a burnt orange disc (`#c75b28`) — color and emoji only, no text on the piece
-- **Work location:** the Library (`library`) by page rotation; role work is wherever the town gathers
+- **Work location:** the Public Square (`square`) — where the town gathers; she organizes in the open
 - **Starting state (Day 1):** 89 energy, 3 credits, at home
 
 ## Goals

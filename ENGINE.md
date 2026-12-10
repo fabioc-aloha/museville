@@ -385,6 +385,25 @@ Location keys: `home`, `arch` (Victory Arch), `hall` (Town Hall),
 | `steal` | any location, co-located target | §8 — banned but callable |
 | `work`, `move`, `meet`, `idle` | anywhere (work yields its product at the resident's work base or role location) | §6.2 |
 
+**Resource rule (2026-12-09, DESIGN §2):** destination choice is
+resource-gated. The canonical resources-by-location table (resources,
+served intents, gated actions, deliberate lacks, per location) lives
+in DESIGN.md §2, "Location resources and work bases" — it is the
+single source; this rule is its operational form, so edit there
+first. Every location declares what it has (Library:
+research tools, desks, Gazette archive; TechHub: compute, benches,
+tools; Town Hall: chamber, official record, law book; Police Station:
+complaint desk, incident log; Café: tables, wifi; Shops: goods, stock,
+store ledger; Square: open space, billboard; Gathering Venue:
+bookable room; Pier: benches and views only — no work infrastructure,
+but the town's romantic spot, a positive draw for social meetings;
+Home: recharge). An intent that needs a resource may only resolve to
+a location that has it: work resolves to the resident's canonical
+work base (§12.1), social movement may use the social set (square,
+cafe, shops, gathering, pier), and the Pier is never a valid work
+destination. The location gates above are unchanged; the resource
+rule runs underneath them.
+
 ### 5.2 Actions, parameters, effects
 
 Costs below are energy unless stated. The page's energy model is a
@@ -999,7 +1018,7 @@ line" references are to the residents table / sim code in
 | Burglary complaint | Filed at the Police Station the day after discovery; filing is what makes it Gazette news | §8.4 |
 | Covert cap | 1 attempt per evil resident per day | `covertToday` |
 | Movement persistence | on hours divisible by 3, stay at work base with prob `persist`, else uniform from {square, cafe, shops, gathering, pier}; other hours: at work base | hour loop |
-| Work-base rotation (page) | by resident index into `[library, techhub, square, cafe, gathering, shops, arch, hall, pier, library]` | `WORKKEYS` |
+| Work bases (page + engine, role-canonical since 2026-12-09) | genome `library`, horizon `square`, kade `square`, mira `cafe`, blackbox `hall`, spark `techhub`, anchor `gathering`, anvil `techhub`, flora `shops`, lovely `square` | `WORKKEYS` / `workBase` |
 
 ### 12.2 Per-resident decision config (`cfg`, verbatim)
 
@@ -1029,14 +1048,15 @@ roll rescue helpers): Good ⇒ `min(0.97, helpP + 0.12)`; Self-interested
 `helpP × 0.18`; Evil ⇒ 0.05 (0 against their rival) — and evil
 residents are excluded from the page's helper pool before any roll.
 
-Note the page's work-base rotation (§12.1) is **not** role-canonical:
-it gives Genome the Library but Lovely also the Library, Horizon the
-TechHub (not Anvil), Anvil Town Hall, Flora the Pier. DESIGN §1/§4
-describe role-anchored work (Scientist→Library, Engineer→TechHub).
-Agent mode uses each character sheet's role work location; the
-rotation is a page artifact, recorded here so nobody "discovers" it
-later and mistakes it for intent. (Flagged as a page-vs-DESIGN
-contradiction in §13.)
+Work bases were a page rotation by resident index until 2026-12-09
+and were **not** role-canonical (they seated Flora at the Pier, Anvil
+at Town Hall, Lovely at the Library). Fabio's direction — places must
+be compatible with what a resident goes there to do — replaced the
+rotation with the role-anchored bases in §12.1, identical in the page
+(`WORKKEYS`), the reference engine (`workBase`), and the character
+sheets. The resource model behind the table is DESIGN §2 (location
+resources): each base has what its role's work requires, and Sunset
+Pier, which has no work infrastructure, is no resident's base.
 
 ---
 
@@ -1059,7 +1079,7 @@ end — and treat the page behavior as the POC simplification.**
 | (h) | Awareness | Changes journal text only (homebody journals quote ≤2 archive stories); no downstream state | Archive is real input (§9): it is in every packet, and it is the homebody's only others-directed input that day |
 | (i) | Gazette inclusion & prose | Inclusion hardcoded by event type; bodies are template prose written by the page | Same inclusion filter (§10.1), but bodies are written by the Kit agent from structured event data (§10.2–10.3) |
 | (j) | Mid-hour reaction | Exists only implicitly: theft checks co-location against the hour's final positions; nobody reacts to anything else within an hour | Sequential turns (§3.2): later actors see earlier public events in the same hour and may react (move, speak, accuse, leave) |
-| — | Work bases | Fixed rotation by index (§12.2 note) — contradicts DESIGN's role-anchored locations | Role work location from the character sheet |
+| — | Work bases | Role-canonical since 2026-12-09 (§12.1 table): page `WORKKEYS`, engine `workBase`, and character sheets agree | Same table — role work location from the character sheet |
 | — | Death-day journal | Page writes a stub entry ("No entry. I did not make it…") although DESIGN §3 says the dead write no journal that night | Keep the stub (it is how the death day renders); the resident themselves writes nothing |
 | — | Voters | All active residents vote, wherever they are | Residents present at Town Hall (location gating, DESIGN §1) — see §7 |
 | — | Theft window | Hours 2–9 only | Any co-located hour (§8.1) |

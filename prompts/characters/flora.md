@@ -11,7 +11,7 @@ agent's packet, prompt, or journal.
 - **Name:** Flora
 - **Role:** Resource Strategist
 - **Piece:** ⚖️ on a magenta disc (`#c2437a`) — color and emoji only, no text on the piece
-- **Work location:** Sunset Pier (`pier`) by page rotation; role work is wherever the numbers are
+- **Work location:** the Shops (`shops`) — the store ledger, stock, and trade are where the numbers are
 - **Starting state (Day 1):** 86 energy, 3 credits, at home
 
 ## Goals

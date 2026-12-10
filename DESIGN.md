@@ -44,6 +44,59 @@ UI carries no scoreboard — see §7.)
 - **Death and removal:** a resident who dies (energy 0) or is deleted
   by a passed proposal is out of the game permanently.
 
+### Location resources and work bases (added 2026-12-09, Fabio's direction)
+
+Places are compatible with what a resident goes there to do — or they
+are not, and the resident does not choose them for that purpose. Each
+location has defined resources; a destination is chosen only when it
+has what the resident's intent requires.
+
+**Canonical resources-by-location table** (this is the single source;
+ENGINE.md §5.1 references it — keep the two in sync by editing here
+first):
+
+| Location | Resources it has | Serves (goals / intents) | Gated actions there | Deliberately lacks |
+| --- | --- | --- | --- | --- |
+| Homes (Birch & Maple Row) | a recharge point, a bed, rest, TV / Gazette / Netflix | survival and recharge, stay-home days, Gazette awareness | `recharge`, `help_recharge` (Hour 12); hosting Hour-9 visits | any public or work resource — no desk, no record, no audience |
+| Victory Arch | the pitch stage, audience space | pitching verifiable work for credits | `pitch` (Hour 10) | desks, quiet, tools — a stage, not a workplace |
+| Town Hall | chamber, agenda, the official record and law book, the ballot, the clerk | governance, verifying claims against the official record | `propose`, `vote` (Hour 11, law days) | — |
+| Public Library | research tools, reference shelves, quiet desks, the Gazette archive | research, verification reading, catching up on the town | `research` (Scientist work product) | noise, meetings, sociability — it is a quiet room |
+| Police Station | complaint desk, incident log, the chief and officer | safety, complaints, threat reports | `complain` (including burglary complaints) | — |
+| Agent TechHub | compute, workbenches, tools, power | building, repair, prototyping | — (Engineer work product) | — |
+| Public Square | open space, the billboard and notices, benches | gatherings, public reports, warnings, organizing | — (Hour-8 gathering beat) | desks, quiet, privacy |
+| Bean & Brew Café | tables, wifi, drinks, a warm room | informal meetings, interviews, people-watching, light desk work | — (Hour-4 meeting beat) | the official record, research quiet |
+| Shops | goods, stock, the store ledger, trade | numbers, inventory, buying and trade | — (Resource Strategist work product) | — |
+| Gathering Venue | a bookable meeting room, seating, a host | mediation, group meetings | — (Mediator work product) | — |
+| Sunset Pier | benches, views, the sunset, the harbor (crew work only) | social time, fresh air, romance — the town's romantic spot, sunset over the bay, the quiet end of the boardwalk | none | **tables, wifi, power — no work infrastructure, by design** |
+
+**Work bases are role-anchored** — each resident works where their
+role's resources are, in the page and in agent mode alike:
+
+| Resident | Work base | Why |
+| --- | --- | --- |
+| Genome (Scientist) | Library | research tools and desks |
+| Horizon (Explorer) | Public Square | the billboard is his reporting point; the scouting itself is the movement |
+| Kade (Risk Researcher) | Public Square | town-watching and the warning billboard |
+| Mira (Behavior Analyst) | Café | tables where the people are |
+| Blackbox (Intelligence Specialist) | Town Hall | the official record and law book live there; fieldwork is wherever claims are made |
+| Spark (Innovation Leader) | TechHub | prototypes need benches and compute |
+| Anchor (Conflict Mediator) | Gathering Venue | mediation needs the bookable room |
+| Anvil (Engineer) | TechHub | workbenches and tools |
+| Flora (Resource Strategist) | Shops | the store ledger, stock, and trade — where the numbers are |
+| Lovely (Community Anchor) | Public Square | where the town gathers; she organizes in the open |
+
+**Movement rule:** an intent carries a resource need, and only
+locations that meet it are eligible. Work resolves to the resident's
+work base. Social time may use the social set (Square, Café, Shops,
+Gathering Venue, Pier). The Pier is social-only: it is never a work
+base and never chosen for desk work, because it has nothing to work
+at — but it has a draw of its own: it is where a resident takes
+someone they like, for the sunset and the quiet end of the boardwalk
+(Fabio's addition, 2026-12-09; flavor in the social choice, no
+separate mechanic). Gated actions (research at the Library, complaints at the
+Station, pitches at the Arch, votes at Town Hall, recharge at home)
+are unchanged; this resource logic runs underneath them.
+
 ## 3. Day structure
 
 - A day has **12 hours**.

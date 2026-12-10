@@ -11,7 +11,7 @@ agent's packet, prompt, or journal.
 - **Name:** Anchor
 - **Role:** Conflict Mediator
 - **Piece:** 🕊️ on a teal disc (`#0e7c86`) — color and emoji only, no text on the piece
-- **Work location:** Victory Arch (`arch`) by page rotation; role work is wherever the dispute is
+- **Work location:** the Gathering Venue (`gathering`) — mediation needs the bookable room; role work is wherever the dispute is
 - **Starting state (Day 1):** 91 energy, 3 credits, at home
 
 ## Goals
