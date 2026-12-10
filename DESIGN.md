@@ -150,8 +150,11 @@ Orders are **confidential in-world**: nobody in the game sees anyone
 else's orders, ever — not in packets, not in the Gazette, not in
 conversation unless the orderer chooses to mention their own. The
 one exception is the observer: the page carries an **Amazon orders
-list visible only to Fabio**, showing every order (who, what, price,
-day, in transit or delivered). Residents' own journals may mention
+list visible only to Fabio**, showing each order still in transit
+(who, what, price, day ordered, arrival day). **Once an order is
+delivered it leaves the list** (Fabio's direction, 2026-12-10); the
+delivery itself still lands in the resident's possessions, and the
+bedtime recap still reports it. Residents' own journals may mention
 their own orders and deliveries.
 
 ## 3. Day structure

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-10: Delivered orders leave the orders panel
+
+- Fabio's direction: the observer-only Amazon orders panel now
+  lists only orders still in transit; when a delivery arrives the
+  order's row is removed (empty state: "No orders in transit.").
+  Delivery itself is unchanged — possessions/valuables still gain
+  the item, the bedtime recap still reports the day's deliveries,
+  and a reload cannot resurrect a delivered row (the panel renders
+  through the same in-transit filter the recap and save read).
+  DESIGN §2 updated. Verified live with a natural order (Lovely's
+  garden lights): in transit on Day 1, gone from the panel on
+  Day 2, present in her possessions, delivery line in the recap,
+  still gone after reload. `index.html` re-snapshotted.
+
 ## 2026-12-10: Save, playback controls, recap, reset
 
 - Fabio picked all three UX suggestions and added a fourth: the

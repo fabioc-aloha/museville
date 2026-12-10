@@ -376,13 +376,13 @@ footer li{margin:5px 0}
     <div class="orders-panel" id="ordersPanelMap" aria-label="Amazon orders — visible only to you as observer; confidential in town">
       <div class="orders-head">Amazon orders</div>
       <p class="orders-note">Only you see this — orders are confidential in town.</p>
-      <div id="ordersListMap"><p class="orders-empty">No orders yet.</p></div>
+      <div id="ordersListMap"><p class="orders-empty">No orders in transit.</p></div>
     </div>
     </div>
     <div class="orders-panel" id="ordersPanelBelow" aria-label="Amazon orders — visible only to you as observer; confidential in town">
       <div class="orders-head">Amazon orders</div>
       <p class="orders-note">Only you see this — orders are confidential in town.</p>
-      <div id="ordersListBelow"><p class="orders-empty">No orders yet.</p></div>
+      <div id="ordersListBelow"><p class="orders-empty">No orders in transit.</p></div>
     </div>
     <div class="agent-legend" id="agentLegend" aria-label="Resident cards — name, role, live energy and location for each board piece"></div>
     <div class="gates" aria-label="What each location gates">
@@ -1266,15 +1266,20 @@ footer li{margin:5px 0}
       return bands;
     }
     function renderOrders(){
+      // The panel lists only orders still in transit: once an order is
+      // delivered it leaves the panel (the item itself has already joined
+      // the resident's possessions, and the bedtime recap still reports
+      // the day's deliveries from the ledger below).
+      var inTransit=amazonOrders.filter(function(o){ return o.status!=='delivered'; });
       var html;
-      if(!amazonOrders.length){ html='<p class="orders-empty">No orders yet.</p>'; }
+      if(!inTransit.length){ html='<p class="orders-empty">No orders in transit.</p>'; }
       else{
-        html=amazonOrders.slice().reverse().slice(0,12).map(function(o){
+        html=inTransit.slice().reverse().slice(0,12).map(function(o){
           var r=o.resident;
-          var status= o.status==='delivered' ? ('delivered Day '+o.dayDelivered) : ('in transit \u2014 arrives Day '+(o.dayOrdered+1));
+          var status='in transit \u2014 arrives Day '+(o.dayOrdered+1);
           return '<div class="order-row"><span class="piece-mini" style="background:'+r.color+'" aria-hidden="true">'+r.emoji+'</span><div class="orow-main" style="min-width:0"><b>'+r.name+'</b> \u00b7 '+o.item+' <span class="ometa">\u00b7 '+o.price+' credit'+(o.price===1?'':'s')+' \u00b7 ordered Day '+o.dayOrdered+' \u00b7 '+status+'</span></div></div>';
         }).join('');
-        if(amazonOrders.length>12) html+='<p class="orders-more">Showing the latest 12 of '+amazonOrders.length+' orders.</p>';
+        if(inTransit.length>12) html+='<p class="orders-more">Showing the latest 12 of '+inTransit.length+' orders in transit.</p>';
       }
       ['ordersListMap','ordersListBelow'].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=html; });
     }
