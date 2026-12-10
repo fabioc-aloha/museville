@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-09: Game-theory review fixes applied
+
+- Fabio asked for a game-theory / best-practices review on a voice
+  call, then approved applying the recommended fixes. The full
+  review is filed as REVIEW.md (findings R1–R6 with dispositions).
+- R1 deterrence: law effects are real now. The effect vocabulary
+  gained `restitution` (a named burglar repays amount × multiplier,
+  default 2, while the law stands); the engine applies it in the
+  complaint clawback, and the page's law-day proposals rotate
+  restitution → redistribution → plain law, with a removal proposal
+  ("Remove <Name> from Museville") taking the slot whenever a
+  resident stands exposed — a 70% pass deletes them by vote.
+  Passed laws show in a Law book strip; Kit's law articles state
+  what the law does.
+- R2 grant scarcity: the engine's pitch awards draw from a daily
+  grant pool of 4 credits (ENGINE §6.3); the page's single daily
+  grant already acted as a stricter pool and is unchanged.
+- R4 recharge brittleness: Hour-12 self-recharge now applies to ANY
+  resident below their personal threshold holding ≥ 1 credit, on
+  the page and in the engine's scripted window (ENGINE §6.4); the
+  single rescue is unchanged and resolves first.
+- R5 endgame: the engine records `crimesByDay` so a late-run crime
+  spike is measurable; the horizon itself is unchanged (paper
+  parity), with an uncertain-end variant recorded in REVIEW.md.
+- R3/R6: ledger-based verification in agent mode verified as
+  already the design (rolls remain labeled POC simplifications);
+  metric definitions frozen in REVIEW.md with a ≥3-runs guidance.
+- Verified live on the page: a removal vote deleted Blackbox 7/7
+  with the Gazette headline to match; a restitution clawback
+  collected 2 for 1 stolen and returned the stolen monograph; a
+  rigged-energy run self-recharged all 10 residents at Hour 12.
+  The redistribution transfer is source-inspected (same verified
+  passage machinery). `index.html` re-snapshotted.
+
 ## 2026-12-09: People polish — objectives and profiles
 
 - Fabio's direction: polish the people's objectives and profiles

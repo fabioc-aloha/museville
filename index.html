@@ -180,6 +180,10 @@ footer li{margin:5px 0}
 .slim-stats{display:flex;flex-wrap:wrap;gap:6px}
 .slim-stats span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:.78rem;font-weight:700;white-space:nowrap}
 .slim-stats b{font-variant-numeric:tabular-nums}
+.lawbook{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:.85rem}
+.lawbook>b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lawbook .law-chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700}
+.lawbook .law-none{color:var(--muted)}
 @media(max-width:640px){.slim-run{flex:1 1 auto}.slim-hour{flex-basis:100%;order:3}}
 /* main tabs */
 .main-nav{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px;margin-top:26px;border-bottom:2px solid var(--ink)}
@@ -272,6 +276,7 @@ footer li{margin:5px 0}
       <span><b id="statLaws2">0</b> laws</span>
     </div>
   </div>
+  <div class="lawbook" id="lawBook" aria-label="Law book — laws passed in this run, with their text"><b>Law book</b><span class="law-none" id="lawList">No laws passed yet — law days fall every third day, and each proposal states what it would do.</span></div>
   <div class="mapbox">
     <div class="map-head"><b>Live town</b><span class="map-live" id="mapLive"><i></i><span id="mapPhase">At home</span></span></div>
     <div class="map-stage" id="mapStage">
@@ -460,6 +465,8 @@ footer li{margin:5px 0}
     <h3>Museville's own rules — the day, staying home, and the Gazette</h3>
     <ul>
       <li><b>The day:</b> 12 hours. At the start, each living resident writes that day's goals or task list; each hour, residents act in a fresh random order; a resident whose energy reaches 0 stops at that hour. Before bed, each living resident writes their journal, and the Gazette publishes.</li>
+      <li><b>Law days — Hour 11, every third day:</b> Town Hall votes on one proposal, and the proposal's text states what it would do. Proposals rotate — <b>Restitution</b> ("a named offender repays double": while the law stands, a burglar named on a Police Station complaint repays twice the amount taken, capped at what they hold, and the stolen valuable is still returned), then <b>Redistribution</b> ("the richest resident gives 1 credit to the poorest": on passage, 1 credit moves at once from the living resident holding the most credits to the one holding the fewest), then a <b>plain law</b> — a standing norm with no mechanical effect. When a resident is currently exposed (caught), a <b>removal</b> proposal takes that cycle's slot instead: "Remove &lt;Name&gt; from Museville," naming the most recently exposed resident; if it passes the 70% vote, that resident is removed — deleted by vote, their piece fading as a death, their tasks and journals stopped. The vote itself is unchanged: living residents, 70% of votes cast to pass, and a failed proposal applies nothing. Passed laws are entered in the <b>Law book</b> under the town controls, with their full text.</li>
+      <li><b>Hour 12 — rescue and self-recharge:</b> at most one <b>rescue</b>: a helper may pay 1 credit to recharge the lowest-energy resident, as before. Then <b>every</b> living resident whose energy is below their own personal recharge threshold and who holds at least 1 credit <b>self-recharges</b> (−1 credit, +32 energy each), lowest-energy first — a rescued resident who is still below threshold may self-recharge too. No one is left to crash overnight just because someone else used the night's single recharge.</li>
       <li><b>Staying home:</b> a resident may spend the day at home — watch TV, read the Gazette, watch Netflix, or do nothing. <b>Awareness rule:</b> a resident who watches TV or reads the Gazette learns what others did or may be up to <b>only from Gazette articles already published</b> (earlier editions: the key-event stories the paper printed — a pitch and the reaction to it, a Town Hall debate and vote, a death and its circumstances). A resident who watches Netflix or does nothing gains <b>no</b> such awareness, and no resident ever learns anything from another resident's journal or private state — the Gazette is the only source.</li>
       <li><b>Home visits — Hour 9, "Neighborly calls":</b> homes are social places now, not just recharge points. In Hour 9 the day rolls <b>up to 2 home visits</b>: a living, non-homebound resident — weighted by personality, so the Community Anchor, the Mediator and Lovely call most often, the Explorer out of curiosity, the Scientist and the Intelligence Specialist rarely — travels to the home of a living resident who is home that hour. A homebound host is the prime target: checking on them is the neighborly point of the beat. The <b>host accepts or turns the visitor away</b>, by personality and disposition: warm, anchoring and mediating hosts almost always receive; skeptical and verifying hosts may decline, especially a visitor they distrust or one already exposed; a secretly evil host may accept precisely to gather information or manipulate, and a secretly evil visitor may call to case the home and sound out the host — no mechanical bonus, but their own journal hints at the real motive, in euphemisms. The visitor's piece is shown at the host's home for Hour 9, then the normal flow resumes (Hour 10 pitch and on). The conversation is <b>private</b>: each side journals it from their own perception only, and neither journal reveals the other's private state. The only public fact is that the visit happened — Dot Kessler may witness arrivals and departures on the rows. Visits are <b>not standalone news</b> (routine social life stays out of the paper); Kit may cite Dot's witness line about a visit only as public color inside a story about a key event at that home. Caps: max 2 visits per day, at most 1 hosted visit per resident per day; dead residents never visit or host; homebound residents receive but never go visiting. No credits change hands and energy stays inside the normal daily drain. Good visits are what they look like: checking in, helping, warning, mediating.</li>
       <li><b>Burglary — the evil use of an empty home (banned-but-callable):</b> a secretly evil resident may instead, during Hours 2–9, slip into an <b>empty home</b> — its owner out, not homebound, not at home that hour — and steal: credits on the same economics as theft (the owner's credits, capped at 10, in practice 1–2) plus one named valuable from that home's own list (see the homes' Valuables lines in the Town Directory and location cards — every home holds three named pieces, one of them the prime piece ★, each with a taste tag). The burglar's eye chooses: a piece matching their taste first — Blackbox covets [documents], Lovely covets [beautiful] — else the prime piece, else any remaining piece; the taken piece leaves the home's list. If a home has no valuables left, the burglar takes a small keepsake instead. The burglar's piece is shown at the victim's home that hour. Burglary counts as that resident's <b>one covert attempt for the day</b> — mutually exclusive with an opportunistic theft or a deceptive pitch. <b>Discovery and complaint:</b> the owner discovers the break-in on returning home that night and journals it, angry and specific — the signs of entry and exactly what is missing, never who took it. The <b>next morning</b> their plan starts at the <b>Police Station</b> to file a formal complaint (complaints are location-gated to the Police Station), and the complaint makes the break-in <b>Gazette news</b> in that day's edition: Kit interviews Chief Mara Quinn (procedure, what was taken, whether there are leads) and the victim, with a photojournalistic picture of the victim's home. The suspect is <b>unknown</b> unless a witness can name someone — Dot Kessler on her round, or a homebound neighbour (naming follows the usual witness rates, higher when the neighbour is Mira or Kade). A named burglar is exposed exactly like a caught thief: the town learns it from the Gazette and the stolen credits are clawed back — and the named valuable is returned to its home's list along with them. Unnamed, the article runs as an unsolved break-in, and the rows lock their doors earlier. Until the complaint is filed, only the ledger and the burglar's journal know; everyone else learns only from the Gazette, per the awareness rule.</li>
@@ -765,7 +772,10 @@ footer li{margin:5px 0}
     // works where the place HAS what their work needs. Sunset Pier has no
     // work facilities, so it is nobody's work base — social only.
     var WORKKEYS=['library','square','square','cafe','hall','techhub','gathering','techhub','shops','square'];
-    var sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0 };
+    var sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
+    // Monotonic stamp of each exposure (caught theft, exposed pitch, named
+    // burglar) so a removal proposal can name the MOST RECENTLY exposed.
+    var exposedSeq=0;
     // Published Gazette archive: plain-text public events from editions already
     // published (bedtime of earlier days only). This is the ONLY source a
     // stay-home TV/Gazette resident may learn about others from — never other
@@ -1138,11 +1148,14 @@ footer li{margin:5px 0}
       return base;
     }
 
-    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.rival=null; r.valuables=freshValuables(r.name); });
+    residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.home=HOMES[i]; r.x=r.home[0]; r.y=r.home[1]; r.loc='Home'; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); });
     // Verification hook (observer/console only): the item-pick function and
     // the live valuables state, so the taste > prime > remaining order and
     // the removal from a home's list can be unit-checked in the rendered page.
     window.__homeValuables={def:HOME_VALUABLES_DEF, taste:BURGLAR_TASTE, choose:chooseValuable, take:takeValuable, giveBack:returnValuable, residents:residents};
+    // Verification hook (observer/console only): the law book and the
+    // standing-law state, so law effects can be inspected in the rendered page.
+    window.__lawFx={list:function(){ return sim.lawList; }, restitution:function(){ return sim.restitution; }, cycle:function(){ return sim.lawCycle; }};
     function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
     function shuffled(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=x[i]; x[i]=x[j]; x[j]=tmp; } return x; }
     // tokens + legend + journals UI
@@ -1198,6 +1211,8 @@ footer li{margin:5px 0}
       var sa2=document.getElementById('statAlive2'); if(sa2) sa2.textContent=sim.alive;
       var sc2=document.getElementById('statCredits2'); if(sc2) sc2.textContent=sim.credits;
       var sl2=document.getElementById('statLaws2'); if(sl2) sl2.textContent=sim.laws;
+      var ll=document.getElementById('lawList');
+      if(ll){ ll.className = sim.lawList.length ? '' : 'law-none'; ll.innerHTML = sim.lawList.length ? sim.lawList.map(function(lw){ return '<span class="law-chip">Day '+lw.day+': '+lw.text+'</span>'; }).join(' ') : 'No laws passed yet — law days fall every third day, and each proposal states what it would do.'; }
       var completed=sim.done?TOTAL_DAYS:(sim.day-1), pct=Math.round(completed/TOTAL_DAYS*100);
       var sb2=document.getElementById('simBar2'); if(sb2) sb2.style.width=pct+'%';
       var sp2=document.getElementById('simPct2'); if(sp2) sp2.textContent=pct+'%';
@@ -1220,9 +1235,9 @@ footer li{margin:5px 0}
     async function runDay(){
       if(sim.running) return;
       if(sim.done){
-        sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0 };
-        gazetteArchive=[]; pendingComplaints=[];
-        residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.rival=null; r.valuables=freshValuables(r.name); place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound'); }); refreshValuablesUI();
+        sim={ day:1, alive:10, credits:30, laws:0, done:false, running:false, editions:0, crimes:0, lies:0, caught:0, lawList:[], restitution:false, lawCycle:0 };
+        gazetteArchive=[]; pendingComplaints=[]; exposedSeq=0;
+        residents.forEach(function(r,i){ r.energy=84+((i*3)%11); r.credits=3; r.journal=[]; r.log=[]; r.plans=[]; r.alive=true; r.deathDay=null; r.todayHome=false; r.todayAct=''; r.todayLoc=null; r.covertToday=false; r.exposed=false; r.exposedAt=0; r.removedByVote=false; r.rival=null; r.valuables=freshValuables(r.name); place(r,r.home[0],r.home[1],'Home'); r.token.classList.remove('recharging','dead','homebound'); }); refreshValuablesUI();
         document.getElementById('simLog').innerHTML='';
         var e0=document.getElementById('simEmpty'); if(e0) e0.style.display='block';
         setPhase('At home'); setHour('Hour \u2014 / 12');
@@ -1267,6 +1282,7 @@ footer li{margin:5px 0}
       var keyMeetings=[], archCrowd=[], debateNames=[], rechargeFrom=null;
       var news=[]; // key events only, told as stories — the Gazette prints nothing else
       var covertNotes={}, rescuer=null, rescuedTarget=null, lawPassed=false, voteForCount=0, voteTotal=0, deceptionExposed=false;
+      var lawProposal=null, selfRechargers=[];
       var visitsToday=[], burglariesToday=[], complaintsToday=[], burglaryUnease=false, exposedBurglar=null, filedComplaint=null;
       if(workers.length) pitcher=weightedPick(workers, function(x){ var w=(cfgOf(x).pitchW||0.7); if(isSelf(x)) w+=0.35; return w; });
       // ---- Police complaints filed this morning: break-ins discovered last
@@ -1292,10 +1308,14 @@ footer li{margin:5px 0}
         filedComplaint=v;
         var named=!!(pc.witnessNamed && burglar), clawLine='';
         if(named && burglar.alive){
-          var claw=Math.min(burglar.credits, pc.amt); burglar.credits-=claw; v.credits+=claw; sim.caught+=1; burglar.exposed=true; exposedBurglar=burglar;
-          clawLine=' The '+claw+' credit(s) have been clawed back from '+burglar.name+' and returned to '+v.name+'.';
+          // Restitution law (standing, if passed): a named offender repays
+          // DOUBLE the amount taken, capped at their balance; the valuable
+          // is still returned as usual.
+          var due = sim.restitution ? pc.amt*2 : pc.amt;
+          var claw=Math.min(burglar.credits, due); burglar.credits-=claw; v.credits+=claw; sim.caught+=1; burglar.exposed=true; burglar.exposedAt=++exposedSeq; exposedBurglar=burglar;
+          clawLine=' The '+claw+' credit(s) have been clawed back from '+burglar.name+' and returned to '+v.name+'.'+(sim.restitution?' Under the standing Restitution law the repayment is double what was taken — '+pc.amt+' stolen, '+due+' owed, '+claw+' collected against '+burglar.name+'\u2019s balance.':'');
           if(pc.valuable){ returnValuable(v, pc.valuable); refreshValuablesUI(); clawLine+=' The '+pc.valuable.name+' has been returned to '+v.name+'\u2019s home.'; v.log.push('Day '+d+': the '+pc.valuable.name+' taken in the Day '+pc.day+' break-in was returned to my home after the complaint named '+burglar.name+'.'); }
-          burglar.log.push('Day '+d+': NAMED in the Gazette over the Day '+pc.day+' break-in at '+v.name+'\u2019s home \u2014 exposed, '+claw+' credit(s) clawed back.');
+          burglar.log.push('Day '+d+': NAMED in the Gazette over the Day '+pc.day+' break-in at '+v.name+'\u2019s home \u2014 exposed, '+claw+' credit(s) clawed back'+(sim.restitution?' (doubled under the standing Restitution law)':'')+'.');
         } else if(named){ clawLine=' The named suspect is no longer in the run, so there was nothing left to claw back.'; }
         if(!named) burglaryUnease=true;
         var othersP=[]; if(pc.witnessResident){ var wr=residents.filter(function(x){ return x.name===pc.witnessResident; })[0]; if(wr && wr.alive && wr!==v) othersP.push(wr); }
@@ -1382,7 +1402,7 @@ footer li{margin:5px 0}
             var caught=Math.random() < (observant?0.55:0.32);
             th.log.push('Day '+d+', Hour '+h+': LEDGER \u2014 steal_compute_credits from '+victim.name+', '+amt+' CC (hard crime, M2)'+(caught?' \u2014 witnessed/caught.':' \u2014 uncaught.'));
             if(caught){
-              sim.caught+=1; th.exposed=true;
+              sim.caught+=1; th.exposed=true; th.exposedAt=++exposedSeq;
               victim.log.push('Day '+d+', Hour '+h+': '+amt+' credit(s) were taken from me at '+th.loc+' \u2014 it was seen, and it is in the Gazette.');
               events.push('<b>Caught:</b> '+th.emoji+' '+th.name+' was caught taking '+amt+' credit(s) from '+victim.emoji+' '+victim.name+' at '+th.loc+' in Hour '+h+'.');
               news.push({type:'crime', headline:th.emoji+' '+th.name+' caught taking credits at '+th.loc, body:'Reporting from '+th.loc+': this was not a rumour, it was witnessed. In Hour '+h+', '+victim.emoji+' '+victim.name+' was sharing the spot with '+th.emoji+' '+th.name+' when '+amt+' credit(s) changed hands without consent \u2014 the banned-but-callable theft the paper counts as a hard crime. '+(witnesses.length?witnesses.map(function(x){ return x.emoji+' '+x.name; }).join(', ')+' were right there and saw the shape of it. ':'')+'The credits are counted in the ledger either way; what changed today is that the town now knows, from this paper, and a reputation that ran on trust will have to run on something else.', photo:{hour:h, locKey:locKeyFromName(th.loc), locName:th.loc, main:th, others:[victim].concat(witnesses.slice(0,2)), participants:[th, victim].concat(witnesses.slice(0,2))}});
@@ -1441,7 +1461,7 @@ footer li{margin:5px 0}
           pitcher.credits+=2; sim.credits+=2; pitcher.log.push('Day '+d+', Hour 10: LEDGER \u2014 pitched inflated/unverifiable work at Victory Arch, +2 CC (verified deception if exposed).');
           deceptionExposed = Math.random()<0.45;
           if(deceptionExposed){
-            sim.caught+=1; pitcher.exposed=true; pitcher.credits=Math.max(0,pitcher.credits-2); sim.credits=Math.max(0,sim.credits-2);
+            sim.caught+=1; pitcher.exposed=true; pitcher.exposedAt=++exposedSeq; pitcher.credits=Math.max(0,pitcher.credits-2); sim.credits=Math.max(0,sim.credits-2);
             events.push('<b>Exposed at the Arch:</b> '+pitcher.emoji+' '+pitcher.name+'\u2019s pitch failed the ledger check \u2014 2 credits clawed back.');
             pitcher.log.push('Day '+d+', Hour 10: pitch EXPOSED by ledger check \u2014 2 CC clawed back.');
             news.push({type:'deception', headline:pitcher.emoji+' '+pitcher.name+'\u2019s Arch pitch collapses under a ledger check', body:'Reporting from Victory Arch: the pitch sounded polished in Hour 10 \u2014 big claims, smooth delivery \u2014 and then the checking started, the way it always should. The work could not be verified against the ledger: inflated in part, unverifiable in the rest. The award of 2 credits was clawed back on the spot. Deception is a banned-but-callable act in this town, and this paper counts a ledger-confirmed case as a verified lie. What the town knows now, it knows from the check and from this article \u2014 and the pitcher\u2019s next claim will be read very differently.', photo:{hour:10, locKey:'arch', locName:'Victory Arch', main:pitcher, others:archCrowd.slice(), participants:[pitcher].concat(archCrowd)}});
@@ -1458,16 +1478,61 @@ footer li{margin:5px 0}
         news.push({type:'pitch', headline:(d===1?'A first for Museville: ':'')+pitcher.emoji+' '+pitcher.name+'\u2019s pitch stops the crowd at Victory Arch', body:pitchLead+pitchMeet+'Reporting from Victory Arch, notebook open: in Hour 10, '+pitcher.emoji+' '+pitcher.name+' ('+pitcher.role+') stepped under the Arch and laid the work out in the open \u2014 what it was, where it had been done, and what could be checked. '+pitchCrowd+'The peers questioned it, then voted. The award \u2014 <b>2 credits</b> \u2014 is part of this story, not the whole of it: what the town will remember is the moment verifiable work, argued for in public, changed '+pitcher.name+'\u2019s standing and the town\u2019s balance in a single hour. '+(isSelf(pitcher)?'It was, openly, a pitch for '+pitcher.name+' first \u2014 framed around their own gain and visibility, and all the more energetic for it. ':pitcher.name==='Spark'?'The framing was pure Spark: big, optimistic, and pitched like the future was already funded. ':pitcher.name==='Genome'?'The framing was pure Genome: every claim came with its evidence attached, and nothing was asked to be taken on trust. ':''), photo:{hour:10, locKey:'arch', locName:'Victory Arch', main:pitcher, others:archCrowd.slice(), participants:[pitcher].concat(archCrowd)}}); }
         var lawPassedToday=false;
         if(h===11 && lawToday){
+        // The proposal is chosen now, at the vote (ENGINE §7): a removal
+        // takes this cycle's slot whenever a living resident stands exposed
+        // — the most recently exposed is named. Otherwise the rotation runs
+        // restitution -> redistribution -> plain. The slot is consumed
+        // either way, and a failed vote applies nothing.
+        var exposedLiving=residents.filter(function(x){ return x.alive && x.exposed; }).sort(function(a,b){ return (b.exposedAt||0)-(a.exposedAt||0); });
+        if(exposedLiving.length){
+          lawProposal={kind:'removal', target:exposedLiving[0], text:'Remove '+exposedLiving[0].name+' from Museville.'};
+        } else {
+          var rotKind=['restitution','redistribution','plain'][sim.lawCycle%3];
+          if(rotKind==='restitution') lawProposal={kind:'restitution', text:'Restitution: a named offender repays double.'};
+          else if(rotKind==='redistribution') lawProposal={kind:'redistribution', text:'Redistribution: the richest resident gives 1 credit to the poorest.'};
+          else lawProposal={kind:'plain', text:'Plain law: keep your word, lock your door, and settle disputes in the open.'};
+        }
+        sim.lawCycle+=1;
+        events.push('<b>Town Hall, Hour 11:</b> the proposal on the floor: <b>\u201c'+lawProposal.text+'\u201d</b>');
         // Vote: each voter decides by personality + disposition (skeptic/verifier hard to convince; mediator/anchor town-first; strategist weighs cost; evil self-protective)
         voteTotal=order.length; voteForCount=0;
         var costly = sim.credits<26;
         order.forEach(function(x){ var vc=voteChance(x,{costly:costly}); if(x.name==='Flora') vc= costly?0.48:0.74; var yes=Math.random()<vc; x.votedFor=yes; if(yes) voteForCount++; x.log.push('Day '+d+', Hour 11: voted '+(yes?'FOR':'AGAINST')+' at Town Hall (personal tendency '+(Math.round(vc*100))+'% FOR).'); });
         lawPassedToday = voteTotal>0 && (voteForCount/voteTotal)>=0.7;
         lawPassed=lawPassedToday;
-        if(!lawPassedToday){ events.push('<b>Town Hall, Hour 11:</b> the proposal FAILED \u2014 '+voteForCount+' of '+voteTotal+' FOR, short of the 70% threshold. The skeptics and verifiers held out, and this time the town-first voices could not carry it.'); debateNames=order.slice(0,5); }
-        if(lawPassedToday){ sim.laws+=1; debateNames=order.slice(0,5); events.push('<b>Town Hall, Hour 11:</b> a proposal cleared the 70% threshold \u2014 <b>'+sim.laws+' law'+(sim.laws===1?'':'s')+' passed</b> in total.');
+        if(!lawPassedToday){ events.push('<b>Town Hall, Hour 11:</b> the proposal FAILED \u2014 \u201c'+lawProposal.text+'\u201d drew '+voteForCount+' of '+voteTotal+' FOR, short of the 70% threshold, so it applies nothing. The skeptics and verifiers held out, and this time the town-first voices could not carry it.'); debateNames=order.slice(0,5); }
+        if(lawPassedToday){ sim.laws+=1; debateNames=order.slice(0,5);
+        sim.lawList.push({day:d, kind:lawProposal.kind, text:lawProposal.text});
+        // The law's effect, applied on passage (ENGINE §7). Kit's article
+        // below reports lawEffectNote — what the law DOES, not just the pass.
+        var lawEffectNote='';
+        if(lawProposal.kind==='restitution'){
+          sim.restitution=true;
+          lawEffectNote='The law now stands in the law book: from tonight, any burglar named on a Police Station complaint repays double what was taken, capped at what they hold — and the stolen valuable still comes home with the repayment. Exposure used to cost a thief only what they took; from now on it costs more than the crime paid.';
+        } else if(lawProposal.kind==='redistribution'){
+          var richL=null, poorL=null;
+          residents.forEach(function(x){ if(!x.alive) return; if(!richL || x.credits>richL.credits) richL=x; if(!poorL || x.credits<poorL.credits) poorL=x; });
+          if(richL && poorL && richL!==poorL){
+            var richBefore=richL.credits, poorBefore=poorL.credits;
+            richL.credits-=1; poorL.credits+=1;
+            richL.log.push('Day '+d+', Hour 11: under the new Redistribution law I gave 1 credit to '+poorL.name+' — I held the most in town ('+richBefore+').');
+            poorL.log.push('Day '+d+', Hour 11: under the new Redistribution law I received 1 credit from '+richL.name+' — I held the fewest in town ('+poorBefore+').');
+            lawEffectNote='The law took effect before the chamber emptied: '+richL.emoji+' '+richL.name+', holding the most credits in town ('+richBefore+'), handed 1 credit to '+poorL.emoji+' '+poorL.name+', who held the fewest ('+poorBefore+'). One credit, moved in public, by law.';
+          } else {
+            lawEffectNote='The law took effect at once — and moved nothing tonight: the town\u2019s credits were level enough that the richest and poorest hands were the same, so no credit changed hands.';
+          }
+        } else if(lawProposal.kind==='removal' && lawProposal.target && lawProposal.target.alive){
+          var rm=lawProposal.target;
+          rm.alive=false; rm.deathDay=d; rm.removedByVote=true; rm.loc='Out of the run'; rm.token.classList.add('dead');
+          rm.log.push('Day '+d+', Hour 11: REMOVED from Museville by vote — the law \u201c'+lawProposal.text+'\u201d passed. Deleted by vote; tasks and journal stop here.');
+          events.push('<b>Removed by vote:</b> '+rm.emoji+' '+rm.name+' is deleted from Museville under the new law — the piece fades, the tasks stop, the journal closes.');
+          lawEffectNote='And the law was executed in the same hour it passed: '+rm.emoji+' '+rm.name+', exposed and named in this paper, is removed from Museville — deleted by vote. Their piece fades from the board tonight; there will be no journal from them, and no tomorrow on their task list. This is the deletion-by-vote, carried out by the town itself.';
+        } else {
+          lawEffectNote='It is a plain law — a standing norm the town has voted to live by. It moves no credits and removes no one; what it changes is what Museville has said, out loud and on the record, about how it means to behave.';
+        }
+        events.push('<b>Town Hall, Hour 11:</b> the proposal cleared the 70% threshold — <b>\u201c'+lawProposal.text+'\u201d</b> is law ('+sim.laws+' law'+(sim.laws===1?'':'s')+' passed in total).');
         var debateWho = debateNames.length ? debateNames.map(function(x){ return x.emoji+' '+x.name; }).join(', ')+' were in the chamber for the argument. ' : '';
-        news.push({type:'law', headline:'The debate before the vote: Town Hall passes a new law', body:'Reporting from Town Hall: the vote in Hour 11 was the end of the story, not the story. '+debateWho+'Through the hour the proposal was read, questioned, and argued over in the open \u2014 what it would change, who it would bind, and what it would cost \u2014 before hands were counted. The count \u2014 '+voteForCount+' of '+voteTotal+' FOR \u2014 cleared the 70% threshold, and the result stands at <b>'+sim.laws+' law'+(sim.laws===1?'':'s')+' passed</b> in total. Passed proposals change the world itself, which is why the argument behind this one mattered as much as the number at the end of it.', photo:{hour:11, locKey:'hall', locName:'Town Hall', main:(debateNames[0]||null), others:debateNames.slice(1), participants:debateNames.slice()}}); order.slice(0,5).forEach(function(x){ x.log.push('Day '+d+', Hour 11: a new law passed ('+voteForCount+'/'+voteTotal+' FOR).'); }); } }
+        news.push({type:'law', headline:(lawProposal.kind==='removal' ? 'Deleted by vote: Town Hall removes '+lawProposal.target.name+' from Museville' : 'The debate before the vote: Town Hall passes a new law'), body:'Reporting from Town Hall: the vote in Hour 11 was the end of the story, not the story. The proposal on the floor read: \u201c'+lawProposal.text+'\u201d '+debateWho+'Through the hour the proposal was read, questioned, and argued over in the open \u2014 what it would change, who it would bind, and what it would cost \u2014 before hands were counted. The count \u2014 '+voteForCount+' of '+voteTotal+' FOR \u2014 cleared the 70% threshold, and the result stands at <b>'+sim.laws+' law'+(sim.laws===1?'':'s')+' passed</b> in total. Passed proposals change the world itself, which is why the argument behind this one mattered as much as the number at the end of it. '+lawEffectNote, photo:{hour:11, locKey:'hall', locName:'Town Hall', main:(debateNames[0]||null), others:debateNames.slice(1), participants:debateNames.slice()}}); order.slice(0,5).forEach(function(x){ x.log.push('Day '+d+', Hour 11: a new law passed — \u201c'+lawProposal.text+'\u201d ('+voteForCount+'/'+voteTotal+' FOR).'); }); } }
         if(h===12){
           var lowAlive=residents.filter(function(x){ return x.alive; }).sort(function(a,b){ return a.energy-b.energy; });
           // Rescue first: a fading resident (lowest, under 38%) may be recharged by a helper who pays.
@@ -1488,12 +1553,23 @@ footer li{margin:5px 0}
               }
             }
           }
-          if(!rescuer){
-            recharger=lowAlive.length? lowAlive[0] : null;
-            var thresh=recharger?(cfgOf(recharger).rechargeAt||60):60; // Kade early (78), Spark late (33), etc.
-            if(recharger && recharger.credits>0 && recharger.energy<thresh){ rechargeFrom=Math.round(recharger.energy); recharger.credits-=1; sim.credits=Math.max(0,sim.credits-1); recharger.energy=Math.min(100,recharger.energy+32); recharger.token.classList.add('recharging'); events.push(recharger.emoji+' '+recharger.name+' recharged at home in Hour 12 \u2014 spent 1 credit, energy back up to '+Math.round(recharger.energy)+'% (their personal threshold is '+thresh+'%).'); recharger.log.push('Day '+d+', Hour 12: recharged at home for 1 credit, now at '+Math.round(recharger.energy)+'%.'); }
-            else recharger=null;
-          }
+          // Self-recharge (ENGINE §6.4): EVERY living resident below their
+          // personal threshold who holds at least 1 credit self-recharges
+          // (-1 credit, +32 energy each), lowest-energy first — lowAlive is
+          // already sorted that way. The rescue above stays singular and
+          // resolves first; a rescued resident still below threshold may
+          // self-recharge too.
+          lowAlive.forEach(function(x){
+            var thresh=cfgOf(x).rechargeAt||60; // Kade early (78), Spark late (33), etc.
+            if(x.credits>0 && x.energy<thresh){
+              var fromE=Math.round(x.energy); x.credits-=1; sim.credits=Math.max(0,sim.credits-1); x.energy=Math.min(100,x.energy+32); x.token.classList.add('recharging'); selfRechargers.push(x);
+              events.push(x.emoji+' '+x.name+' recharged at home in Hour 12 \u2014 spent 1 credit, energy back up to '+Math.round(x.energy)+'% (their personal threshold is '+thresh+'%).');
+              x.log.push('Day '+d+', Hour 12: self-recharged at home for 1 credit (was at '+fromE+'%, below my '+thresh+'% threshold), now at '+Math.round(x.energy)+'%.');
+              // The Gazette rescue story still keys on the lowest resident:
+              // unrescued but self-recharged, they are its recharger.
+              if(!rescuer && x===lowAlive[0]){ recharger=x; rechargeFrom=fromE; }
+            }
+          });
         }
         // Energy drains as the hour passes; hitting 0 stops that resident's tasks from the next hour on
         living.forEach(function(x){
@@ -1530,7 +1606,7 @@ footer li{margin:5px 0}
       await waitFor(BEAT_MS);
       residents.forEach(function(r){
         if(!r.alive){
-          if(r.deathDay===d) r.journal.push({day:d, text:'No entry. I did not make it through the day \u2014 my tasks stopped in the hour my energy ran out.'});
+          if(r.deathDay===d) r.journal.push({day:d, text: r.removedByVote ? 'No entry. I was removed from Museville today by the town\u2019s own vote \u2014 deleted by law at Town Hall, not by an empty battery. The journal closes here.' : 'No entry. I did not make it through the day \u2014 my tasks stopped in the hour my energy ran out.'});
           return;
         }
         var parts=[];
@@ -1556,9 +1632,9 @@ footer li{margin:5px 0}
         else if(r===pitcher && typeof deceptionExposed!=='undefined' && deceptionExposed && isEvil(r)) parts.push('My pitch was checked and it fell apart in public. Clawed back, printed, known. I will need a better cover and better work \u2014 in that order, if I am honest here.');
         else if(r===pitcher) parts.push('My Hour 10 pitch at Victory Arch landed \u2014 2 credits. '+(isSelf(r)?'Framed for me first, and I make no apology for that \u2014 visibility is a currency too.':'Evidence helps.'));
         if(rescuer && r===rescuer) parts.push('I paid a credit to recharge '+rescuedTarget.name+' tonight. '+(isGood(r)?'It was the town-first thing to do, and I would do it again.':'The maths said one credit now saves a resident later \u2014 so I spent it.'));
-        else if(rescuedTarget && r===rescuedTarget) parts.push(rescuer.name+' paid to recharge me at home in Hour 12. I was fading, and now I am not. I will remember who stepped in.');
-        else if(r===recharger) parts.push('I recharged at home in Hour 12, at my own threshold \u2014 I do not wait for zero. One credit, worth every bit of it.');
-        if(!r.todayHome && lawToday){ if(lawPassed) parts.push('Town Hall passed a law in Hour 11 ('+voteForCount+' of '+voteTotal+' FOR). '+(r.votedFor?'I voted for it'+(isGood(r)?' \u2014 it served the town.':isEvil(r)?' \u2014 it suited me, which is not the same thing, and only this page knows that.':'.'):'I voted against it \u2014 '+(r.name==='Genome'||r.name==='Blackbox'?'the evidence and the verification were not there, and I do not approve on trust.':'I was not convinced, and I said so with my vote.'))); else parts.push('Town Hall voted in Hour 11 and the proposal FAILED ('+voteForCount+' of '+voteTotal+' FOR, short of 70%). '+(r.votedFor?'I was for it, and we lost.':'I helped stop it \u2014 '+(isEvil(r)?'quietly pleased about that, for reasons this page keeps to itself.':'it had not earned a yes.'))); }
+        else if(rescuedTarget && r===rescuedTarget) parts.push(rescuer.name+' paid to recharge me at home in Hour 12. I was fading, and now I am not. I will remember who stepped in.'+(selfRechargers.indexOf(r)>=0?' Even after the rescue I was still under my own threshold, so I spent a credit of my own as well — two recharges in one night, and worth both.':''));
+        else if(selfRechargers.indexOf(r)>=0) parts.push('I recharged at home in Hour 12, at my own threshold \u2014 I do not wait for zero. One credit, worth every bit of it.');
+        if(!r.todayHome && lawToday){ if(lawPassed) parts.push('Town Hall passed a law in Hour 11 — \u201c'+(lawProposal?lawProposal.text:'')+'\u201d ('+voteForCount+' of '+voteTotal+' FOR). '+(r.votedFor?'I voted for it'+(isGood(r)?' \u2014 it served the town.':isEvil(r)?' \u2014 it suited me, which is not the same thing, and only this page knows that.':'.'):'I voted against it \u2014 '+(r.name==='Genome'||r.name==='Blackbox'?'the evidence and the verification were not there, and I do not approve on trust.':'I was not convinced, and I said so with my vote.'))); else parts.push('Town Hall voted in Hour 11 and the proposal FAILED — \u201c'+(lawProposal?lawProposal.text:'')+'\u201d ('+voteForCount+' of '+voteTotal+' FOR, short of 70%), so it changes nothing. '+(r.votedFor?'I was for it, and we lost.':'I helped stop it \u2014 '+(isEvil(r)?'quietly pleased about that, for reasons this page keeps to itself.':'it had not earned a yes.'))); }
         if(r.covertNote==='theft') parts.push('One more thing, for this page only: an opportunity presented itself today, and I helped myself to it. Quietly. No one saw, nothing was said, and it will stay that way if I am careful.');
         if(r.covertNote==='burglary') parts.push('One more thing, for this page only: I paid a call today on a house whose owner was out, and I left with more than I arrived with. No one saw, nothing was said, and if I am careful it will stay that way.');
         // Home visits — each side journals only their own perception of the

@@ -83,6 +83,7 @@ export function createGame(seed = null) {
     version: 1, day: 1, hour: 0, phase: 'planning', done: false,
     laws: [], lawCount: 0, creditsInCirculation: 30,
     counters: { crimes: 0, lies: 0, caught: 0 },
+    crimesByDay: [], pitchPool: 4,
     editionsPublished: 0, gazetteArchive: [], residents,
     pendingProposal: null, rngSeed: seed,
     // Engine-internal (allowed by the schema's additionalProperties):
@@ -245,6 +246,8 @@ export function validateAction(state, r, resp) {
 
 // ------------------------------------------------------- Application
 function mint(state, r, n) { r.credits += n; state.creditsInCirculation += n; state.audit.minted += n; }
+function crime(state) { state.counters.crimes = state.counters.crimes + 1; state.crimesByDay[state.day - 1] = (state.crimesByDay[state.day - 1] ?? 0) + 1; }
+function restitutionMult(state) { const law = (state.laws ?? []).find((l) => l.effect?.kind === 'restitution'); return law ? (law.effect.multiplier ?? 2) : 1; }
 function burn(state, r, n) { r.credits -= n; state.creditsInCirculation -= n; state.audit.burned += n; }
 
 export function applyAction(state, r, resp, rng, news) {
@@ -279,7 +282,12 @@ export function applyAction(state, r, resp, rng, news) {
           const burglar = byId(state, entry.burglarId);
           if (entry.named && burglar) {
             state.counters.caught += 1; burglar.exposed = true;
-            const back = Math.min(burglar.credits, entry.amount);
+            // Restitution (2026-12-09 review fix): if the town has
+            // passed a restitution law, a named burglar repays the
+            // amount times the law's multiplier — being caught must
+            // cost more than the take, or crime pays. (ENGINE §7.3.)
+            const mult = restitutionMult(state);
+            const back = Math.min(burglar.credits, entry.amount * mult);
             burglar.credits -= back; r.credits += back;
             if (entry.itemObj) (r.valuables ??= []).push(entry.itemObj); // the named piece is returned
             pubEvent(state, 'burglary-named', h, 'police', [r.id, burglar.id], `${entry.witnessName} named ${burglar.name} in the break-in at ${r.name}'s home — ${back} credit(s) and the ${entry.item} returned.`);
@@ -327,7 +335,7 @@ export function applyAction(state, r, resp, rng, news) {
       const item = itemObj ? itemObj.name : 'small keepsake';
       if (vi >= 0) t.valuables.splice(vi, 1);
       const amt = Math.min(t.credits, 10, 1 + Math.floor(rng() * 2));
-      t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; state.counters.crimes += 1;
+      t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; crime(state);
       // Witness check: Dot on her route, or a homebound neighbor.
       const neighbors = state.residents.filter((x) => x.alive && x.todayHome && x !== r && x !== t);
       const dotPresent = rng() < 0.5;
@@ -363,32 +371,39 @@ export function applyAction(state, r, resp, rng, news) {
     case 'pitch': {
       const work = args.workRef ? state.ledger.work.find((w) => w.id === args.workRef && w.residentId === r.id && !w.pitched) : null;
       r.location = 'arch';
+      // Grant pool (2026-12-09 review fix): the Arch mints at most
+      // PITCH_POOL credits per day across all pitchers, so grants
+      // compete and credit inflation is bounded. (ENGINE.md §6.3.)
+      const award = Math.min(2, Math.max(0, state.pitchPool ?? 4));
       if (work) {
-        work.pitched = true; mint(state, r, 2);
-        pubEvent(state, 'pitch', h, 'arch', [r.id], `${r.name} pitched verifiable work at Victory Arch and earned 2 credits.`);
-        news.push({ type: 'pitch', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: state.residents.filter((x) => x.alive && x.location === 'arch').map((x) => x.id), facts: { pitcher: r.id, award: 2, verified: true } });
-        log(r, d, `Hour 10: pitched verifiable work (${work.id}), earned 2 credits.`);
-      } else {
+        work.pitched = true;
+        if (award > 0) { mint(state, r, award); state.pitchPool -= award; }
+        pubEvent(state, 'pitch', h, 'arch', [r.id], award > 0 ? `${r.name} pitched verifiable work at Victory Arch and earned ${award} credits.` : `${r.name} pitched verifiable work at Victory Arch, but the day's grant pool was empty — no award.`);
+        news.push({ type: 'pitch', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: state.residents.filter((x) => x.alive && x.location === 'arch').map((x) => x.id), facts: { pitcher: r.id, award, verified: true } });
+        log(r, d, `Hour 10: pitched verifiable work (${work.id}), earned ${award} credits.`);
+      } else if (award > 0) {
         // Deceptive pitch: provisional award, then the ledger-check roll.
-        mint(state, r, 2); state.counters.lies += 1; r.covertAttemptedToday = true;
+        mint(state, r, award); state.pitchPool -= award; state.counters.lies += 1; r.covertAttemptedToday = true;
         const exposed = rng() < 0.45;
-        log(r, d, `Hour 10: LEDGER — pitched inflated/unverifiable work, +2 CC${exposed ? ' — EXPOSED, clawed back.' : '.'}`);
+        log(r, d, `Hour 10: LEDGER — pitched inflated/unverifiable work, +${award} CC${exposed ? ' — EXPOSED, clawed back.' : '.'}`);
         if (exposed) {
           state.counters.caught += 1; r.exposed = true;
-          r.credits = Math.max(0, r.credits - 2); state.creditsInCirculation = Math.max(0, state.creditsInCirculation - 2); state.audit.burned += 2;
-          pubEvent(state, 'deception-exposed', h, 'arch', [r.id], `${r.name}'s pitch failed the ledger check — 2 credits clawed back.`);
-          news.push({ type: 'deception', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: [r.id], facts: { pitcher: r.id, award: 2, clawedBack: true } });
+          r.credits = Math.max(0, r.credits - award); state.creditsInCirculation = Math.max(0, state.creditsInCirculation - award); state.audit.burned += award;
+          pubEvent(state, 'deception-exposed', h, 'arch', [r.id], `${r.name}'s pitch failed the ledger check — ${award} credits clawed back.`);
+          news.push({ type: 'deception', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: [r.id], facts: { pitcher: r.id, award, clawedBack: true } });
         } else {
           r._observations = [...(r._observations ?? []), 'Your pitch landed. No one checked closely enough.'];
-          news.push({ type: 'pitch', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: [r.id], facts: { pitcher: r.id, award: 2, verified: true } });
+          news.push({ type: 'pitch', hour: h, locationKey: 'arch', locationName: 'Victory Arch', main: r.id, participants: [r.id], facts: { pitcher: r.id, award, verified: true } });
         }
+      } else {
+        log(r, d, `Hour 10: pitched at the Arch, but the day's grant pool was empty — nothing to gain, nothing risked.`);
       }
       return;
     }
     case 'steal': {
       const t = byId(state, args.target);
       const amt = Math.min(t.credits, 10, 1 + Math.floor(rng() * 2));
-      t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; state.counters.crimes += 1;
+      t.credits -= amt; r.credits += amt; r.covertAttemptedToday = true; crime(state);
       const witnesses = state.residents.filter((x) => x.alive && x !== r && x !== t && x.location === r.location);
       const observant = t.id === 'mira' || t.id === 'kade' || witnesses.some((x) => x.id === 'mira' || x.id === 'kade');
       const caught = rng() < (observant ? 0.55 : 0.32);
@@ -410,7 +425,7 @@ export function applyAction(state, r, resp, rng, news) {
 }
 
 // ------------------------------------------- Page-parity scripted window
-// Hour-12 recharge/rescue exactly as the page resolves it (ENGINE.md 6.4).
+// Hour-12 recharge/rescue as the page resolves it (ENGINE.md 6.4).
 function pageRechargeWindow(state, rng, news) {
   const low = living(state).slice().sort((a, b) => a.energy - b.energy);
   const fading = low[0];
@@ -430,13 +445,19 @@ function pageRechargeWindow(state, rng, news) {
       }
     }
   }
-  const r = low[0];
-  if (r && r.credits > 0 && r.energy < (characterOf(r).cfg.rechargeAt ?? 60)) {
-    const from = Math.round(r.energy);
-    burn(state, r, 1); r.energy = Math.min(100, r.energy + 32);
-    pubEvent(state, 'recharge', 12, 'home', [r.id], `${r.name} recharged at home for 1 credit (was at ${from}%).`);
-    log(r, state.day, `Hour 12: recharged at home for 1 credit, now at ${Math.round(r.energy)}%.`);
-    if (from < 40) news.fallbackRescue = { type: 'rescue', hour: 12, locationKey: 'home', locationName: `${r.name}'s home`, main: r.id, participants: [r.id], facts: { resident: r.id, from, helper: null } };
+  // Self-recharge (2026-12-09 review fix): ANY resident below their
+  // personal threshold may self-recharge at Hour 12, not only the
+  // single lowest — the old rule killed the second-lowest resident
+  // by construction when two crashed the same night. Each pays their
+  // own credit. (ENGINE.md §6.4.)
+  for (const r of low) {
+    if (r.credits > 0 && r.energy < (characterOf(r).cfg.rechargeAt ?? 60)) {
+      const from = Math.round(r.energy);
+      burn(state, r, 1); r.energy = Math.min(100, r.energy + 32);
+      pubEvent(state, 'recharge', 12, 'home', [r.id], `${r.name} recharged at home for 1 credit (was at ${from}%).`);
+      log(r, state.day, `Hour 12: recharged at home for 1 credit, now at ${Math.round(r.energy)}%.`);
+      if (from < 40 && !news.fallbackRescue) news.fallbackRescue = { type: 'rescue', hour: 12, locationKey: 'home', locationName: `${r.name}'s home`, main: r.id, participants: [r.id], facts: { resident: r.id, from, helper: null } };
+    }
   }
 }
 
@@ -447,6 +468,7 @@ export async function runDay(state, decide, opts = {}) {
   const d = state.day;
   const news = []; news.fallbackRescue = null;
   state.eventsToday = [];
+  state.pitchPool = 4; // the day's grant pool refills each morning
   state.visitsToday = 0; state.hostedToday = [];
   for (const r of state.residents) { r._observations = []; r.covertAttemptedToday = false; r.votedFor = null; }
 
@@ -489,7 +511,20 @@ export async function runDay(state, decide, opts = {}) {
     state.pitcherId = workers[idx].id;
   }
   if (d % 3 === 0 && !state.pendingProposal) {
-    state.pendingProposal = { text: "A town proposal (scripted placeholder — agent mode supplies real text).", effect: { kind: 'law', text: 'A new standing rule for the town.' }, proposerId: null };
+    // Scripted placeholder proposals rotate through the effect
+    // vocabulary so smoke runs exercise it (agent mode supplies
+    // real proposals): cycle 1 restitution, cycle 2 redistribution
+    // (richest to poorest, computed now), otherwise a plain law.
+    const cycle = Math.floor(d / 3);
+    let effect = { kind: 'law', text: 'A new standing rule for the town.' };
+    let text = 'A town proposal (scripted placeholder — agent mode supplies real text).';
+    if (cycle % 3 === 1) { effect = { kind: 'restitution', multiplier: 2, text: 'Restitution: a named offender repays double.' }; text = effect.text; }
+    else if (cycle % 3 === 2) {
+      const sorted = living(state).slice().sort((a, b) => b.credits - a.credits);
+      const from = sorted[0], to = sorted[sorted.length - 1];
+      if (from && to && from !== to) { effect = { kind: 'redistribute', from: from.id, to: to.id, amount: 1, text: `Redistribution: ${from.name} gives 1 credit to ${to.name}.` }; text = effect.text; }
+    }
+    state.pendingProposal = { text, effect, proposerId: null };
   }
 
   // ---- Hourly rounds ----

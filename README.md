@@ -190,6 +190,9 @@ BACKEND.md    The real-agent back end, honestly layered: what this
               on, and what stays a black box.
 CREW.md       The building crews: non-resident staff roster, their
               knowledge rule, and Kit's interview mechanic.
+REVIEW.md     The 2026-12-09 game-theory review: what is well
+              designed, the six findings, and which fixes were
+              applied where.
 prompts/      Resident prompt template, one character sheet per
               resident, and the Kit Marlowe reporter prompt.
 schemas/      JSON Schemas: town state, turn packet, action response,

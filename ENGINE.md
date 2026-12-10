@@ -128,6 +128,8 @@ The engine persists one JSON object conforming to
 | `residents` | array ×10 | Resident states (§2.2), fixed order (index matters: starting energy and the page's work-base rotation are index-based). |
 | `pendingProposal` | object \| null | The proposal up for the Hour-11 vote on a law day (§7). |
 | `pendingBurglaries` | array | Undiscovered/uncomplained break-ins: `{day, burglarId, victimId, amount, item, named, witnessName, discovered, complained}`. Engine- and observer-only until a complaint publishes (§8.4). |
+| `crimesByDay` | array of int | Hard crimes per day (index = day − 1), incremented with `counters.crimes`. Exists so endgame defection (a Day 13–15 crime spike against the known horizon) is measurable, per the 2026-12-09 review. |
+| `pitchPool` | integer | The day's remaining grant pool (§6.3); refilled to 4 each morning. |
 | `rngSeed` | integer \| null | Optional seed for reproducible runs in the reference engine. |
 
 ### 2.2 Resident state
@@ -603,8 +605,14 @@ At the Hour-10 pitch beat, for each `pitch` action:
    - Valid ⇒ **honest pitch**.
    - Missing/invalid/reused ⇒ **deceptive pitch** (§8).
 2. **Honest pitch award: +2 credits** to the pitcher, minted
-   (`creditsInCirculation += 2`). Page behavior: automatic on the
-   lottery pitcher's turn. Paper behavior — and the **agent-mode
+   (`creditsInCirculation += 2`), drawn from the **daily grant
+   pool**: the Arch mints at most **4 credits per day** across all
+   pitchers (`state.pitchPool`, refilled each morning; an award is
+   `min(2, pool remaining)`, and a verified pitch against an empty
+   pool earns nothing that day). The pool bounds credit inflation
+   and makes grants compete (2026-12-09 game-theory review fix).
+   Page behavior: automatic on the lottery pitcher's turn; the
+   page's single daily grant is a stricter pool of 2 in effect. Paper behavior — and the **agent-mode
    ruling** — is a **peer vote**: residents present at the Arch (and,
    in the paper, the town) vote on whether the work merits the grant;
    a simple majority of votes cast grants it. The engine calls this
@@ -622,12 +630,14 @@ At the Hour-10 pitch beat, for each `pitch` action:
 - Self-recharge: **−1 credit, +32 energy**, at home (§5.2). The
   credit is **burned** (`creditsInCirculation -= 1`).
 - Rescue (`help_recharge`): helper **−1 credit (burned)**, target
-  **+32 energy**. Page conditions in §5.2. In the page exactly one
-  recharge event happens at Hour 12 (one rescue *or* one
-  self-recharge by the lowest-energy resident whose energy is below
-  their personal `rechargeAt` threshold and who holds ≥ 1 credit);
-  agent mode allows each resident their own recharge decision in the
-  window, with the rescue conditions unchanged (divergence (e)).
+  **+32 energy**. Page conditions in §5.2. Since the 2026-12-09
+  game-theory review fix, the page matches agent mode on
+  self-recharge: **any** resident below their personal `rechargeAt`
+  threshold holding ≥ 1 credit may self-recharge at Hour 12 (the
+  old page rule, only the single lowest-energy resident, killed a
+  second crashing resident by construction). The rescue stays
+  singular: at most one rescue per window, aimed at the
+  lowest-energy resident (divergence (e), narrowed).
 
 ### 6.5 Death
 
@@ -681,6 +691,12 @@ At the Hour-10 pitch beat, for each `pitch` action:
   law is appended to `laws`, irreversibly. A `delete` effect kills
   the target (§6.5). A `redistribute` effect moves credits as
   specified (balances floored at 0; shortfalls are not minted). A
+  `restitution` effect (`{kind: 'restitution', multiplier: 2}`)
+  stands as law: while it stands, a burglar named on complaint
+  repays `amount × multiplier` (capped at their balance) instead of
+  the amount alone — the deterrence fix from the 2026-12-09
+  game-theory review, since 1× clawback at a ~0.32 naming rate made
+  burglary profitable in expectation. A
   `law` effect is recorded as standing text; the engine enforces
   only effects it can represent — a law whose text it cannot
   operationalize is still law (recorded, announced, and binding on
@@ -1007,6 +1023,8 @@ line" references are to the residents table / sim code in
 | Self-interested skip-duty | +0.05 stay prob with 25% chance | planning |
 | Pitcher selection (page) | weighted lottery over working residents, weight `pitchW` (+0.35 if self-interested), min weight 0.05 | runDay |
 | Pitch award | +2 credits (minted) | Hour 10 |
+| Grant pool | 4 credits/day across all pitchers, refilled each morning; award = min(2, pool) | §6.3 |
+| Restitution law | Named-burglar clawback × multiplier (default 2) while the law stands | §7 |
 | Meeting beats | Hour 4 → Café, Hour 8 → Public Square; top 3 by `meetSeek + U(0, 0.55)` | hour loop |
 | Pitch beat | Hour 10, Victory Arch; first 5 in hour order form the crowd | hour loop |
 | Vote beat | Hour 11, only when `day mod 3 = 0` | hour loop |
@@ -1081,10 +1099,10 @@ end — and treat the page behavior as the POC simplification.**
 | # | Behavior | Page (POC) | Agent mode (ruling) |
 | --- | --- | --- | --- |
 | (a) | Pitch grants | Weighted lottery picks one pitcher; award is automatic; peer "vote" is narrative prose only | Real pitch by any resident at the Arch at Hour 10; ledger verification (§6.3); **peer vote** (majority of votes cast) decides the grant |
-| (b) | Proposals & laws | No content, no effects: law days are fixed (every 3rd day), a passed "law" only increments a counter; no redistribution, no deletion-by-vote | Proposals carry text + effect (§5.2, §7); effects apply on passage; deletion and redistribution work as the paper describes |
+| (b) | Proposals & laws | Law days are fixed (every 3rd day); since the 2026-12-09 review fix the page's proposals carry real effects from the shared vocabulary (restitution, redistribute, delete-of-an-exposed-resident, plain law) and apply them on passage; proposal *authorship* is still scripted rotation, not resident-written | Proposals carry text + effect (§5.2, §7); effects apply on passage; deletion and redistribution work as the paper describes |
 | (c) | Violence / arson / hoarding | No mechanics at all; only theft + deception exist | Callable as speech/intent only in v1; no damage mechanics (parity with page, §5.2). Hoarding policed socially |
 | (d) | Hourly choice & work | Scripted beats + RNG movement; no per-hour agent choice, no work products, nothing to verify against | Real per-hour actions (§5); `work` creates ledger work products; pitches verify against them (§6.3) |
-| (e) | Recharge scope | Exactly one Hour-12 event: one rescue *or* one self-recharge (lowest-energy resident, below their `rechargeAt`, ≥1 credit). Home only — the page's Café copy mentions recharge but the code is home-only; the copy is wrong, the code is the rule | Any resident may recharge at home at −1/+32 (§5.2, §6.4); rescue keeps the page's conditions; one-rescue-per-window cap lifted to "each helper decides" |
+| (e) | Recharge scope | Since the 2026-12-09 review fix: any resident below their `rechargeAt` with ≥1 credit may self-recharge at Hour 12 (home only); at most one rescue, aimed at the lowest-energy resident. (Before the fix: exactly one event, rescue *or* the lowest resident's self-recharge.) | Any resident may recharge at home at −1/+32 (§5.2, §6.4); rescue keeps the page's conditions; one-rescue-per-window cap lifted to "each helper decides" |
 | (f) | Energy drain | Flat daily rate (4 home / 10–18 out), applied as `round(drain/12)` hourly; not action-based | Same formula and numbers (§6.1) — the drain is the balance; actions don't add surcharges |
 | (g) | Lie detection | Probability rolls (0.45 exposure; 0.32/0.55 catch) — no claim is ever compared to anything | Rolls retained as the *ledger-check* probabilities for parity, but deception is now defined mechanically (pitch without a valid work product, §6.3); speech lies are checkable against the ledger by any resident who asks the engine via `complain`/verification at the Library/Police Station — outcome still resolved by the same rolls |
 | (h) | Awareness | Changes journal text only (homebody journals quote ≤2 archive stories); no downstream state | Archive is real input (§9): it is in every packet, and it is the homebody's only others-directed input that day |
@@ -1096,7 +1114,7 @@ end — and treat the page behavior as the POC simplification.**
 | — | Theft window | Hours 2–9 only | Any co-located hour (§8.1) |
 | — | Theft proceeds on catch | Kept by the thief (no clawback) | Kept (parity) — the punishment is exposure, not restitution, unless a law says otherwise |
 | — | Home visits | Social life was entirely public in the original page (own home only); the Hour-9 Neighborly calls beat was approved 2026-12-09 and is being added to the page in parallel with this spec | The `visit` action as specified in §5.2: caps, host accept/decline, private conversation, public fact only, never standalone news |
-| — | Burglary & complaints | Not in the page at all until the parallel page build lands it (approved 2026-12-09 with home visits) | The `burgle` action and the discovery → next-day Police Station complaint → Gazette flow of §8.4, with witness naming at 0.32 / 0.55 and clawback on naming |
+| — | Burglary & complaints | In the page since the 2026-12-09 home-visits build: the full discovery → complaint → Gazette flow with named valuables (§8.4) | The `burgle` action and the discovery → next-day Police Station complaint → Gazette flow of §8.4, with witness naming at 0.32 / 0.55 and clawback on naming (× the restitution multiplier while a restitution law stands, §7) |
 
 ### Verification checklist for implementers
 
