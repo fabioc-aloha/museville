@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10: Title fixed; publishing to museville.correax.com begun
+
+- The page `<title>` now reads "Museville" (it still carried the
+  research page's name, "Emergence World — Rules and Outcomes").
+  No og:title/twitter:title tags exist to mirror. Fabio picked
+  publishing at **museville.correax.com** (Azure Static Web Apps,
+  the family pattern). Resource group `rg-museville` created;
+  the SWA creation then hit the subscription's Free-SKU quota
+  (12 Free SWAs already), so the hosting step waits on Fabio's
+  call: free a slot, use Standard SKU, or fall back to a path on
+  an existing SWA. `index.html` re-snapshotted.
+
 ## 2026-12-10: Delivered orders leave the orders panel
 
 - Fabio's direction: the observer-only Amazon orders panel now
