@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-10: The painting becomes the board
+
+- Fabio judged the vector diorama "better, but nothing like your
+  proposed diorama," so the board is now the **generated diorama
+  painting itself** (raster): composed to the game's real layout
+  (bay/pier west, Library, Arch, Town Hall, TechHub across the
+  top, Police Station mid-left, fountain Square with billboard at
+  center, Café and Shops east, Gathering Venue pavilion, exactly
+  ten cottages in two rows of five). Location anchors were
+  recalibrated to the painted buildings; labels are name-only
+  chips overlaid on the painting; the working billboard text sits
+  on the painted billboard's blank face with a slight perspective
+  tilt, same content rules as before. The prior vector version is
+  preserved at commit `ad44ea85` for revert.
+- The header title is now a **single line**, "Museville: The
+  Eleventh Hour" (Fabio's direction — the subtitle moved up onto
+  the name line).
+- The painting ships as an artifact asset and is inlined by the
+  export, so `dumb/index.html` stays one self-contained file
+  (now ~1.36 MB). Engine, seeds, and saves unchanged (one restore
+  tweak re-seats homebound residents from older saves onto the
+  painted cottages). Verified in the rendered page over three
+  probe days: seating, a pitch at the Arch, billboard
+  welcome → headline → law-day proposal → removal outcome
+  (Lovely, 8 of 10), zero console errors.
+
 ## 2026-12-10: Diorama board, working billboard, new title
 
 - Fabio reversed the flat-board visual direction (settled
