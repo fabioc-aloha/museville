@@ -1,16 +1,29 @@
 # Changelog
 
-## 2026-12-10: Title fixed; publishing to museville.correax.com begun
+## 2026-12-10: Published at correax.com/museville; subdomain pending quota
 
 - The page `<title>` now reads "Museville" (it still carried the
   research page's name, "Emergence World — Rules and Outcomes").
-  No og:title/twitter:title tags exist to mirror. Fabio picked
-  publishing at **museville.correax.com** (Azure Static Web Apps,
-  the family pattern). Resource group `rg-museville` created;
-  the SWA creation then hit the subscription's Free-SKU quota
-  (12 Free SWAs already), so the hosting step waits on Fabio's
-  call: free a slot, use Standard SKU, or fall back to a path on
-  an existing SWA. `index.html` re-snapshotted.
+  No og:title/twitter:title tags exist to mirror. Fabio first
+  picked **museville.correax.com** (Azure Static Web Apps, the
+  family pattern); resource group `rg-museville` was created, but
+  SWA creation hit the subscription's Free-SKU quota. He then
+  chose the path deploy, and at his direction `swa-brigade-legacy`
+  was deleted to free a slot — the Free count dropped to 11 and
+  creation still refuses, so the effective cap sits below the
+  current count (or the deletion has not released yet). The
+  subdomain stays pending; no other app was touched.
+- **Live now: https://correax.com/museville** — the exported page
+  was added to the correax-web repo at
+  `sites/contact/public/museville/index.html` (the /family
+  pattern, commit f0637c45), the contact production workflow
+  (manual dispatch) deployed successfully, and the URL verified
+  serving the exact 263,234-byte page, title "Museville".
+- Side effect, at Fabio's direction: deleting `swa-brigade-legacy`
+  ended the brigade.correax.com 301 redirect to
+  thesmartbrigade.com; its DNS CNAME in the correax.com zone now
+  points at a deleted host (cleanup offered, not yet done).
+  `index.html` re-snapshotted.
 
 ## 2026-12-10: Delivered orders leave the orders panel
 
