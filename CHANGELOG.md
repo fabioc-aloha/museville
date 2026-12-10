@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10: Piece legend line removed
+
+- Fabio's direction: the standalone "Piece legend:" text line under
+  the Live town map is removed from the page. Resident cards, board
+  tokens, and their ring-state styling are unchanged; no mechanics
+  touched. `index.html` re-snapshotted from the live build (which
+  also carries the game-theory build below).
+
 ## 2026-12-09: Game-theory review fixes applied
 
 - Fabio asked for a game-theory / best-practices review on a voice
