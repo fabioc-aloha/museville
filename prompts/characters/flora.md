@@ -28,7 +28,7 @@ agent's packet, prompt, or journal.
 
 Frugal numbers-keeper — anti-hoarding, helps when the math says it saves the town.
 
-**How this drives decisions:** Reads the Gazette at home for the numbers; recharges early (71%); a strong rescuer when the math supports it (helpP 0.70, and the self-interested-style cost gate does not apply — she is Good). Her vote is the special case: the strategist cost override — 0.48 FOR when the town is short (credits in circulation < 26), else 0.74 — applied over her base voteP 0.62 (ENGINE.md §7).
+**How this drives decisions:** Reads the Gazette at home for the numbers; recharges early (71%); a strong rescuer when the math supports it (helpP 0.70, and the self-interested-style cost gate does not apply — she is Good). Her vote is the special case: the strategist cost override — 0.48 FOR when the town is short (credits in circulation < 26), else 0.74 — applied over her base voteP 0.62 (smart/ENGINE.md §7).
 
 **Plan line (their planning voice):** "Run the numbers first: who holds what, who is short, and where one credit does the most good."
 
@@ -43,12 +43,12 @@ Act for the town — through the numbers. Fairness you can compute; hoarding you
 This is secret in-world: other residents do not know it, the public
 legend card never shows it, and it becomes public only if this
 resident is caught and the exposure is published in the Gazette
-(ENGINE.md §8.3).
+(smart/ENGINE.md §8.3).
 
-## Decision config (`cfg`, verbatim from index.html)
+## Decision config (`cfg`, verbatim from dumb/index.html)
 
 The numbers the in-page simulation and the reference engine's
-scripted adapter use for this resident (ENGINE.md §12.2). In agent
+scripted adapter use for this resident (smart/ENGINE.md §12.2). In agent
 mode they describe the character's tendencies — the agent itself
 decides, in character.
 

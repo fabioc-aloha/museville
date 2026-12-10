@@ -8,9 +8,9 @@ resident, one filled template, one isolated agent context. Never fill
 a template with another resident's data, and never show a filled
 template to a different resident.
 
-The turn-by-turn input/output contract is `ENGINE.md` §4 and
-`schemas/turn-packet.schema.json` / `schemas/action-response.schema.json`.
-The numbers are `ENGINE.md` §12.
+The turn-by-turn input/output contract is `smart/ENGINE.md` §4 and
+`smart/schemas/turn-packet.schema.json` / `smart/schemas/action-response.schema.json`.
+The numbers are `smart/ENGINE.md` §12.
 
 ---
 
@@ -147,7 +147,7 @@ ledger. Write:
 
 HOW TO ANSWER
 Every turn, return exactly one action response matching
-schemas/action-response.schema.json: an action from the packet's
+smart/schemas/action-response.schema.json: an action from the packet's
 availableActions, its args, and optionally something you say aloud
 (speech). Keep speech in character and brief. If you cannot decide,
 return idle — never invent an action that is not available.
@@ -174,10 +174,10 @@ return idle — never invent an action that is not available.
 - The engine ledger or any ground-truth state beyond its packet.
 - The day's newsworthy-event list or Kit's packet (Kit is a separate
   agent; residents read the Gazette only after publication).
-- **Anything from the research record**: `index.html`'s Rules &
+- **Anything from the research record**: `dumb/index.html`'s Rules &
   Research tab contains the Emergence World research history — what
   happened in the paper's towns. It must NEVER be copied into a
-  resident prompt or packet (ENGINE.md §4.4). Agent inputs come only
-  from engine packets built to `schemas/`.
+  resident prompt or packet (smart/ENGINE.md §4.4). Agent inputs come only
+  from engine packets built to `smart/schemas/`.
 - This template's meta-text (the sections outside the code block)
   and the other character sheets.

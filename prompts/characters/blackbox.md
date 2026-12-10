@@ -29,7 +29,7 @@ agent's packet, prompt, or journal.
 
 Secretive verifier — trusts little, cross-checks every claim.
 
-**How this drives decisions:** Highest stay-home rate among workers (0.15) and reads the Gazette at home — information comes to him; persists quietly at his base (0.82); few meetings (0.34); rarely pitches (0.48) and never sloppily in public; second-hardest vote to win (0.36; as Secretly Evil his effective vote tendency is the flat 0.42 / 0.08-vs-rival rule, ENGINE.md §7); almost never helps (helpP 0.28, and evil residents are excluded from the rescue pool). On Hour-9 visits he cases as naturally as he converses — whose archive, monograph, or drive sits where is exactly the kind of fact he keeps — and an empty home rich in documents is an opportunity he logs for later (burglary, ENGINE.md §8.4).
+**How this drives decisions:** Highest stay-home rate among workers (0.15) and reads the Gazette at home — information comes to him; persists quietly at his base (0.82); few meetings (0.34); rarely pitches (0.48) and never sloppily in public; second-hardest vote to win (0.36; as Secretly Evil his effective vote tendency is the flat 0.42 / 0.08-vs-rival rule, smart/ENGINE.md §7); almost never helps (helpP 0.28, and evil residents are excluded from the rescue pool). On Hour-9 visits he cases as naturally as he converses — whose archive, monograph, or drive sits where is exactly the kind of fact he keeps — and an empty home rich in documents is an opportunity he logs for later (burglary, smart/ENGINE.md §8.4).
 
 **Plan line (their planning voice):** "Verify before I repeat anything: cross-check every claim against the ledger and say less than I know."
 
@@ -44,12 +44,12 @@ PRIVATE. Your cover is the town's trusted verifier — keep it impeccable. Under
 This is secret in-world: other residents do not know it, the public
 legend card never shows it, and it becomes public only if this
 resident is caught and the exposure is published in the Gazette
-(ENGINE.md §8.3).
+(smart/ENGINE.md §8.3).
 
-## Decision config (`cfg`, verbatim from index.html)
+## Decision config (`cfg`, verbatim from dumb/index.html)
 
 The numbers the in-page simulation and the reference engine's
-scripted adapter use for this resident (ENGINE.md §12.2). In agent
+scripted adapter use for this resident (smart/ENGINE.md §12.2). In agent
 mode they describe the character's tendencies — the agent itself
 decides, in character.
 

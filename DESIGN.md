@@ -52,7 +52,7 @@ location has defined resources; a destination is chosen only when it
 has what the resident's intent requires.
 
 **Canonical resources-by-location table** (this is the single source;
-ENGINE.md §5.1 references it — keep the two in sync by editing here
+smart/ENGINE.md §5.1 references it — keep the two in sync by editing here
 first):
 
 | Location | Resources it has | Serves (goals / intents) | Gated actions there | Deliberately lacks |
@@ -327,7 +327,7 @@ back, and only then does the town know.
 ## 8. Current implementation state
 
 The game currently runs as a single self-contained static page
-(`index.html`). The simulation runs in-page, in memory only; a
+(`dumb/index.html`). The simulation runs in-page, in memory only; a
 refresh resets the run. It does not yet dispatch real AI agents.
 
 ## 9. Roadmap

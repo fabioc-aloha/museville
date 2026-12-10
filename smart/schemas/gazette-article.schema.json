@@ -1,0 +1,161 @@
+{
+  "$id": "https://github.com/fabioc-aloha/museville/schemas/gazette-article.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One article in a day's Gazette edition, as returned by the Kit agent. See ENGINE.md section 10.3 and CREW.md (quotes).",
+  "properties": {
+    "body": {
+      "description": "The key event told as a story, outcome woven in. Never a bare result notice.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "byline": {
+      "const": "Kit Marlowe",
+      "type": "string"
+    },
+    "caption": {
+      "description": "Names the hour, the place, and who is in the frame.",
+      "type": "string"
+    },
+    "day": {
+      "maximum": 15,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "headline": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "photo": {
+      "additionalProperties": false,
+      "description": "Photojournalism composition data: the event's actual location as backdrop, actual participants as pieces. Resident ids or null.",
+      "properties": {
+        "from": {
+          "description": "Rescue articles only: the energy the resident was pulled back from.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hour": {
+          "maximum": 12,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "locationKey": {
+          "enum": [
+            "home",
+            "arch",
+            "hall",
+            "library",
+            "police",
+            "techhub",
+            "square",
+            "cafe",
+            "shops",
+            "gathering",
+            "pier"
+          ],
+          "type": "string"
+        },
+        "locationName": {
+          "type": "string"
+        },
+        "main": {
+          "description": "Resident id of the protagonist, or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "others": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hour",
+        "locationKey",
+        "locationName",
+        "main",
+        "others",
+        "participants"
+      ],
+      "type": "object"
+    },
+    "quotes": {
+      "description": "Witness statements woven into or set under the story: building-crew members (location-matched per CREW.md) and, where the public record supports it, residents' own public words. Quotes corroborate the verified facts; they never introduce new facts.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Location key or display name where the speaker was on duty / present.",
+            "type": "string"
+          },
+          "role": {
+            "description": "Crew role (e.g. Barista) or resident role (e.g. Scientist).",
+            "type": "string"
+          },
+          "speaker": {
+            "description": "e.g. Rosa Delgado, or a resident's name.",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "speaker",
+          "role",
+          "location",
+          "text"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "statsLine": {
+      "description": "e.g. '9/10 alive · 31 credits in circulation · 2 laws passed', extended with caught/exposed figures only when public.",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "pitch",
+        "deception",
+        "crime",
+        "burglary",
+        "law",
+        "death",
+        "rescue",
+        "encounter",
+        "milestone",
+        "quiet"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "day",
+    "type",
+    "headline",
+    "byline",
+    "body",
+    "photo",
+    "caption",
+    "statsLine"
+  ],
+  "title": "Museville Gazette Article",
+  "type": "object"
+}

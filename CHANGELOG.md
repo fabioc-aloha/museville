@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-10: Repo reorganized around two versions — dumb and smart
+
+- Fabio's direction: the repo now names Museville's two versions
+  and gives each its own home. **dumb/** holds the current game —
+  the scripted, dice-driven in-page simulation (no LLM), the
+  public watchable demo live at correax.com/museville:
+  `index.html` moved there byte-identical, plus a new
+  dumb/README.md covering what it is, where it is published, how
+  the Space snapshot maintains it, and its known simplifications
+  vs the paper.
+- **smart/** holds the future game — the real-agent back end, the
+  research instrument: ENGINE.md, BACKEND.md, REVIEW.md, schemas/,
+  and the Node reference engine/ moved there, plus a new
+  smart/README.md (status: specified, not yet wired; the roadmap;
+  dumb/ as its behavioral reference).
+- Shared canon stays at the root: DESIGN.md, CREW.md, prompts/,
+  assets/. The top README was rewritten around the two versions,
+  AGENTS.md gained a routing section (page/Space work → dumb/;
+  agent back-end work → smart/; canon changes keep both versions
+  consistent), and every cross-reference to a moved file was
+  updated and asserted (70 replacements). Entries below keep the
+  paths that were true when they were written.
+
 ## 2026-12-10: Published at correax.com/museville; subdomain pending quota
 
 - The page `<title>` now reads "Museville" (it still carried the

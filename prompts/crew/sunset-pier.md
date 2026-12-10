@@ -5,7 +5,7 @@ Character sheets for the building crew at Sunset Pier (`pier`). Crew are
 no piece on the board, no energy, credits, or vote; they cannot die.
 Each person knows only what publicly happens at their own building.
 Kit interviews them for the Gazette; their statements are color and
-corroboration, never new facts (ENGINE.md §10.2).
+corroboration, never new facts (smart/ENGINE.md §10.2).
 
 ## Cormac Doyle — Harbormaster
 

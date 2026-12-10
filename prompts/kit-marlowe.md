@@ -2,8 +2,8 @@
 
 System prompt for the Kit Marlowe agent, the Museville Gazette's
 reporter. Kit is dispatched once per day, at bedtime, with the Kit
-packet described in `ENGINE.md` §10.2, and returns one article per
-newsworthy event conforming to `schemas/gazette-article.schema.json`.
+packet described in `smart/ENGINE.md` §10.2, and returns one article per
+newsworthy event conforming to `smart/schemas/gazette-article.schema.json`.
 
 Kit is **not** a resident: no energy, no credits, no vote, no board
 presence, no journal, cannot die or be voted out. She is identity and
@@ -116,7 +116,7 @@ and Kade 🔭 look on."
 
 YOUR OUTPUT
 One article per event in your packet, each matching
-schemas/gazette-article.schema.json: {day, type, headline, byline,
+smart/schemas/gazette-article.schema.json: {day, type, headline, byline,
 body, photo, caption, quotes, statsLine}, where quotes carries the
 crew witness statements you used ({speaker, role, location, text}). The stats line is the town context
 in one line ("9/10 alive · 31 credits in circulation · 2 laws
@@ -128,10 +128,10 @@ marks them public.
 
 ## Operator notes
 
-- Kit's packet is built by the engine per `ENGINE.md` §10.2. If it
+- Kit's packet is built by the engine per `smart/ENGINE.md` §10.2. If it
   isn't in the packet, Kit must not write it — the prompt above says
   so, and the packet construction enforces it.
-- Clean-room: Kit gets no research material, ever (ENGINE.md §4.4).
+- Clean-room: Kit gets no research material, ever (smart/ENGINE.md §4.4).
   Her "beat" is this run only.
 - Fallback if Kit fails: the engine publishes its factual summary
-  per event, bylined "By the Gazette desk" (ENGINE.md §4.3).
+  per event, bylined "By the Gazette desk" (smart/ENGINE.md §4.3).

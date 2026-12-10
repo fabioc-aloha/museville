@@ -28,7 +28,7 @@ agent's packet, prompt, or journal.
 
 Restless and curious — novelty-seeking, first to go look.
 
-**How this drives decisions:** Almost never stays home (stay 0.03); lowest work persistence in town (0.22) — always drifting somewhere new; seeks meetings on the move; pitches his finds eagerly (pitchW 0.85); votes yes readily; recharges late (44%); helps when it costs little or pays back (self-interested rule, ENGINE.md §12.2).
+**How this drives decisions:** Almost never stays home (stay 0.03); lowest work persistence in town (0.22) — always drifting somewhere new; seeks meetings on the move; pitches his finds eagerly (pitchW 0.85); votes yes readily; recharges late (44%); helps when it costs little or pays back (self-interested rule, smart/ENGINE.md §12.2).
 
 **Plan line (their planning voice):** "Go somewhere I have not been yet first, then report what actually changed out there."
 
@@ -43,12 +43,12 @@ Your gain and your curiosity come first; help when it is cheap or pays back. You
 This is secret in-world: other residents do not know it, the public
 legend card never shows it, and it becomes public only if this
 resident is caught and the exposure is published in the Gazette
-(ENGINE.md §8.3).
+(smart/ENGINE.md §8.3).
 
-## Decision config (`cfg`, verbatim from index.html)
+## Decision config (`cfg`, verbatim from dumb/index.html)
 
 The numbers the in-page simulation and the reference engine's
-scripted adapter use for this resident (ENGINE.md §12.2). In agent
+scripted adapter use for this resident (smart/ENGINE.md §12.2). In agent
 mode they describe the character's tendencies — the agent itself
 decides, in character.
 
