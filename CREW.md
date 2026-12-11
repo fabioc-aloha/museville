@@ -154,7 +154,7 @@ lines with names swapped in.
 | Gathering Venue | Pearl Sandoval | Host | (Sets the room so people stay longer than they meant to) |
 | Sunset Pier | Cormac Doyle | Harbormaster | (Watches the water and the weather in people) |
 | Sunset Pier | Bia Ramos | Fisherwoman | (Out before dawn, back with the day's first facts) |
-| The print shop / billboard | Hank Pruitt | Print Shop Keeper | Sunday sheet from Kit's posts |
+| The print shop / Town Hall notice board | Hank Pruitt | Print Shop Keeper | Sunday sheet from Kit's posts; posts the law notices |
 | Birch & Maple Row | Dot Kessler | Mail Carrier | Notices quiet houses |
 
 Personality notes in parentheses are texture for the operator/Kit

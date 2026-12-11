@@ -74,7 +74,7 @@ first):
 | Public Library | research tools, reference shelves, quiet desks, study rooms, public computers, a printer, the Gazette archive, the librarian | research, verification reading, catching up on the town | `research` (Scientist work product) | noise, meetings, sociability — it is a quiet room |
 | Police Station | complaint desk, incident log, an interview room, a holding room, the duty roster, the chief and officer | safety, complaints, threat reports | `complain` (including burglary complaints) | — |
 | Agent TechHub | compute, workbenches, tools, power and network, spare parts, whiteboards | building, repair, prototyping | — (Engineer work product) | — |
-| Public Square | open space, the billboard and notices, benches, a drinking fountain, lamp posts | gatherings, public reports, warnings, organizing | — (Hour-8 gathering beat) | desks, quiet, privacy |
+| Public Square | open space, benches, a drinking fountain, lamp posts | gatherings, public reports, warnings, organizing | — (Hour-8 gathering beat) | desks, quiet, privacy |
 | Bean & Brew Café | tables, wifi, drinks, the counter and menu, a restroom, outdoor seating | informal meetings, interviews, people-watching, light desk work | — (Hour-4 meeting beat) | the official record, research quiet |
 | Shops | goods, stock, a stockroom, the till, opening hours, the store ledger, trade | numbers, inventory, buying and trade | — (Resource Strategist work product) | — |
 | Gathering Venue | a bookable meeting room, the booking sheet, seating (chairs that stack), a kitchenette, a host | mediation, group meetings | — (Mediator work product) | — |
@@ -86,8 +86,8 @@ role's resources are, in the page and in agent mode alike:
 | Resident | Work base | Why |
 | --- | --- | --- |
 | Genome (Scientist) | Library | research tools and desks |
-| Horizon (Explorer) | Public Square | the billboard is his reporting point; the scouting itself is the movement |
-| Kade (Risk Researcher) | Public Square | town-watching and the warning billboard |
+| Horizon (Explorer) | Public Square | the Square itself is his reporting point; the scouting itself is the movement |
+| Kade (Risk Researcher) | Public Square | town-watching and the Town Hall notice board |
 | Mira (Behavior Analyst) | Café | tables where the people are |
 | Blackbox (Intelligence Specialist) | Town Hall | the official record and law book live there; fieldwork is wherever claims are made |
 | Spark (Innovation Leader) | TechHub | prototypes need benches and compute |

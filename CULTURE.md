@@ -184,7 +184,7 @@ it as X. The record shows Y." Residents staying home read her blog
 for town awareness, exactly as they once read the Gazette. Hank
 Pruitt, the old newspaperman, runs the little print shop: he
 prints a Sunday sheet from her week's posts and pins her latest
-headline at the billboard.
+the town's law notices at the notice board by the Town Hall door.
 
 **Kit has a board piece (Fabio's reversal, 2026-12-11).** The
 original design kept her off the board entirely; Fabio reversed

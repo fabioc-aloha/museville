@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-11: The billboard is gone; law notices move to Town Hall
+
+- **Fabio reversed his 2026-12-10 billboard pick**: the Square
+  billboard (overlay and painted sign alike) is removed from the
+  board; the painting was re-edited so the plaza edge is
+  cobblestone and flower beds again. Headlines need no new home:
+  Kit's Corner covers the news.
+- **The law function moved to a small notice board at the foot
+  of the Town Hall steps**: law days post the proposal until the
+  Hour 11 vote, then the result with its count; a passed removal
+  stays posted through the following day, then clears; otherwise
+  "No notices posted". The posting saves and restores with the
+  run, and an old save's billboard field migrates (only a removal
+  posting carries over). Verified across a full 15-day run: all
+  five law days posted their proposals (Restitution,
+  Redistribution, Plain law) and cleared after publication. Two
+  branches rest on the carried-over logic verified in source,
+  not live capture: the mid-day result window (probe time
+  virtualization) and a passed-removal posting (the test seed
+  produced no exposed resident).
+- **Hank Pruitt's base moved** from the billboard to the Town
+  Hall notice board (he posts the law notices now); his route,
+  staff card, Directory and Culture entries, and Kit's blog
+  About all follow.
+
 ## 2026-12-11: Initial positions re-audited, five pieces reseated
 
 - Fabio asked for a fresh check of every piece's starting
