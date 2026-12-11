@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.05 | watch TV | 0.38 | 0.72 | 1.9 | 0.91 | 33 | 0.44 |
+
+## Ambition
+
+To found a venture of his own.

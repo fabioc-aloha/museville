@@ -1,0 +1,144 @@
+# Museville Culture & Folklore
+
+The town's canon: its founding story, ritual day, sayings, folklore,
+politics, and ambitions. The day schedule is a reflection of this
+culture — the beats are rituals first and mechanics second. This file
+is the shared canon for both versions (dumb page and smart back end);
+agents in the smart version grow up in THIS town, not a generic one.
+The Culture tab in the game renders this canon for the observer.
+
+## The Founding
+
+Museville was a fishing town before it was anything else. One storm
+night the fleet was still out and the whole town gathered under the
+Victory Arch while the harbor bell rang the hours. At the eleventh
+ring they voted — by show of hands, in the rain — to light the harbor
+fires and spend the town's reserve on oil. Every boat came home.
+
+That night is why the town still decides things at the eleventh hour,
+and why anything asked of the town must be asked in the open, under
+the Arch, where everyone can hear it.
+
+## The Ritual Day
+
+Nina Costa, the bell-ringer, rings each beat (the clock tower at the
+Public Square carries the town's time: 7:00 AM to 7:00 PM).
+
+| Beat | When | Rite |
+| --- | --- | --- |
+| The Listing | 7:00 AM, planning | Each resident writes the day's list. |
+| Coffee Hour | Hour 4, Bean & Brew Café | The town's licensed gossip exchange. |
+| The Gathering | Hour 8, Public Square | The town shows up to be seen. |
+| The Knocking Hour | Hour 9, the homes | Visits; a host offers water before judgment. |
+| Arch Hour | Hour 10, Victory Arch | Pitches, asked in the open or not at all. |
+| The Eleventh Hour | Hour 11, Town Hall | The vote, in memory of the founding night. |
+| The Evening Ledger | Bedtime | Each resident writes their journal before sleep. |
+
+## Sayings of Museville
+
+- "A day unwritten is a day unowned."
+- "To be seen is to belong."
+- "Ask it under the Arch."
+- "Write your day, or the day writes you."
+- "The Gazette prints it; the café repeats it; the ledger proves it."
+
+## Folklore
+
+- **The Lantern Keeper.** A light seen walking the Sunset Pier on
+  rough nights. Cormac Doyle swears by it; Dot Kessler half-believes.
+  Sightings multiply after every death in town, whether anyone saw a
+  light or not — folklore rides the gossip channel.
+- **The Thirteenth Bell.** A bell heard when no one rang it means
+  someone will leave town. Kit Marlowe reaches for it, sparingly, on
+  death and removal days.
+- **The Founders' Ten.** The original settlers built ten houses; the
+  town still keeps exactly ten homes, on Birch Row and Maple Row.
+- **The Third Shop Curse.** Two ventures opened in the third
+  storefront at the Shops and both folded within a season. The town
+  calls the place the Empty Shop, and argues about it at Town Hall.
+
+## The Three Stores
+
+- **Greta's General Store** (Greta Moss) — dry goods, tools, notions.
+- **Hugo's Grocery** (Hugo Bianchi) — food and the day's catch.
+- **The Empty Shop** — shuttered, faded sign. A resident may win the
+  right to open it (see Politics & the Venture). While open it fills
+  about half the town's orders locally: payment goes to the Keeper
+  instead of burning out of town to Amazon. If the Keeper dies or is
+  voted out, the shop shutters at bedtime and the curse gains a
+  verse.
+
+## Politics
+
+Two loose factions name how the town talks about its votes. They are
+narrative labels, never vote modifiers; Kit names the camps in her
+vote stories by how residents actually voted.
+
+- **The Arch faction** — everything in the open, tradition first.
+  Anchor, Horizon, Lovely, Kade.
+- **The Ledger faction** — fair shares, numbers first.
+  Flora, Genome, Anvil, Mira.
+- **Swing** — Spark, Blackbox.
+
+On law days the proposer campaigns first: working Coffee Hour and
+The Gathering before the Eleventh Hour, lobbying named residents.
+An exposed resident cannot be a campaigner.
+
+### The Venture (Empty Shop rules, dumb version)
+
+- From Day 4, at Arch Hour, a founder candidate (Flora, Spark, or
+  Lovely) who is alive may make a Venture Pitch instead of a normal
+  pitch: at most one venture attempt per day, each candidate at most
+  two attempts per run, resolved on the normal pitch roll.
+- On success the shop opens the next morning under the founder as
+  Keeper (Flora: "Flora's Ledger & Sundries"; Spark: "Spark's
+  Venture Goods"; Lovely: "Lovely's Emporium") and the founder
+  receives the normal grant award as seed.
+- While open, each order has a 50% chance the shop fills it: the
+  payment moves to the Keeper (conservation holds: town total =
+  30 + minted − burned; only Amazon-filled orders burn). The
+  Keeper's own orders always go to Amazon. Delivery, possessions,
+  and valuables flows are unchanged.
+- Closure: the Keeper's death or removal shutters the shop at that
+  bedtime; the Gazette notes it.
+
+## Careers & Ambitions
+
+Every resident carries an ambition alongside their role goal (also on
+their character sheet and journal goals block):
+
+- Genome — a research room of his own at the Library.
+- Horizon — to succeed Cormac as Harbormaster.
+- Kade — to be Chief of Police one day.
+- Mira — to write the town's first book about itself.
+- Blackbox — to hold the Clerk's record room keys.
+- Spark — to found a venture of his own.
+- Anchor — to chair the Gathering as the town's mediator.
+- Anvil — to be TechHub Lead.
+- Flora — to run a proper store.
+- Lovely — to be mayor in all but name.
+
+## Gossip
+
+News travels in two versions: the Gazette's verified record, and town
+talk — faster, and sometimes wrong. After a key event a rumor version
+circulates (about 40% distorted: a name swapped, an amount doubled, a
+motive invented). Channels: Coffee Hour and Gathering attendees,
+Knocking Hour visit pairs, and secondhand retellings. Residents cite
+rumors in their journals as hearsay, in voice. Kit may close an
+article with the contrast: "Town talk had it as X. The record shows
+Y." Gossip never affects any mechanic, vote, or awareness gate — the
+stay-home awareness rule remains Gazette-only.
+
+## Crew Representatives
+
+Each crew has one representative with a piece on the board (smaller
+brass staff discs; staff have no energy, credits, or votes, and no
+mechanic reads their position). Kit Marlowe remains pieceless — she
+is the narrator; Hank Pruitt represents the Gazette.
+
+- Town Hall — June Calloway (mayor). Library — Priya Nair. Café —
+  Eli Fontaine. Police — Dev Patel. TechHub — Leo Park. Victory
+  Arch — Nina Costa. Square — Faye Linden. Shops — Hugo Bianchi.
+  Gathering Venue — Pearl Sandoval. Pier — Bia Ramos. Gazette —
+  Hank Pruitt. The Rows — Dot Kessler (the morning mail route).

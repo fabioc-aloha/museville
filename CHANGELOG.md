@@ -1,5 +1,50 @@
 # Changelog
 
+## 2026-12-11: Clock tower, Kit's camera, emotional journals, culture, crew on the board
+
+Five stacked builds in one pass (Fabio, 2026-12-11):
+
+- **Clock tower** at the Public Square showing Museville time
+  (7 AM–7 PM): hour hand steps per hour, minute hand sweeps with
+  game timing (Pause freezes, speed scales, Skip jumps to 7 PM),
+  digital plaque with the current beat name. Display only.
+- **Kit's photographs**: the Gazette retires its composed SVG
+  scenes; ten tilt-shift miniature photographs (pitch, vote, law,
+  removal, theft, complaint, burglary, death, rescue, gathering)
+  ship as page assets, matched per article type, captioned from
+  the event's data and credited "Photo: Kit Marlowe". Masthead:
+  words and photographs by Kit Marlowe.
+- **Emotional journals**: the universal "I worked to my list
+  today" opener is retired. Entries open and run on the resident's
+  emotional state from their own day's ledger (grants, burglary,
+  exposure, covert work, grief, votes, visits, home days), voiced
+  by personality and disposition, with a no-repeat variety guard.
+- **Culture package + Culture tab** (fifth tab): the founding
+  storm-night story, the Ritual Day (The Listing, Coffee Hour,
+  The Gathering, The Knocking Hour, Arch Hour, The Eleventh
+  Hour, The Evening Ledger), sayings, folklore (Lantern Keeper,
+  Thirteenth Bell, Founders' Ten, Third Shop Curse), the three
+  stores, the Arch/Ledger factions, and all ten ambitions. Beat
+  names show in the hour readout and clock plaque; law days gain
+  campaigning and faction-named vote stories (no vote-math
+  change); gossip circulates distorted rumors into journals as
+  hearsay and into Kit's "Town talk had it as… the record shows…"
+  closings. Canon: CULTURE.md.
+- **The Empty Shop economy**: venture pitches at Arch Hour from
+  Day 4 (Flora/Spark/Lovely); the winner keeps the shop; ~half of
+  orders fill locally and pay the Keeper instead of burning;
+  closure on the Keeper's fall. Verified live: Spark's Venture
+  Goods opened and persisted. A shop-filled "via" order was not
+  observed in the probe (orders were rare and the post-opening
+  ones were the Keeper's own, which correctly stay on Amazon);
+  the fill branch conserves credits by construction.
+- **Crew representatives**: twelve named staff (June, Priya,
+  Eli, Dev, Leo, Nina, Faye, Hugo, Pearl, Bia, Hank, Dot) ride
+  the board as brass discs on purposeful rounds, on a separate
+  seeded stream so resident outcomes per seed are unchanged.
+- The Space itself was renamed **Museville: The Eleventh Hour**
+  with an arch icon (it had kept its research-page name).
+
 ## 2026-12-10: Final results rows no longer collapse on phones
 
 - Fabio's iPhone screenshot: in the Final results pop-out, the

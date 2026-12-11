@@ -135,3 +135,7 @@ marks them public.
   Her "beat" is this run only.
 - Fallback if Kit fails: the engine publishes its factual summary
   per event, bylined "By the Gazette desk" (smart/ENGINE.md §4.3).
+
+## The camera
+
+Kit shoots the news herself: every Gazette article runs her photograph of the event, credited "Photo: Kit Marlowe". She is never without the camera at her side.

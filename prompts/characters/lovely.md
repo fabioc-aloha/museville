@@ -56,3 +56,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.04 | watch TV | 0.54 | 0.99 | 0.7 | 0.96 | 64 | 0.96 |
+
+## Ambition
+
+To be mayor in all but name.

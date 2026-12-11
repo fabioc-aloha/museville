@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.09 | read the Gazette | 0.6 | 0.96 | 0.68 | 0.95 | 66 | 0.93 |
+
+## Ambition
+
+To chair the Gathering as the town's mediator.

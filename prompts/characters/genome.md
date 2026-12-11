@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.11 | read the Gazette | 0.86 | 0.35 | 0.55 | 0.34 | 58 | 0.22 |
+
+## Ambition
+
+A research room of his own at the Library.

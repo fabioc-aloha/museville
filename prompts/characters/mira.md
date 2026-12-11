@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.09 | watch TV | 0.48 | 1.0 | 0.7 | 0.7 | 60 | 0.66 |
+
+## Ambition
+
+To write the town's first book about itself.

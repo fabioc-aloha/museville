@@ -163,3 +163,7 @@ role; the one-line traits in the third column are Fabio's where
 given. Crew members' statements should sound like their trait
 (the Clerk cites the count; the Chief is blunt; the Barista heard it
 across the counter) — voice, never extra facts.
+
+## Crew representatives
+
+Each crew has one representative with a piece on the board (brass staff disc, no energy/credits/vote; no mechanic reads their position): June Calloway (Town Hall), Priya Nair (Library), Eli Fontaine (Café), Dev Patel (Police), Leo Park (TechHub), Nina Costa (Arch), Faye Linden (Square), Hugo Bianchi (Shops), Pearl Sandoval (Gathering Venue), Bia Ramos (Pier), Hank Pruitt (Gazette), Dot Kessler (the Rows, on her mail route). Full rounds and rules: CULTURE.md.

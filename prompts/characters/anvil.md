@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.07 | do nothing at all | 0.91 | 0.44 | 0.76 | 0.73 | 60 | 0.56 |
+
+## Ambition
+
+To be TechHub Lead.

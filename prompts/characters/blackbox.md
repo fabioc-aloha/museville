@@ -56,3 +56,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.15 | read the Gazette | 0.82 | 0.34 | 0.48 | 0.36 | 62 | 0.28 |
+
+## Ambition
+
+To hold the Clerk's record room keys.

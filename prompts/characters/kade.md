@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.13 | read the Gazette | 0.7 | 0.52 | 0.5 | 0.55 | 78 | 0.55 |
+
+## Ambition
+
+To be Chief of Police one day.

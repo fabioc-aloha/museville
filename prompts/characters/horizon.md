@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.03 | watch TV | 0.22 | 0.62 | 0.85 | 0.76 | 44 | 0.38 |
+
+## Ambition
+
+To succeed Cormac Doyle as Harbormaster.

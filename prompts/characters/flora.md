@@ -55,3 +55,7 @@ decides, in character.
 | stay | homeAct | persist | meetSeek | pitchW | voteP | rechargeAt | helpP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.11 | read the Gazette | 0.76 | 0.56 | 0.64 | 0.62 | 71 | 0.7 |
+
+## Ambition
+
+To run a proper store.
