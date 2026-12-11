@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-10: Final results rows no longer collapse on phones
+
+- Fabio's iPhone screenshot: in the Final results pop-out, the
+  Fallen row for a voted-out resident wrapped his name and role
+  letter-by-letter (the long removal text squeezed the name
+  block to one character wide). The name block now keeps its
+  natural width (120px floor, name never wraps), the fate text
+  wraps in its own column, and at ≤480px it drops to its own
+  line under the name. Same-pattern audit of order/recap/chip
+  rows: no other row needed the fix. Desktop unchanged.
+- Verified with a full 15-day run driven at 390px (seed
+  X77RTCSC): two voted-out residents (Blackbox, Lovely) — both
+  Fallen rows render with name and role on single lines.
+
 ## 2026-12-10: Hula hoops fixed at the root, legend goes flat
 
 - **Root cause found** (Fabio's annotated screenshot of a restored
