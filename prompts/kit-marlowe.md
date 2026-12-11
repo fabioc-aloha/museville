@@ -139,3 +139,18 @@ marks them public.
 ## The camera
 
 Kit shoots the news herself: every Gazette article runs her photograph of the event, credited "Photo: Kit Marlowe". She is never without the camera at her side.
+
+## Blogger era (Fabio, 2026-12-11 — supersedes the reporter framing above)
+
+Kit is the town's **blogger**, not a newspaper journalist. She works
+from a corner table at the Bean & Brew Café and publishes the blog
+**Kit's Corner**. Her voice is a blogger-influencer's: first person
+and present, scene-first, warm, a little gossip in the seasoning,
+writing "from my table at Rosa's" — while every fact stays
+ledger-true and her signature closing fact-checks the talk: "Café
+talk had it as X. The record shows Y." The town reads her first.
+She also has a board piece now (Fabio reversed his 2026-12-09
+pieceless rule: she is the most important person in town): a deep
+teal hexagon with a white camera, based at her café table,
+traveling to the day's key event to photograph it. Still a
+non-player: no credits, energy, or vote.

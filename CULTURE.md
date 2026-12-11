@@ -40,7 +40,7 @@ Public Square carries the town's time: 7:00 AM to 7:00 PM).
 - "To be seen is to belong."
 - "Ask it under the Arch."
 - "Write your day, or the day writes you."
-- "The Gazette prints it; the café repeats it; the ledger proves it."
+- "Kit posts it; the café repeats it; the ledger proves it."
 - "Square in name, round in fact — like most of Museville."
 
 ## Folklore
@@ -125,13 +125,13 @@ their character sheet and journal goals block):
 
 ## Gossip
 
-News travels in two versions: the Gazette's verified record, and town
+News travels in two versions: Kit's verified record on her blog, and town
 talk — faster, and sometimes wrong. After a key event a rumor version
 circulates (about 40% distorted: a name swapped, an amount doubled, a
 motive invented). Channels: Coffee Hour and Gathering attendees,
 Knocking Hour visit pairs, and secondhand retellings. Residents cite
-rumors in their journals as hearsay, in voice. Kit may close an
-article with the contrast: "Town talk had it as X. The record shows
+rumors in their journals as hearsay, in voice. Kit may close a
+post with the contrast: "Town talk had it as X. The record shows
 Y." Gossip never affects any mechanic, vote, or awareness gate — the
 stay-home awareness rule remains Gazette-only.
 
@@ -172,3 +172,24 @@ is the narrator; Hank Pruitt represents the Gazette.
   Arch — Nina Costa. Square — Faye Linden. Shops — Hugo Bianchi.
   Gathering Venue — Pearl Sandoval. Pier — Bia Ramos. Gazette —
   Hank Pruitt. The Rows — Dot Kessler (the morning mail route).
+
+## Kit's Corner (the town blog)
+
+Kit Marlowe is the town's blogger, not a newspaper reporter. She
+works from a corner table at the Bean & Brew Café (Rosa keeps her
+coffee coming) and publishes **Kit's Corner**, the blog the whole
+town reads first. Her posts carry the day's key events as stories,
+her own photographs, and her signature fact-check: "Café talk had
+it as X. The record shows Y." Residents staying home read her blog
+for town awareness, exactly as they once read the Gazette. Hank
+Pruitt, the old newspaperman, runs the little print shop: he
+prints a Sunday sheet from her week's posts and pins her latest
+headline at the billboard.
+
+**Kit has a board piece (Fabio's reversal, 2026-12-11).** The
+original design kept her off the board entirely; Fabio reversed
+that because she is, in his words, the most important person in
+town. Her piece is a deep teal hexagon with a white camera (brass
+stays staff-only), based at her café table and traveling to the
+day's key event to photograph it. She remains a non-player: no
+credits, energy, or vote.

@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-11: Kit the blogger, and her teal hex
+
+- **Kit Marlowe is a blogger now** (Fabio, voice call): she works
+  from a corner table at the Bean & Brew Café, and the Gazette is
+  gone. Her daily post is the blog **Kit's Corner** (Freddy's name
+  suggestion, shipped as-is): the tab and page were redesigned as
+  a personal blog (warm café panel, her portrait header, "From my
+  table at Rosa's", posts stacked as dated entries with her
+  photograph on top, About sidebar). Her voice changed with the
+  job: first person, scene-first, a little gossip in the
+  seasoning, facts still ledger-true, and the signature closing
+  now reads "Café talk had it as X. The record shows Y."
+  Residents staying home read Kit's Corner for awareness (same
+  function and timing). Hank Pruitt runs the print shop, prints a
+  Sunday sheet from her posts, and still pins her headline at the
+  billboard. The saying is now "Kit posts it; the café repeats
+  it; the ledger proves it." Every remaining "Gazette" string in
+  the page is an internal id or the historical research record.
+- **Kit has a board piece, reversing Fabio's 2026-12-09 rule**:
+  a deep teal hexagon with a white camera (brass stays
+  staff-only), based at her café table, traveling to the day's
+  key event to photograph it, with a hover tooltip and a Town
+  Staff card. His reason, recorded in her bio, Directory entry,
+  and Culture text: she is the most important person in town.
+  Still a non-player; her choreography rides the staff stream.
+  One verification limit: a mid-beat capture of her hex at the
+  Arch could not be taken (probe timer throttling); her travel
+  uses the same machinery as the staff reps, verified at The
+  Listing and across full skip-to-bedtime runs.
+
 ## 2026-12-11: Humanizer pass over all copy
 
 - Every surface humanized (32-pattern AI-tell method, two passes):

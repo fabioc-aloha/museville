@@ -48,7 +48,7 @@ way Kit does:
 - Crew conversations at their own building (the Librarian and the
   Archivist over the returns cart; the Barista and the Baker before
   opening).
-- **Hank ↔ Kit editorial exchanges**: the Editor-in-Chief assigns,
+- **Hank ↔ Kit editorial exchanges**: the print shop reprints,
   cuts, and argues over the day's stories. He is her boss, not a
   witness.
 - **Dot's doorstep chats** on the mail route — she notices quiet
@@ -101,7 +101,7 @@ Which crew Kit quotes is **location-matched**:
 | Gathering Venue (`gathering`) | Pearl Sandoval (Host) |
 | Sunset Pier (`pier`) | Cormac Doyle (Harbormaster), Bia Ramos (Fisherwoman) |
 | A resident's home (`home`) | Dot Kessler (Mail Carrier) — she notices quiet houses, full porches, who never came out today |
-| Gazette office (meta) | Hank Pruitt (Editor-in-Chief) — Kit's boss; quoted only in paper-about-the-paper contexts (milestone/anniversary pieces), never as an event witness |
+| Gazette office (meta) | Hank Pruitt (Print Shop Keeper) — the old newspaperman; prints a Sunday sheet from Kit's posts; never an event witness |
 
 Two special roles:
 
@@ -109,7 +109,7 @@ Two special roles:
   results at the Arch. His statements are the public announcement
   record of Hour 10 (who pitched, that the award was granted) — the
   same facts the ledger holds, in a herald's mouth.
-- **Hank Pruitt, Editor-in-Chief**, is Kit's boss at the Gazette. He
+- **Hank Pruitt, Print Shop Keeper**, is the old newspaperman who runs the little print shop. He
   is part of her world, not the town's witness pool.
 
 Residents may also be quoted by Kit — but only about public events,
@@ -154,7 +154,7 @@ lines with names swapped in.
 | Gathering Venue | Pearl Sandoval | Host | (Sets the room so people stay longer than they meant to) |
 | Sunset Pier | Cormac Doyle | Harbormaster | (Watches the water and the weather in people) |
 | Sunset Pier | Bia Ramos | Fisherwoman | (Out before dawn, back with the day's first facts) |
-| The Gazette | Hank Pruitt | Editor-in-Chief | Kit's boss |
+| The print shop / billboard | Hank Pruitt | Print Shop Keeper | Sunday sheet from Kit's posts |
 | Birch & Maple Row | Dot Kessler | Mail Carrier | Notices quiet houses |
 
 Personality notes in parentheses are texture for the operator/Kit

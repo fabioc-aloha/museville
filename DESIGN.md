@@ -3,6 +3,17 @@
 This document is the complete design specification for Museville. It
 contains rules, roles, and starting conditions only.
 
+
+> **Amendment 2026-12-11 (Fabio):** the Gazette is now **Kit's
+> Corner**, Kit Marlowe's blog. Kit is a blogger working from a
+> corner table at the Bean & Brew Café, in a blogger-influencer
+> voice (facts still ledger-true); residents staying home read her
+> blog for awareness (the "Gazette" references below name the same
+> function). Hank Pruitt runs the print shop and a Sunday sheet.
+> Kit also has a board piece now (deep teal hex, camera), reversing
+> the pieceless rule recorded below. See CULTURE.md and the
+> CHANGELOG.
+
 **Clean-room rule:** this spec deliberately contains nothing about what
 any agent did or how any town ended in the Emergence World research
 runs. That history would bias Museville's residents, so it is kept out
