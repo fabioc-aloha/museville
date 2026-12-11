@@ -1931,8 +1931,12 @@ footer li{margin:5px 0}
       t=(t+Math.imul(t^(t>>>7), t|61))^t;
       return ((t^(t>>>14))>>>0)/4294967296;
     }
+    // Staff spots reuse the resident LOC anchors, with one exception:
+    // the pier. LOC.pier sits at the Lantern Inn's roof edge in the
+    // current painting, so staff use their own point on the deck
+    // planks near the shore end; resident placement is untouched.
     var STAFF_SPOTS={
-      hall:LOC.hall, library:LOC.library, cafe:LOC.cafe, police:LOC.police, techhub:LOC.techhub, arch:LOC.arch, square:LOC.square, shops:LOC.shops, gathering:LOC.gathering, pier:LOC.pier,
+      hall:LOC.hall, library:LOC.library, cafe:LOC.cafe, police:LOC.police, techhub:LOC.techhub, arch:LOC.arch, square:LOC.square, shops:LOC.shops, gathering:LOC.gathering, pier:{x:336,y:248,name:'Sunset Pier'},
       billboard:{x:578,y:290,name:'the Square billboard'}, tower:{x:722,y:200,name:'the clock tower'},
       birch:{x:398,y:474,name:'Birch Row'}, maple:{x:420,y:578,name:'Maple Row'}
     };
@@ -1971,12 +1975,12 @@ footer li{margin:5px 0}
       {name:'June Calloway', role:'Mayor', base:'hall', icon:'column', off:[22,2], detour:'square', route:['hall','hall','hall','hall','hall','hall','hall','square','square','hall','hall','hall','hall']},
       {name:'Priya Nair', role:'Archivist', base:'library', icon:'book', off:[-24,4], detour:'square', route:['library','billboard','square','library','library','library','library','library','square','library','library','library','library']},
       {name:'Eli Fontaine', role:'Baker', base:'cafe', icon:'cup', off:[22,2], detour:'gathering', route:['cafe','gathering','shops','cafe','cafe','cafe','cafe','cafe','square','cafe','cafe','cafe','cafe']},
-      {name:'Dev Patel', role:'Officer', base:'police', icon:'star', off:[-16,10], detour:'square', route:['police','police','square','shops','police','square','police','shops','square','police','police','hall','police']},
-      {name:'Leo Park', role:'Apprentice', base:'techhub', icon:'gear', off:[24,16], detour:'shops', route:['techhub','techhub','techhub','shops','techhub','techhub','techhub','techhub','square','techhub','techhub','techhub','techhub']},
+      {name:'Dev Patel', role:'Officer', base:'police', icon:'star', off:[14,-24], detour:'square', route:['police','police','square','shops','police','square','police','shops','square','police','police','hall','police']},
+      {name:'Leo Park', role:'Apprentice', base:'techhub', icon:'gear', off:[-18,28], detour:'shops', route:['techhub','techhub','techhub','shops','techhub','techhub','techhub','techhub','square','techhub','techhub','techhub','techhub']},
       {name:'Nina Costa', role:'Bell-ringer', base:'arch', bb:'tower', icon:'bell', off:[-14,6], detour:'tower', route:['arch','arch','arch','arch','tower','arch','arch','arch','tower','tower','arch','tower','arch']},
       {name:'Faye Linden', role:'Busker', base:'square', icon:'note', off:[4,-8], detour:'cafe', route:['square','square','square','square','cafe','square','square','square','square','pier','square','square','pier']},
       {name:'Hugo Bianchi', role:'Grocer', base:'shops', icon:'basket', off:[28,-2], detour:'pier', route:['shops','shops','shops','shops','cafe','shops','pier','shops','shops','shops','shops','shops','shops']},
-      {name:'Pearl Sandoval', role:'Inn Host', base:'gathering', icon:'lantern', off:[-12,16], detour:'square', route:['gathering','gathering','gathering','gathering','gathering','gathering','gathering','square','square','gathering','gathering','gathering','gathering']},
+      {name:'Pearl Sandoval', role:'Inn Host', base:'gathering', icon:'lantern', off:[-2,-14], detour:'square', route:['gathering','gathering','gathering','gathering','gathering','gathering','gathering','square','square','gathering','gathering','gathering','gathering']},
       {name:'Bia Ramos', role:'Fisherwoman', base:'pier', icon:'fish', off:[-16,-4], detour:'shops', route:['pier','pier','pier','pier','pier','pier','shops','pier','pier','pier','pier','pier','pier']},
       {name:'Hank Pruitt', role:'Print Shop Keeper', base:'billboard', icon:'news', off:[14,16], detour:'billboard', route:['billboard','billboard','hall','billboard','cafe','billboard','billboard','billboard','square','billboard','arch','hall','billboard']},
       {name:'Dot Kessler', role:'Mail Carrier', base:'birch', bb:'maple', icon:'envelope', off:[34,8], detour:'square', route:['birch','home0','home1','home2','home3','home4','maple','home5','home6','home7','home8','home9','birch']}
@@ -2057,7 +2061,7 @@ footer li{margin:5px 0}
     // joins the Gathering in the Square in Hour 8, and never enters a
     // home.
     var kitDayInfo={pitch:false, law:false, complaint:false};
-    var KIT_OFF={cafe:[-36,32], arch:[34,44], hall:[-34,40], police:[32,30], square:[38,-2]};
+    var KIT_OFF={cafe:[-54,8], arch:[34,44], hall:[-34,40], police:[-16,-18], square:[38,-2]};
     var kitRep={name:'Kit Marlowe', role:'Town blogger', base:'cafe', cur:'cafe', fx:0, fy:0, beat:0, token:null, card:null};
     function kitSpotFor(key){
       var sp=staffSpot(key); var off=KIT_OFF[key]||[0,0];

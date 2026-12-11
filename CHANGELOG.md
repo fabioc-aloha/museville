@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-11: Initial positions re-audited, five pieces reseated
+
+- Fabio asked for a fresh check of every piece's starting
+  position at The Listing. Five were still wrong, all from
+  anchors that land on scenery in the current painting: Bia (and
+  Hugo and Faye when visiting) stood on the Lantern Inn's roof
+  because the shared pier anchor sits at the roof's edge; Pearl
+  stood on the first Birch Row house's roof; Dev stood on the
+  shoreline rocks west of the Police Station; Leo stood in the
+  trees east of the TechHub; Kit's hex sat on the yellow shop's
+  roof instead of her café table. Staff now use their own
+  ground points (pier deck planks, Inn porch deck, station front
+  steps, TechHub entrance, café terrace among the tables, and
+  Kit's police photo spot on the station's front path). The
+  other eight reps and all ten residents were verified correct
+  and left alone; resident placement and outcomes are untouched.
+- **Left standing, flagged for Fabio's call**: the shared
+  resident pier anchor itself also maps to the Inn roof edge, so
+  residents visiting the pier mid-day stand there too. That is
+  resident calibration, outside this audit's scope.
+
 ## 2026-12-11: Kit the blogger, and her teal hex
 
 - **Kit Marlowe is a blogger now** (Fabio, voice call): she works
