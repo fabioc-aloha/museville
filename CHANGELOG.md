@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11: Residents' pier anchor fixed
+
+- Fabio approved fixing the loose end from the position audit:
+  the residents' shared pier anchor (LOC.pier) moved from
+  (458,254), the Lantern Inn's roof edge, to (336,248), the pier
+  deck planks point the staff fix already uses; the staff spot
+  table now references the same anchor so the two cannot drift
+  apart. Placement only: the Pier's doubled wander draw, the
+  slot fan, homes, and all other anchors are unchanged, so
+  outcomes per seed are identical. Verified in the probe (Day 1
+  ran clean; the anchor point screenshot-verified in use, slot
+  fan geometry entirely on the planks). A live mid-wander
+  capture of a resident at the pier could not be frozen (probe
+  timer suspension, same limit as prior builds).
+
 ## 2026-12-11: Run button pinned; notice board gets a hover
 
 - **Run button (Fabio)**: fixed 252px width, and every label is
