@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-11: Run button pinned; notice board gets a hover
+
+- **Run button (Fabio)**: fixed 252px width, and every label is
+  exactly 24 characters ("▶ Run Simulation, Day 01" with a
+  zero-padded day, "Running Day 01, Working…" mid-run, "↺ Restart
+  the Simulation" at the end), so the control bar never shifts at
+  day boundaries or state changes. Width measured identical at
+  Day 1 idle, mid-run, Day 3, and Day 10 in the probe.
+- **Town Hall notice hover (Fabio)**: the notice board answers
+  hover, tap, and keyboard focus with a readable tooltip in the
+  pieces' treatment, showing the full current posting (proposal,
+  vote result with count, removal notice, or "No notices
+  posted"), read live from the notice state so it stays correct
+  after a reload. Verified by screenshot in the idle and law-day
+  proposal states; the phone tap path shares the desktop-verified
+  click listener (the probe cannot drive board-internal taps).
+
 ## 2026-12-11: The billboard is gone; law notices move to Town Hall
 
 - **Fabio reversed his 2026-12-10 billboard pick**: the Square

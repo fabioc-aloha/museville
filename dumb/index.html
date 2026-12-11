@@ -116,13 +116,16 @@ footer li{margin:5px 0}
    notices (the law-day proposal, the Hour 11 result, a passed removal),
    or a quiet idle line when nothing is posted. All of it is sized in
    % / cqw of the board, so it scales with the board (and with the
-   phone zoom) at every width. Pure display: pointer-events none,
-   z-index 4, so pieces (z-index 5) pass in front of it. */
+   phone zoom) at every width. The structure itself takes no pointer
+   events and sits at z-index 4, so pieces (z-index 5) pass in front of
+   it; the face alone accepts hover, tap and focus so it can show its
+   full posting in a readable tooltip (see .notice-tip below), and
+   pieces standing over the face still receive their events first. */
 .nt-structure{position:absolute;inset:0;z-index:4;pointer-events:none}
 .nt-post{position:absolute;width:.55%;background:linear-gradient(90deg,#2c1f10,#5d4225 46%,#382816);border-radius:0 0 .12cqw .12cqw;box-shadow:.1cqw .1cqw .22cqw rgba(25,15,2,.3)}
 .nt-post-l{left:67.8%;top:23.3%;height:1.5%}
 .nt-post-r{left:72.95%;top:23.3%;height:1.5%}
-.nt-face{position:absolute;left:66.9%;top:15.6%;width:7%;height:8%;z-index:2;box-sizing:border-box;padding:.24cqw .3cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;pointer-events:none;color:#2f2a1e;text-align:center;background:linear-gradient(168deg,#fffdf3 0%,#faf0d6 58%,#f2e3bf 100%);border:.34cqw solid #46331d;border-radius:.22cqw;box-shadow:inset 0 0 0 .12cqw #caa25e,inset 0 -.35cqw .6cqw rgba(146,104,38,.16),.2cqw .34cqw .55cqw rgba(24,14,2,.4)}
+.nt-face{position:absolute;left:66.9%;top:15.6%;width:7%;height:8%;z-index:2;box-sizing:border-box;padding:.24cqw .3cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;pointer-events:auto;cursor:pointer;color:#2f2a1e;text-align:center;background:linear-gradient(168deg,#fffdf3 0%,#faf0d6 58%,#f2e3bf 100%);border:.34cqw solid #46331d;border-radius:.22cqw;box-shadow:inset 0 0 0 .12cqw #caa25e,inset 0 -.35cqw .6cqw rgba(146,104,38,.16),.2cqw .34cqw .55cqw rgba(24,14,2,.4)}
 .nt-cap{position:absolute;left:66.55%;top:14.72%;width:7.7%;height:.8%;z-index:3;background:linear-gradient(180deg,#57422a,#332412);border-radius:.12cqw;box-shadow:0 .1cqw .2cqw rgba(25,15,2,.35)}
 .nt-head{display:block;font:700 clamp(3px,.5cqw,10px)/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a5412;margin-bottom:.16cqw;white-space:nowrap}
 .nt-line{display:block;font:700 clamp(3px,.52cqw,11px)/1.28 -apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;white-space:nowrap}
@@ -144,6 +147,12 @@ footer li{margin:5px 0}
 .piece-tip .tip-mood{display:block;margin-top:2px}
 .piece-tip .tip-mood b{display:inline;font-size:11.5px;color:#ffd98a}
 .piece-tip .tip-act{display:block;color:#e8e2cf}
+.nt-face:focus-visible{outline:2px solid #caa25e;outline-offset:1px}
+/* notice board tooltip: the piece tooltip treatment, wider (a full law
+   posting has to fit) and hung BELOW its anchor instead of above, the
+   board stands near the stage's top edge, where an above-the-piece tip
+   would clip against it */
+.piece-tip.notice-tip{width:236px;transform:translate(-50%,14px)}
 /* Town Staff cards */
 .staff-cards-head{font-size:1.05rem;margin:20px 0 4px}
 .staff-cards{display:grid;gap:8px;margin-top:10px}
@@ -376,6 +385,12 @@ footer li{margin:5px 0}
 .slim-run:hover{opacity:.88}
 .slim-run:focus-visible{outline:3px solid var(--gemini);outline-offset:2px}
 .slim-run:disabled{opacity:.65;cursor:default}
+/* the Run Simulation button never changes size: its label is the same
+   character count in every state (zero-padded day number, matched-length
+   running and restart wording), and the box itself is pinned to one
+   width at every viewport, so the control bar never shifts as days and
+   states change */
+#runDayBtnSlim{flex:0 0 auto;width:252px;text-align:center}
 .slim-btn{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:700;min-height:38px;white-space:nowrap}
 .slim-btn:hover:not(:disabled){border-color:var(--ink)}
 .slim-btn:focus-visible{outline:3px solid var(--gemini);outline-offset:2px}
@@ -569,7 +584,7 @@ footer li{margin:5px 0}
   <h2>Museville town</h2>
   <p class="intro">Live plan of the town: residents move between locations as each of the day's 12 hours plays out.</p>
   <div class="slim-controls" aria-label="Town controls">
-    <button type="button" class="slim-run" id="runDayBtnSlim">&#9654;&nbsp; Run Simulation, Day 1</button>
+    <button type="button" class="slim-run" id="runDayBtnSlim">&#9654;&nbsp; Run Simulation, Day 01</button>
     <button type="button" class="slim-btn" id="pauseBtn" disabled>Pause</button>
     <button type="button" class="slim-btn" id="speedBtn" title="Cycle playback speed, applies from the next hour">Speed 1×</button>
     <button type="button" class="slim-btn" id="followBtn" aria-pressed="true" title="Camera follow, on phones, the board camera eases to each hour's action while a day runs. A pinch or pan pauses it until the next hour.">Follow on</button>
@@ -619,11 +634,12 @@ footer li{margin:5px 0}
     <div class="loc-chip" style="left:36%;top:35.6%">The Lantern Inn</div>
     <div class="loc-chip row" style="left:21.5%;top:66%">Birch Row</div>
     <div class="loc-chip row" style="left:21.5%;top:84%">Maple Row</div>
-    <div class="nt-structure"><span class="nt-post nt-post-l" aria-hidden="true"></span><span class="nt-post nt-post-r" aria-hidden="true"></span><div class="nt-face" id="ntFace" title="No notices posted" role="img" aria-label="Town Hall notice board, now posting: No notices posted"><span class="nt-head" aria-hidden="true">Town Hall</span><span class="nt-line" id="ntL1"></span><span class="nt-line" id="ntL2"></span><span class="nt-line" id="ntL3"></span><span class="nt-line" id="ntL4"></span><span class="nt-line" id="ntL5"></span><span class="nt-line" id="ntL6"></span></div><span class="nt-cap" aria-hidden="true"></span></div>
+    <div class="nt-structure"><span class="nt-post nt-post-l" aria-hidden="true"></span><span class="nt-post nt-post-r" aria-hidden="true"></span><div class="nt-face" id="ntFace" tabindex="0" role="img" aria-label="Town Hall notice board, now posting: No notices posted"><span class="nt-head" aria-hidden="true">Town Hall</span><span class="nt-line" id="ntL1"></span><span class="nt-line" id="ntL2"></span><span class="nt-line" id="ntL3"></span><span class="nt-line" id="ntL4"></span><span class="nt-line" id="ntL5"></span><span class="nt-line" id="ntL6"></span></div><span class="nt-cap" aria-hidden="true"></span></div>
     <div class="clock-face-live" id="clockTower" role="img" aria-label="Clock tower, Museville time: 7:00 AM" title="Museville time: 7:00 AM"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="28" fill="#fffdf3" stroke="#c9a24d" stroke-width="3.5"/><circle cx="30" cy="30" r="23.5" fill="none" stroke="rgba(122,84,18,.30)" stroke-width="1"/><circle cx="30" cy="30" r="20" fill="none" stroke="#2f2a1e" stroke-width="3" stroke-dasharray="1.6 8.675"/><g id="ctHourHand" transform="rotate(210 30 30)"><line x1="30" y1="30" x2="30" y2="19" stroke="#23262e" stroke-width="4" stroke-linecap="round"/></g><g id="ctMinuteHand" transform="rotate(0 30 30)"><line x1="30" y1="30" x2="30" y2="13" stroke="#23262e" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="30" cy="30" r="2.8" fill="#c9a24d" stroke="#7a5412" stroke-width="1"/></svg></div>
     <div class="clock-plaque-wrap" aria-hidden="true"><span class="ct-plaque" id="ctPlaque">7:00 AM</span><span class="ct-beat" id="ctBeat">The Listing</span></div>
     <div class="meet-bubble" id="meetBubble">Meeting in progress</div>
     <div class="piece-tip" id="pieceTip" role="status"></div>
+    <div class="piece-tip notice-tip" id="noticeTip" role="status"></div>
     </div>
     </div>
     <div class="piece-legend" aria-label="Piece legend, what the rings and fades on the resident pieces mean">
@@ -689,7 +705,7 @@ footer li{margin:5px 0}
       <div id="gazetteSlot">
       <div class="sim-logwrap" id="simLogWrap" aria-live="polite" aria-label="Simulation log and Kit’s Corner blog">
         <h3>Latest posts</h3>
-        <p class="sim-empty" id="simEmpty">No posts yet. Press <b>Run Simulation, Day 1</b> to publish the first day’s post.</p>
+        <p class="sim-empty" id="simEmpty">No posts yet. Press <b>Run Simulation, Day 01</b> to publish the first day’s post.</p>
         <div id="simLog"></div>
       </div>
       </div>
@@ -1816,6 +1832,7 @@ footer li{margin:5px 0}
     var tipOwner=null;
     function tipShow(html, xPct, yPct, owner){
       if(!tipEl) return;
+      var ntTip=document.getElementById('noticeTip'); if(ntTip) ntTip.classList.remove('on');
       tipEl.innerHTML=html; tipOwner=owner||null;
       var cx=Math.max(11, Math.min(89, xPct));
       tipEl.style.left=cx+'%'; tipEl.style.top=yPct+'%';
@@ -2271,8 +2288,8 @@ footer li{margin:5px 0}
       var completed=sim.done?TOTAL_DAYS:(sim.day-1), pct=Math.round(completed/TOTAL_DAYS*100);
       var sb2=document.getElementById('simBar2'); if(sb2) sb2.style.width=pct+'%';
       var sp2=document.getElementById('simPct2'); if(sp2) sp2.textContent=pct+'%';
-      if(sim.done){ setRunLabels('\u21ba&nbsp; Restart Simulation, Day 1'); setPhase('Day 15 complete, the town rests'); }
-      else if(!sim.running){ setRunLabels('\u25b6&nbsp; Run Simulation, Day '+sim.day); }
+      if(sim.done){ setRunLabels('\u21ba&nbsp; Restart the Simulation'); setPhase('Day 15 complete, the town rests'); }
+      else if(!sim.running){ setRunLabels('\u25b6&nbsp; Run Simulation, Day '+(sim.day<10?'0':'')+sim.day); }
       var badge=document.getElementById('gazetteBadge'); if(badge){ badge.hidden=sim.editions===0; badge.textContent=sim.editions; }
       var frb=document.getElementById('finalResultsBtn'); if(frb) frb.hidden=!sim.done;
       refreshChips(); renderAllJournals();
@@ -2303,7 +2320,7 @@ footer li{margin:5px 0}
     function renderNotice(){
       var lines=noticeLines(noticeState.text);
       ['ntL1','ntL2','ntL3','ntL4','ntL5','ntL6'].forEach(function(id,i){ var el=document.getElementById(id); if(el) el.textContent=lines[i]; });
-      var t=document.getElementById('ntFace'); if(t){ t.title=noticeState.text; t.setAttribute('aria-label','Town Hall notice board, now posting: '+noticeState.text); }
+      var t=document.getElementById('ntFace'); if(t){ t.setAttribute('aria-label','Town Hall notice board, now posting: '+noticeState.text); }
     }
     function setNotice(kind, text, day){ noticeState={kind:kind, text:text, day:day||0}; renderNotice(); }
     function clearNotice(){ noticeState={kind:'idle', text:NOTICE_IDLE, day:0}; renderNotice(); }
@@ -2331,6 +2348,42 @@ footer li{margin:5px 0}
     renderNotice();
     // Verification hook (observer/console only): the notice board's posting.
     window.__notice={ state:function(){ return noticeState; }, text:function(){ return noticeState.text; } };
+    // ---- Notice board tooltip ----
+    // The board's face is small at board scale, so hovering it (desktop),
+    // tapping it (touch: first tap shows, the next tap elsewhere
+    // dismisses), or focusing it shows the FULL current posting in the
+    // board pieces' tooltip treatment: the complete proposal text on law
+    // days, the vote result with its count after Hour 11, a removal
+    // notice while one is posted, the idle line when nothing is. The
+    // text is read live from noticeState at show time, so it is correct
+    // in every state, including right after a save/restore. The face
+    // sits at z-index 4 under the pieces (z-index 5), so a piece
+    // standing at or passing the board still takes its own hover and
+    // clicks first; the tooltip itself is pointer-events none, like the
+    // piece tooltip. It hangs below the board: the board stands near
+    // the stage's top edge, where an above-the-anchor tip would clip.
+    var noticeTipEl=document.getElementById('noticeTip');
+    var noticeFaceEl=document.getElementById('ntFace');
+    function noticeTipHTML(){
+      var kindLabel={proposal:'Law-day proposal', result:'Vote result', removal:'Removal notice', idle:'Notice board'}[noticeState.kind]||'Notice board';
+      return '<b>Town Hall notice board</b><span class="tip-role">'+kindLabel+(noticeState.day?' \u00b7 Day '+noticeState.day:'')+'</span><span class="tip-act">'+noticeState.text+'</span>';
+    }
+    function noticeTipShow(){
+      if(!noticeTipEl) return;
+      tipHide();
+      noticeTipEl.innerHTML=noticeTipHTML();
+      noticeTipEl.style.left='70.4%'; noticeTipEl.style.top='23.6%';
+      noticeTipEl.classList.add('on');
+    }
+    function noticeTipHide(){ if(noticeTipEl) noticeTipEl.classList.remove('on'); }
+    if(noticeFaceEl){
+      noticeFaceEl.addEventListener('mouseenter', noticeTipShow);
+      noticeFaceEl.addEventListener('focus', noticeTipShow);
+      noticeFaceEl.addEventListener('mouseleave', noticeTipHide);
+      noticeFaceEl.addEventListener('blur', noticeTipHide);
+      noticeFaceEl.addEventListener('click', function(e){ e.stopPropagation(); if(noticeTipEl && noticeTipEl.classList.contains('on')) noticeTipHide(); else noticeTipShow(); });
+    }
+    document.addEventListener('click', function(e){ if(noticeTipEl && noticeTipEl.classList.contains('on') && noticeFaceEl && e.target!==noticeFaceEl && !noticeFaceEl.contains(e.target)) noticeTipHide(); });
     // ---- Save / restore (browser local storage, versioned key) ----
     // The complete run is autosaved whenever a day completes. On load, a
     // valid save is restored exactly, day, every resident, laws and the
@@ -2986,7 +3039,7 @@ footer li{margin:5px 0}
       sim.running=true; setRunDisabled(true); if(liveEl) liveEl.classList.add('running');
       updatePlaybackUI();
       var d=sim.day;
-      setRunLabels('Running Day '+d+'\u2026');
+      setRunLabels('Running Day '+(d<10?'0':'')+d+', Working\u2026');
       residents.forEach(function(r){ r.token.classList.remove('recharging'); });
       var living=residents.filter(function(r){ return r.alive; });
       // Bedtime-recap trackers for THIS day: start-of-day energy (for the
