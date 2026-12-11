@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-11: Humanizer pass over all copy
+
+- Every surface humanized (32-pattern AI-tell method, two passes):
+  header and intro, control bar, location cards, Directory,
+  Amazon panel, recap, finale, Gazette masthead and article
+  banks, journal banks, Rules & Research, Culture tab, sayings,
+  tooltips. **833 em dashes removed** (551 literal + 282 escaped),
+  replaced by commas, periods, or colons as each sentence wanted;
+  the Gazette intro's triple restatement, Kit's doubled negatives,
+  the Culture intro's knot, and the finale's comma splices recast
+  in place. A second self-audit pass fixed 29 splices the first
+  pass introduced. Character voice deliberately untouched (Kit
+  stays dry, emotion and gossip banks keep their edges, sayings
+  keep their punch). Verified: zero em dashes remain, every
+  numeral unchanged, function and element sets identical, a full
+  Day 1 runs clean. Copy only: no behavior, RNG, or save changes.
+
 ## 2026-12-11: Crew starting positions fixed, per-person mood lines, Square lore
 
 - **Root cause found and fixed**: each crew representative carried
