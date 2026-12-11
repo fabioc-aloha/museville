@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-11: The Lantern Inn, visitors, hex crew, hover moods
+
+- **Board painting edited in place** (no rebuild): the Gathering
+  Venue's gazebo is now The Lantern Inn (two-story, porch, stage
+  deck), and a stone clock tower stands painted between the Arch
+  plaza and Town Hall. The overlay clock tower is gone — the live
+  clock (hands + plaque) is fitted onto the painted tower's face.
+  The billboard overlay was re-measured onto the new, larger
+  painted sign.
+- **Visitors**: from Day 2, one visitor at a time stays 2–3 days
+  at the Inn (eight archetypes: Food Critic, Genealogist,
+  Storm-Watcher, Shop Scout, Traveling Musician, Sea Captain,
+  City Journalist, Quiet Guest), with a visitor card, journal
+  mentions, and gossip — no credits/votes/mechanics, on the
+  separate staff stream so resident outcomes per seed hold.
+  Verified live: Ruth Ellery (Sea Captain) arrived Day 2, was
+  written into Mira's journal, and departed at Day 3 bedtime.
+  Canon: CULTURE.md "The Lantern Inn & Visitors".
+- **Crew pieces are hexagons** now (board, legend, cards), and a
+  **Town Staff card row** under the resident cards pulses a rep's
+  hex on the board when clicked.
+- **Hover/tap any piece** — resident, staff, visitor — for name,
+  role, mood (with its reason, from the same emotional register
+  the journals use) and current activity in plain words. The
+  tooltip wiring is verified in source and audit; the probe could
+  not screenshot the tooltip itself (tokens expose no
+  accessibility nodes), so this one is confirmed by construction
+  rather than by capture.
+
 ## 2026-12-11: Clock tower, Kit's camera, emotional journals, culture, crew on the board
 
 Five stacked builds in one pass (Fabio, 2026-12-11):

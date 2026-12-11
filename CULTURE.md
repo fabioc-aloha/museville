@@ -130,6 +130,31 @@ article with the contrast: "Town talk had it as X. The record shows
 Y." Gossip never affects any mechanic, vote, or awareness gate — the
 stay-home awareness rule remains Gazette-only.
 
+## The Lantern Inn & Visitors
+
+The Gathering Venue is a building, not just a stage: **The Lantern
+Inn**, a two-story inn with a porch and stage deck, hosted by Pearl
+Sandoval and named for the Lantern Keeper of the folklore. Its rooms
+are the town's Airbnb. The town itself stays closed — the ten
+residents are the game — but from Day 2, one visitor at a time books
+in for two or three days (arrives at The Listing, leaves at bedtime),
+rides the social beats as a guest, and gives the town something new
+to talk about.
+
+Eight archetypes, each with a goal, a personality, and a haunt: the
+Food Critic (the café), the Genealogist (the Library, hunting the
+Founders' Ten), the Storm-Watcher (the Pier, a Lantern Keeper
+believer), the City Shop Scout (the Shops, eyes on the Empty Shop),
+the Traveling Musician (the Square, plays with Faye), the Retired
+Sea Captain (tall tales), the City Journalist (Kit's professional
+rival), and the Quiet Guest (says little, notices everything).
+
+Visitors are texture, never mechanics: no credits, no votes, no
+pitches, no crimes, no home visits. Residents mention them in
+journals, gossip features them, and Kit covers them only when tied
+to a key event. Their scheduling and choreography run on the staff
+seeded stream, so resident outcomes per seed are unchanged.
+
 ## Crew Representatives
 
 Each crew has one representative with a piece on the board (smaller
