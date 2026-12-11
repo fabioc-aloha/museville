@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-11: Crew starting positions fixed, per-person mood lines, Square lore
+
+- **Root cause found and fixed**: each crew representative carried
+  a large "scenery offset" (up to ±70px) from their location
+  anchor, applied at every beat including day start — so at The
+  Listing, Dev stood on the Sunset Pier, Leo floated in the trees
+  east of the Café, Hugo sat in the greenery east of the Shops,
+  Dot was on the lawn below the billboard, and Hank was anchored
+  to a phantom "Gazette office" mid-Square. Reps now use only the
+  small staff-slot offset from their base's ground point: June at
+  the Town Hall steps, Priya at the Library, Eli on the Café
+  terrace, Dev on the Station's front path, Leo at the TechHub,
+  Nina at the Victory Arch, Faye by the fountain, Hugo on the
+  Shops sidewalk, Pearl at the Inn porch, Bia alone on the pier
+  deck, Hank at the billboard base (his card, Directory entry,
+  and Culture card now say the Gazette has no building and he
+  posts the edition at the billboard), Dot beside the first
+  Birch Row doorstep. Verified region by region at fresh load,
+  at Day 2's Listing, at bedtime, and after a reload.
+- **Staff mood reasons are per person** now (guests and rooms for
+  Pearl, patrol notes for Dev, the mail route stays Dot's),
+  confirmed in source; tooltip screenshots remain beyond the
+  probe, as before.
+- **Culture**: the folklore entry "The Square That Isn't" and the
+  saying "Square in name, round in fact — like most of
+  Museville" are in the Culture tab and CULTURE.md. The Square
+  itself is unchanged, at Fabio's word.
+
 ## 2026-12-11: The Lantern Inn, visitors, hex crew, hover moods
 
 - **Board painting edited in place** (no rebuild): the Gathering

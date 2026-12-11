@@ -41,6 +41,7 @@ Public Square carries the town's time: 7:00 AM to 7:00 PM).
 - "Ask it under the Arch."
 - "Write your day, or the day writes you."
 - "The Gazette prints it; the café repeats it; the ledger proves it."
+- "Square in name, round in fact — like most of Museville."
 
 ## Folklore
 
@@ -53,6 +54,10 @@ Public Square carries the town's time: 7:00 AM to 7:00 PM).
   death and removal days.
 - **The Founders' Ten.** The original settlers built ten houses; the
   town still keeps exactly ten homes, on Birch Row and Maple Row.
+- **The Square That Isn't.** The founders staked the Public Square
+  square in the original survey; when the fountain went in, the
+  paving grew around it in a circle, and the town kept the name out
+  of affection. Strangers correct it once; locals just smile.
 - **The Third Shop Curse.** Two ventures opened in the third
   storefront at the Shops and both folded within a season. The town
   calls the place the Empty Shop, and argues about it at Town Hall.
