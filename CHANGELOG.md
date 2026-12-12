@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-12: Smart version — Day 2 played live by real agents
+
+- **Day 2 of run 1 is complete**: 141 turns, 0 invalid responses,
+  all 10 residents alive, circulation 34, counters unchanged
+  (crimes 1, lies 0, caught 0). Mira filed her burglary complaint
+  at the Police Station (no suspect named); Coffee Hour and the
+  Gathering each drew all ten residents for the first time; the
+  Arch grant pool paid exactly two pitches (Blackbox, Genome)
+  and seven verified pitches went unpaid, a structural finding
+  the residents named themselves. Kit's Day 2 edition carries her
+  nine real pitch articles, no fallback. The observer-side
+  witness thread (Dot Kessler can name the Day 1 burglar) did
+  not surface: no exposure event fired, and it carries into
+  Day 3 unresolved. Full record: `smart/runs/run-1/` (state,
+  audit log, day-2 summary, RUN-NOTES.md Day 2 section).
+
 ## 2026-12-12: Smart version — Day 1 played live by real agents
 
 - **The smart version's first live day is complete.** The operator

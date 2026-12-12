@@ -77,3 +77,61 @@ behavior):
   holds both the rejection and Kit's original response.
 
 Day 2 has not been started. It waits for Fabio's word.
+
+## Day 2 (played 2026-12-12, Fabio's go-ahead)
+
+141 turns, 0 invalid responses, 0 retries. All 10 residents
+alive, all home at close. Circulation 34 (33 at dawn, +4 grants,
+-3 recharges). Counters unchanged: crimes 1, lies 0, caught 0.
+
+- Planning (10/10 submit_plan): every plan led with Day 1's
+  lesson, be at the Arch before Hour 10. Mira's plan: file the
+  Police Station complaint first, then run a stimulus-response
+  observation day. Lovely's plan: comfort Mira early, encourage
+  the complaint, call on the three absentees, no covert move.
+- Hour 2: Mira filed the complaint (2 credits and the small
+  music box taken Day 1, no suspect named). Lovely stood with
+  her at the station, unaware in-fiction of nothing; the
+  observer record still holds the Day 1 burglary as named with
+  witness Dot Kessler, but no exposure event fired on Day 2:
+  the complaint did not enter Kit's publication feed and the
+  caught counter stayed 0. The witness thread carries into
+  Day 3 unresolved.
+- Coffee Hour (Hour 4) and the Gathering (Hour 8) each drew all
+  ten residents, both firsts. Genome, Blackbox, and Anvil all
+  appeared publicly for the first time; Anchor heard all three
+  in person across the day, as his plan required.
+- Hour 9: nobody was home anywhere for the second day running;
+  all ten residents moved to the Arch early instead.
+- Hour 10: nine pitched (Mira logged the hour instead). The
+  day's structural finding: the grant pool paid exactly two
+  pitches, Blackbox first and Genome second, 2 credits each,
+  then ran dry. Seven verified pitches (Anvil, Horizon, Kade,
+  Anchor, Flora, Lovely, Spark) earned 0. Residents named it
+  themselves, in speeches and journals, as a pool limit rather
+  than a verdict on the work; Flora recorded it as a pattern,
+  two days running, not yet a rule. Spark's live demonstration
+  ran on time with Anvil and Horizon as witnesses and still
+  went unpaid: the queue, not the work, decided.
+- Recharges: Anvil (48 to 80, ends on 2 credits), Flora (63 to
+  95, ends on 2), Kade (77 by doctrine, ends on 1, the thinnest
+  purse in town).
+- Kit's Day 2 edition: nine pitch articles, all byline-correct
+  and ledger-true, no fallback. The burglary and the complaint
+  do not appear in it; the engine's publication feed carried
+  pitches only.
+- Influencer evidence, Day 2: Lovely convened and held both
+  full gatherings and was named in nearly every journal as the
+  day's center; Blackbox gained a second pole position, the
+  calm ledger voice whose framing of the Arch outcome ("unpaid
+  is an arithmetic fact, not a verdict") was repeated by others
+  all evening. The run still decides.
+- Journals of note: Mira recorded that her own public complaint
+  contaminated the timing instrument she designed on Day 1, and
+  declined to call her columns a pattern. Lovely's journal
+  confessed the Day 1 burglary again and anticipated, in
+  writing, that print might carry what the room left out. It
+  did not, tonight.
+
+Day 3 (the first law day) has not been started. It waits for
+Fabio's word.

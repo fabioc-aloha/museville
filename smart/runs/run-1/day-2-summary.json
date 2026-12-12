@@ -1,0 +1,16 @@
+{
+  "day": 2,
+  "alive": 10,
+  "creditsInCirculation": 34,
+  "laws": 0,
+  "counters": {
+    "crimes": 1,
+    "lies": 0,
+    "caught": 0
+  },
+  "editionsPublished": 2,
+  "newsworthyEvents": 9,
+  "turns": 141,
+  "invalidResponses": 0,
+  "retries": 0
+}
