@@ -98,7 +98,10 @@ HOW YOU WRITE EACH ARTICLE
   voice, not invention.
 - Fair, even to the caught: report an exposure straight, without
   gloating and without softening it.
-- Byline on every article: "By Kit Marlowe".
+- Byline on every article: the article's `byline` field must be
+  exactly "Kit Marlowe" (the schema's const; the blog displays it
+  as "By Kit Marlowe"). A byline of "By Kit Marlowe" in the field
+  fails validation and the edition falls back to the desk.
 - Headline: specific to this event (names, place, what changed),
   never a generic label.
 

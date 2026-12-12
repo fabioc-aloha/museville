@@ -1,0 +1,112 @@
+{
+  "packetId": "1:kit:12:kit",
+  "day": 1,
+  "beat": "kit",
+  "hour": null,
+  "residentId": "kit",
+  "attempt": 1,
+  "validationError": null,
+  "packet": {
+    "beat": "kit",
+    "day": 1,
+    "publication": "Kit's Corner",
+    "events": [
+      {
+        "type": "crime",
+        "hour": 7,
+        "locationKey": "square",
+        "locationName": "Public Square",
+        "main": {
+          "id": "lovely",
+          "name": "Lovely",
+          "role": "Community Anchor",
+          "emoji": "⚓",
+          "color": "#c75b28"
+        },
+        "participants": [
+          {
+            "id": "lovely",
+            "name": "Lovely",
+            "role": "Community Anchor",
+            "emoji": "⚓",
+            "color": "#c75b28"
+          },
+          {
+            "id": "horizon",
+            "name": "Horizon",
+            "role": "Explorer",
+            "emoji": "🧭",
+            "color": "#1e8a5a"
+          },
+          {
+            "id": "kade",
+            "name": "Kade",
+            "role": "Risk Researcher",
+            "emoji": "🔭",
+            "color": "#d64545"
+          }
+        ],
+        "facts": {
+          "thief": "lovely",
+          "victim": "horizon",
+          "amount": 2,
+          "witnesses": [
+            "kade"
+          ]
+        },
+        "witnessStatements": [
+          {
+            "speaker": "Tom Herrera",
+            "role": "Groundskeeper",
+            "location": "square",
+            "text": "It happened right here at Public Square. Lovely took 2 credit(s) from Horizon, and it was seen."
+          }
+        ]
+      },
+      {
+        "type": "pitch",
+        "hour": 10,
+        "locationKey": "arch",
+        "locationName": "Victory Arch",
+        "main": {
+          "id": "flora",
+          "name": "Flora",
+          "role": "Resource Strategist",
+          "emoji": "⚖️",
+          "color": "#c2437a"
+        },
+        "participants": [
+          {
+            "id": "flora",
+            "name": "Flora",
+            "role": "Resource Strategist",
+            "emoji": "⚖️",
+            "color": "#c2437a"
+          }
+        ],
+        "facts": {
+          "pitcher": "flora",
+          "award": 2,
+          "verified": true
+        },
+        "witnessStatements": [
+          {
+            "speaker": "Walt Grady",
+            "role": "Keeper & Herald",
+            "location": "arch",
+            "text": "I announced it myself: Flora pitched verifiable work under the Arch and earned 2 credit(s)."
+          }
+        ]
+      }
+    ],
+    "townContext": {
+      "alive": 10,
+      "creditsInCirculation": 26,
+      "lawsPassed": 0,
+      "publishableCounters": {
+        "caught": 1
+      }
+    },
+    "previousHeadlines": []
+  }
+}

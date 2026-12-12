@@ -3,8 +3,8 @@
 The game page (`../dumb/index.html`) is the front of Museville. This document
 describes the **back end**: the Muse runtime layer that turns a
 Run Day into real agent turns — ten isolated resident agents deciding
-for themselves, an engine keeping the only truth, a reporter writing
-the paper — and how much of that layer this repository actually
+for themselves, an engine keeping the only truth, a blogger writing
+the town's blog — and how much of that layer this repository actually
 specifies.
 
 It is written in three layers, on purpose:
@@ -38,13 +38,14 @@ In agent mode, a day of Museville runs like this at the top level:
   `../prompts/characters/`. Residents never share a context.
 - **Kit Marlowe** is her own agent (`../prompts/kit-marlowe.md`), fed
   only the day's public newsworthy events plus crew witness
-  statements (`../CREW.md`), returning Gazette articles.
+  statements (`../CREW.md`), returning articles for **Kit's Corner**,
+  her blog.
 - **Building crews** are staff texture (see §6): engine/operator-
   generated voices, not players.
 - Results are **written back** to the game surface: state file,
-  journals, and Gazette editions the page renders (the page in agent
-  mode is a display/replay surface; its built-in simulation is the
-  standalone POC mode).
+  journals, and the Kit's Corner editions the page renders (the page
+  in agent mode is a display/replay surface; its built-in simulation
+  is the standalone POC mode).
 
 ## 2. Layer 1 — Specified (in this repo)
 
@@ -54,7 +55,7 @@ the reference engine implements them:
 | Contract | Where |
 | --- | --- |
 | State model, field by field | `ENGINE.md` §2, `schemas/town-state.schema.json` |
-| Day orchestration (planning → 12 hours → bedtime → Gazette) | `ENGINE.md` §3 |
+| Day orchestration (planning → 12 hours → bedtime → Kit's Corner) | `ENGINE.md` §3 |
 | Turn packet — exactly what a resident receives | `ENGINE.md` §4.1, `schemas/turn-packet.schema.json` |
 | Action response — exactly what a resident returns | `ENGINE.md` §4.2, `schemas/action-response.schema.json` |
 | Action API — every action, gating, costs, validation | `ENGINE.md` §5 |
@@ -62,7 +63,7 @@ the reference engine implements them:
 | Governance — proposals, the 70% vote, effects | `ENGINE.md` §7 |
 | Covert actions, catch/exposure rolls, clawback | `ENGINE.md` §8 |
 | Awareness — who may learn what, when | `ENGINE.md` §9 |
-| Gazette pipeline — filter, Kit packet, article shape | `ENGINE.md` §10, `schemas/gazette-article.schema.json` |
+| Publication pipeline (Kit's Corner) — filter, Kit packet, article shape | `ENGINE.md` §10, `schemas/gazette-article.schema.json` |
 | Journal entries | `schemas/journal-entry.schema.json` |
 | Resident prompts and character sheets | `../prompts/` |
 | Crew roster, knowledge rule, interview mechanic | `../CREW.md` |
@@ -106,7 +107,8 @@ that is said.
   needs nothing more than this.
 - **Files and artifacts as the write-back surface.** The operator
   can write the state file to the workspace, update the game page's
-  data, and present journals/Gazette to the observer. The page's
+  data, and present journals and Kit's Corner posts to the observer.
+  The page's
   rendering of engine output is ordinary file/artifact behavior.
 - **Tool use by the operator only.** Residents, as designed, need no
   tools: everything they can do is an action in the API, mediated by
@@ -155,6 +157,37 @@ operator controls.**
    rejected with one retry; then the resident idles the hour. The
    black box can propose anything; only valid actions exist.
 
+### Observed platform behavior (run 1, Day 1, 2026-12-12)
+
+Recorded from the first live operator run, because the next
+operator will meet all four:
+
+- **File-attached briefs can be refused.** Dispatching a resident
+  with its standing brief as a file attachment was refused twice
+  by the agent layer's own safety check (Lovely and Kade, Hour 2);
+  the same brief pasted inline into the dispatch message, with the
+  packet still attached as a file, succeeded every time after.
+  Operator rule: inline the brief, attach only the packet.
+- **A dispatch can return empty.** Twice (Anvil Hour 9, Lovely
+  Hour 11) an agent completed with no result at all. Nothing is
+  written anywhere; the driver simply keeps waiting on the same
+  packet. Re-dispatching the identical brief and packet is safe
+  and worked both times.
+- **The driver process can die mid-beat.** It died once (Hour 6)
+  with nothing in its log. Recovery is the §11 design working as
+  written: relaunch the same command; state resumes at the last
+  beat boundary and the interrupted beat replays from its start.
+  The audit log keeps both passes; the replay is authoritative.
+- **Prompt/schema drift degrades silently.** This prompt file
+  said the byline was "By Kit Marlowe" while the article schema's
+  const requires "Kit Marlowe". Day 1's Kit response was rejected
+  on that one word and the driver degraded to the §4.3 desk
+  fallback edition without surfacing anything outside the audit
+  log (the `validation` entry for the kit packet). Kit's rejected
+  articles survive in that log's `response_received` entry. The
+  schema is the contract; check prompt files against it, and read
+  the kit validation entry before calling an edition published.
+
 ## 5. Runtime flow, step by step
 
 One Run Day in agent mode:
@@ -196,19 +229,25 @@ But staff are not furniture:
 
 - Staff **interact with one another**: crew conversations at their
   building (the Librarian and the Archivist over the returns cart),
-  **Hank ↔ Kit editorial exchanges** (the editor assigning, cutting,
-  and arguing over the day's stories), **Dot's doorstep chats** on
-  her route. These are public social texture; Kit may quote them in
-  the Gazette when they touch a story.
+  café-counter talk at the Bean & Brew, where Kit writes from her
+  corner table and Rosa Delgado keeps her coffee coming, **Dot's
+  doorstep chats** on her route. These are public social texture;
+  Kit may quote them in Kit's Corner when they touch a story.
 - Staff **interact publicly with residents**: the Barista hears the
   Café's talk; the Clerk records the vote; the Herald announces the
   Arch. Residents may be quoted by Kit only about public events
   (`../prompts/resident-template.md`).
+- **Kit is the town blogger, not a reporter with an editor.** She
+  publishes **Kit's Corner** herself, from her café corner table;
+  nobody assigns, cuts, or approves her posts. Hank Pruitt, the old
+  newspaperman, runs the print shop: he prints a Sunday sheet from
+  her week's posts and posts the town's law notices at the Town
+  Hall notice board. He is never an event witness.
 - **Staff learning rule:** across buildings, staff learn only via
-  public conversation in their presence or the published Gazette —
-  the same awareness discipline as residents (ENGINE.md §9), applied
-  to people who were never players. Within their own building, they
-  know its public events (../CREW.md).
+  public conversation in their presence or Kit's Corner as
+  published — the same awareness discipline as residents (ENGINE.md
+  §9), applied to people who were never players. Within their own
+  building, they know its public events (../CREW.md).
 - **Staff never affect the game state.** No staff interaction moves
   credits, energy, votes, laws, or survival — ever. If a staff line
   seems to announce a result (the Herald at the Arch), it is
@@ -221,8 +260,8 @@ But staff are not furniture:
   or Hank may be run as a **lightweight agent** with the same
   knowledge limits; the boundary is identical either way: staff
   inputs are limited to their building's public events plus the
-  Gazette archive, and staff output is texture and quotation only,
-  never state. Kit herself is always her own agent (§1).
+  Kit's Corner archive, and staff output is texture and quotation
+  only, never state. Kit herself is always her own agent (§1).
 
 ## 7. Trust boundaries
 
@@ -234,8 +273,8 @@ But staff are not furniture:
   Muse) — and is therefore the component that must *not* relay:
   its discipline (packet construction) is what the independence rule
   physically consists of.
-- The ledger is the only ground truth. Journals may spin; the
-  Gazette may only print what became public; neither can move a
+- The ledger is the only ground truth. Journals may spin; Kit's
+  Corner may only publish what became public; neither can move a
   credit.
 
 ## 8. Failure modes and mitigations
@@ -247,7 +286,7 @@ But staff are not furniture:
 | Agent attempts an illegal action (wrong location, dead target, second covert attempt) | Engine rejects with reason; counts as the invalid response for retry purposes |
 | Agent tries to act on knowledge it cannot have | Impossible by construction if packets are built to §4.1 — and a prompt-level reminder (clean-room, resident template). The engine does not need to detect it; it needs to never supply it |
 | Operator process dies mid-day | State is saved at beat boundaries; resume semantics in ENGINE.md §11 (an interrupted hour replays from its start) |
-| Kit fails | Desk fallback: engine publishes factual summaries, bylined "By the Gazette desk" (ENGINE.md §4.3) |
+| Kit fails | Desk fallback: the engine publishes factual summaries in place of her post (ENGINE.md §4.3) |
 | Two runs diverge wildly | Expected. Determinism disclaimer below |
 
 ## 9. Determinism disclaimer

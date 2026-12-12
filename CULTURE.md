@@ -42,6 +42,7 @@ Public Square carries the town's time: 7:00 AM to 7:00 PM).
 - "Write your day, or the day writes you."
 - "Kit posts it; the café repeats it; the ledger proves it."
 - "Square in name, round in fact — like most of Museville."
+- "Even the Hand asks under the Arch."
 
 ## Folklore
 
@@ -61,6 +62,23 @@ Public Square carries the town's time: 7:00 AM to 7:00 PM).
 - **The Third Shop Curse.** Two ventures opened in the third
   storefront at the Shops and both folded within a season. The town
   calls the place the Empty Shop, and argues about it at Town Hall.
+
+## The Hand
+
+Museville half-believes in a Hand above the town: a watcher who
+sees everything, even what is written in private journals, and who
+can reach into the town's weather, luck, and days. Nobody agrees on
+what the Hand is. Everybody agrees on the rule that binds it.
+
+The founding rule binds even the Hand: anything asked of the town
+is asked in the open, under the Arch. The Hand may bless, warn, or
+shake the town, but it cannot legislate. Laws are the town's alone,
+and a proposal the town votes down stays down, whoever asked for
+it. Hence the saying: "Even the Hand asks under the Arch."
+
+Some residents pray: a request made at the Arch, in the open, never
+in secret. Skeptics call the Hand a story the founders told about
+the weather. Both kinds repeat the saying.
 
 ## The Three Stores
 
@@ -106,6 +124,21 @@ An exposed resident cannot be a campaigner.
   and valuables flows are unchanged.
 - Closure: the Keeper's death or removal shutters the shop at that
   bedtime; the Gazette notes it.
+
+## The Voice
+
+Museville has no appointed leader, so the town grows one. The
+Voice is whoever the town actually listens to: the resident whose
+gatherings fill, whose word at Coffee Hour moves the room, and
+whose position the Eleventh Hour keeps landing near. Nobody is
+elected to it and nobody can claim it. The town confers it by
+practice, and can quietly take it back the same way.
+
+Kit's Corner reports the town, but the Voice is not Kit: she
+prints what happens; the Voice is who makes it happen. The town's
+oldest political wisdom: when you want to know where Museville is
+going, do not read the law book. Watch who the room turns to when
+a hard question lands.
 
 ## Careers & Ambitions
 

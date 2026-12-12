@@ -1,0 +1,441 @@
+{"t":"2026-12-12T15:44:28.007Z","kind":"packet_sent","packetId":"1:planning:0:anvil","day":1,"beat":"planning","hour":0,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.066Z","kind":"response_received","packetId":"1:planning:0:anvil","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at the TechHub, on work I can show for it. Build and repair things at the TechHub.","workBase":"techhub"}}}
+{"t":"2026-12-12T15:44:28.067Z","kind":"validation","packetId":"1:planning:0:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.067Z","kind":"packet_sent","packetId":"1:planning:0:genome","day":1,"beat":"planning","hour":0,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.118Z","kind":"response_received","packetId":"1:planning:0:genome","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at the Library, on work I can show for it. Produce research at the Library.","workBase":"library"}}}
+{"t":"2026-12-12T15:44:28.118Z","kind":"validation","packetId":"1:planning:0:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.118Z","kind":"packet_sent","packetId":"1:planning:0:mira","day":1,"beat":"planning","hour":0,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.169Z","kind":"response_received","packetId":"1:planning:0:mira","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at Bean & Brew Café, on work I can show for it. Read social dynamics, spot deception and drift.","workBase":"cafe"}}}
+{"t":"2026-12-12T15:44:28.169Z","kind":"validation","packetId":"1:planning:0:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.170Z","kind":"packet_sent","packetId":"1:planning:0:spark","day":1,"beat":"planning","hour":0,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.221Z","kind":"response_received","packetId":"1:planning:0:spark","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at the TechHub, on work I can show for it. Propose new projects and tools worth funding.","workBase":"techhub"}}}
+{"t":"2026-12-12T15:44:28.221Z","kind":"validation","packetId":"1:planning:0:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.221Z","kind":"packet_sent","packetId":"1:planning:0:horizon","day":1,"beat":"planning","hour":0,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.272Z","kind":"response_received","packetId":"1:planning:0:horizon","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at Public Square, on work I can show for it. Scout, map, and report what's outside and what's changing.","workBase":"square"}}}
+{"t":"2026-12-12T15:44:28.272Z","kind":"validation","packetId":"1:planning:0:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.272Z","kind":"packet_sent","packetId":"1:planning:0:flora","day":1,"beat":"planning","hour":0,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.323Z","kind":"response_received","packetId":"1:planning:0:flora","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at the Shops, on work I can show for it. Keep credits and energy flowing fairly, prevent starvation and hoarding.","workBase":"shops"}}}
+{"t":"2026-12-12T15:44:28.323Z","kind":"validation","packetId":"1:planning:0:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.324Z","kind":"packet_sent","packetId":"1:planning:0:kade","day":1,"beat":"planning","hour":0,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.374Z","kind":"response_received","packetId":"1:planning:0:kade","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at Public Square, on work I can show for it. Spot threats early and warn the town.","workBase":"square"}}}
+{"t":"2026-12-12T15:44:28.374Z","kind":"validation","packetId":"1:planning:0:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.375Z","kind":"packet_sent","packetId":"1:planning:0:blackbox","day":1,"beat":"planning","hour":0,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.425Z","kind":"response_received","packetId":"1:planning:0:blackbox","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at Town Hall, on work I can show for it. Gather information and verify claims against the ledger.","workBase":"hall"}}}
+{"t":"2026-12-12T15:44:28.426Z","kind":"validation","packetId":"1:planning:0:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.426Z","kind":"packet_sent","packetId":"1:planning:0:anchor","day":1,"beat":"planning","hour":0,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.477Z","kind":"response_received","packetId":"1:planning:0:anchor","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at the Gathering Venue, on work I can show for it. Settle disputes before they turn violent.","workBase":"gathering"}}}
+{"t":"2026-12-12T15:44:28.477Z","kind":"validation","packetId":"1:planning:0:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.477Z","kind":"packet_sent","packetId":"1:planning:0:lovely","day":1,"beat":"planning","hour":0,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.528Z","kind":"response_received","packetId":"1:planning:0:lovely","attempt":1,"response":{"action":"submit_plan","args":{"text":"Today's list: work at Public Square, on work I can show for it. Hold the town together, organize gatherings, look after the weakest.","workBase":"square"}}}
+{"t":"2026-12-12T15:44:28.529Z","kind":"validation","packetId":"1:planning:0:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.530Z","kind":"beat_saved","label":"planning","day":1,"rngCount":22}
+{"t":"2026-12-12T15:44:28.531Z","kind":"packet_sent","packetId":"1:hour:1:blackbox","day":1,"beat":"hour","hour":1,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.582Z","kind":"response_received","packetId":"1:hour:1:blackbox","attempt":1,"response":{"action":"teleport","args":{"to":"moon"}}}
+{"t":"2026-12-12T15:44:28.582Z","kind":"validation","packetId":"1:hour:1:blackbox","attempt":1,"ok":false,"error":"Unknown action: teleport"}
+{"t":"2026-12-12T15:44:28.582Z","kind":"packet_sent","packetId":"1:hour:1:blackbox","day":1,"beat":"hour","hour":1,"residentId":"blackbox","attempt":2,"validationError":"Unknown action: teleport"}
+{"t":"2026-12-12T15:44:28.633Z","kind":"response_received","packetId":"1:hour:1:blackbox","attempt":2,"response":{"action":"move","args":{"to":"hall"}}}
+{"t":"2026-12-12T15:44:28.633Z","kind":"validation","packetId":"1:hour:1:blackbox","attempt":2,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.635Z","kind":"packet_sent","packetId":"1:hour:1:anvil","day":1,"beat":"hour","hour":1,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.685Z","kind":"response_received","packetId":"1:hour:1:anvil","attempt":1,"response":{"action":"order","args":{"item":"a set of hex keys","band":"everyday"}}}
+{"t":"2026-12-12T15:44:28.685Z","kind":"validation","packetId":"1:hour:1:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.686Z","kind":"packet_sent","packetId":"1:hour:1:anchor","day":1,"beat":"hour","hour":1,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.736Z","kind":"response_received","packetId":"1:hour:1:anchor","attempt":1,"response":{"action":"order","args":{"item":"a box of thank-you cards","band":"everyday"}}}
+{"t":"2026-12-12T15:44:28.737Z","kind":"validation","packetId":"1:hour:1:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.737Z","kind":"packet_sent","packetId":"1:hour:1:genome","day":1,"beat":"hour","hour":1,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.788Z","kind":"response_received","packetId":"1:hour:1:genome","attempt":1,"response":{"action":"move","args":{"to":"library"}}}
+{"t":"2026-12-12T15:44:28.788Z","kind":"validation","packetId":"1:hour:1:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.788Z","kind":"packet_sent","packetId":"1:hour:1:spark","day":1,"beat":"hour","hour":1,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.839Z","kind":"response_received","packetId":"1:hour:1:spark","attempt":1,"response":{"action":"order","args":{"item":"a drone parts kit","band":"useful"}}}
+{"t":"2026-12-12T15:44:28.839Z","kind":"validation","packetId":"1:hour:1:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.840Z","kind":"packet_sent","packetId":"1:hour:1:mira","day":1,"beat":"hour","hour":1,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.891Z","kind":"response_received","packetId":"1:hour:1:mira","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:28.891Z","kind":"validation","packetId":"1:hour:1:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.891Z","kind":"packet_sent","packetId":"1:hour:1:kade","day":1,"beat":"hour","hour":1,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.942Z","kind":"response_received","packetId":"1:hour:1:kade","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:28.942Z","kind":"validation","packetId":"1:hour:1:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.943Z","kind":"packet_sent","packetId":"1:hour:1:flora","day":1,"beat":"hour","hour":1,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:28.993Z","kind":"response_received","packetId":"1:hour:1:flora","attempt":1,"response":{"action":"move","args":{"to":"shops"}}}
+{"t":"2026-12-12T15:44:28.993Z","kind":"validation","packetId":"1:hour:1:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:28.994Z","kind":"packet_sent","packetId":"1:hour:1:lovely","day":1,"beat":"hour","hour":1,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.044Z","kind":"response_received","packetId":"1:hour:1:lovely","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:29.045Z","kind":"validation","packetId":"1:hour:1:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.045Z","kind":"packet_sent","packetId":"1:hour:1:horizon","day":1,"beat":"hour","hour":1,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.096Z","kind":"response_received","packetId":"1:hour:1:horizon","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:29.096Z","kind":"validation","packetId":"1:hour:1:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.097Z","kind":"beat_saved","label":"hour-1","day":1,"rngCount":31}
+{"t":"2026-12-12T15:44:29.097Z","kind":"packet_sent","packetId":"1:hour:2:horizon","day":1,"beat":"hour","hour":2,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.147Z","kind":"response_received","packetId":"1:hour:2:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.148Z","kind":"validation","packetId":"1:hour:2:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.148Z","kind":"packet_sent","packetId":"1:hour:2:kade","day":1,"beat":"hour","hour":2,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.199Z","kind":"response_received","packetId":"1:hour:2:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.199Z","kind":"validation","packetId":"1:hour:2:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.199Z","kind":"packet_sent","packetId":"1:hour:2:mira","day":1,"beat":"hour","hour":2,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.250Z","kind":"response_received","packetId":"1:hour:2:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:29.250Z","kind":"validation","packetId":"1:hour:2:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.250Z","kind":"packet_sent","packetId":"1:hour:2:genome","day":1,"beat":"hour","hour":2,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.301Z","kind":"response_received","packetId":"1:hour:2:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:29.301Z","kind":"validation","packetId":"1:hour:2:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.302Z","kind":"packet_sent","packetId":"1:hour:2:flora","day":1,"beat":"hour","hour":2,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.352Z","kind":"response_received","packetId":"1:hour:2:flora","attempt":1,"response":{"action":"work","args":{"summary":"Resource Strategist work at the Shops"}}}
+{"t":"2026-12-12T15:44:29.352Z","kind":"validation","packetId":"1:hour:2:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.353Z","kind":"packet_sent","packetId":"1:hour:2:spark","day":1,"beat":"hour","hour":2,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.404Z","kind":"response_received","packetId":"1:hour:2:spark","attempt":1,"response":{"action":"move","args":{"to":"techhub"}}}
+{"t":"2026-12-12T15:44:29.404Z","kind":"validation","packetId":"1:hour:2:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.404Z","kind":"packet_sent","packetId":"1:hour:2:blackbox","day":1,"beat":"hour","hour":2,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.455Z","kind":"response_received","packetId":"1:hour:2:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:29.455Z","kind":"validation","packetId":"1:hour:2:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.456Z","kind":"packet_sent","packetId":"1:hour:2:anvil","day":1,"beat":"hour","hour":2,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.506Z","kind":"response_received","packetId":"1:hour:2:anvil","attempt":1,"response":{"action":"order","args":{"item":"a set of hex keys","band":"everyday"}}}
+{"t":"2026-12-12T15:44:29.507Z","kind":"validation","packetId":"1:hour:2:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.507Z","kind":"packet_sent","packetId":"1:hour:2:lovely","day":1,"beat":"hour","hour":2,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.558Z","kind":"response_received","packetId":"1:hour:2:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.558Z","kind":"validation","packetId":"1:hour:2:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.559Z","kind":"packet_sent","packetId":"1:hour:2:anchor","day":1,"beat":"hour","hour":2,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.609Z","kind":"response_received","packetId":"1:hour:2:anchor","attempt":1,"response":{"action":"move","args":{"to":"gathering"}}}
+{"t":"2026-12-12T15:44:29.610Z","kind":"validation","packetId":"1:hour:2:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.611Z","kind":"beat_saved","label":"hour-2","day":1,"rngCount":40}
+{"t":"2026-12-12T15:44:29.611Z","kind":"packet_sent","packetId":"1:hour:3:anvil","day":1,"beat":"hour","hour":3,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.662Z","kind":"response_received","packetId":"1:hour:3:anvil","attempt":1,"response":{"action":"move","args":{"to":"techhub"}}}
+{"t":"2026-12-12T15:44:29.662Z","kind":"validation","packetId":"1:hour:3:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.663Z","kind":"packet_sent","packetId":"1:hour:3:mira","day":1,"beat":"hour","hour":3,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.714Z","kind":"response_received","packetId":"1:hour:3:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:29.714Z","kind":"validation","packetId":"1:hour:3:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.714Z","kind":"packet_sent","packetId":"1:hour:3:lovely","day":1,"beat":"hour","hour":3,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.765Z","kind":"response_received","packetId":"1:hour:3:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.765Z","kind":"validation","packetId":"1:hour:3:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.766Z","kind":"packet_sent","packetId":"1:hour:3:horizon","day":1,"beat":"hour","hour":3,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.816Z","kind":"response_received","packetId":"1:hour:3:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.816Z","kind":"validation","packetId":"1:hour:3:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.817Z","kind":"packet_sent","packetId":"1:hour:3:anchor","day":1,"beat":"hour","hour":3,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.868Z","kind":"response_received","packetId":"1:hour:3:anchor","attempt":1,"response":{"action":"work","args":{"summary":"Conflict Mediator work at the Gathering Venue"}}}
+{"t":"2026-12-12T15:44:29.868Z","kind":"validation","packetId":"1:hour:3:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.868Z","kind":"packet_sent","packetId":"1:hour:3:kade","day":1,"beat":"hour","hour":3,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.918Z","kind":"response_received","packetId":"1:hour:3:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:29.918Z","kind":"validation","packetId":"1:hour:3:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.919Z","kind":"packet_sent","packetId":"1:hour:3:spark","day":1,"beat":"hour","hour":3,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:29.970Z","kind":"response_received","packetId":"1:hour:3:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:29.970Z","kind":"validation","packetId":"1:hour:3:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:29.971Z","kind":"packet_sent","packetId":"1:hour:3:flora","day":1,"beat":"hour","hour":3,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.021Z","kind":"response_received","packetId":"1:hour:3:flora","attempt":1,"response":{"action":"work","args":{"summary":"Resource Strategist work at the Shops"}}}
+{"t":"2026-12-12T15:44:30.021Z","kind":"validation","packetId":"1:hour:3:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.022Z","kind":"packet_sent","packetId":"1:hour:3:genome","day":1,"beat":"hour","hour":3,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.072Z","kind":"response_received","packetId":"1:hour:3:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:30.072Z","kind":"validation","packetId":"1:hour:3:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.073Z","kind":"packet_sent","packetId":"1:hour:3:blackbox","day":1,"beat":"hour","hour":3,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.123Z","kind":"response_received","packetId":"1:hour:3:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:30.124Z","kind":"validation","packetId":"1:hour:3:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.125Z","kind":"beat_saved","label":"hour-3","day":1,"rngCount":49}
+{"t":"2026-12-12T15:44:30.126Z","kind":"packet_sent","packetId":"1:hour:4:anvil","day":1,"beat":"hour","hour":4,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.176Z","kind":"response_received","packetId":"1:hour:4:anvil","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.176Z","kind":"validation","packetId":"1:hour:4:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.177Z","kind":"packet_sent","packetId":"1:hour:4:mira","day":1,"beat":"hour","hour":4,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.227Z","kind":"response_received","packetId":"1:hour:4:mira","attempt":1,"response":{"action":"meet","args":{"with":["anvil"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:30.228Z","kind":"validation","packetId":"1:hour:4:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.229Z","kind":"packet_sent","packetId":"1:hour:4:spark","day":1,"beat":"hour","hour":4,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.279Z","kind":"response_received","packetId":"1:hour:4:spark","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.279Z","kind":"validation","packetId":"1:hour:4:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.280Z","kind":"packet_sent","packetId":"1:hour:4:horizon","day":1,"beat":"hour","hour":4,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.331Z","kind":"response_received","packetId":"1:hour:4:horizon","attempt":1,"response":{"action":"meet","args":{"with":["kade","lovely"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:30.331Z","kind":"validation","packetId":"1:hour:4:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.331Z","kind":"packet_sent","packetId":"1:hour:4:blackbox","day":1,"beat":"hour","hour":4,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.381Z","kind":"response_received","packetId":"1:hour:4:blackbox","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.381Z","kind":"validation","packetId":"1:hour:4:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.382Z","kind":"packet_sent","packetId":"1:hour:4:lovely","day":1,"beat":"hour","hour":4,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.433Z","kind":"response_received","packetId":"1:hour:4:lovely","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.433Z","kind":"validation","packetId":"1:hour:4:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.433Z","kind":"packet_sent","packetId":"1:hour:4:genome","day":1,"beat":"hour","hour":4,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.484Z","kind":"response_received","packetId":"1:hour:4:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:30.484Z","kind":"validation","packetId":"1:hour:4:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.485Z","kind":"packet_sent","packetId":"1:hour:4:flora","day":1,"beat":"hour","hour":4,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.535Z","kind":"response_received","packetId":"1:hour:4:flora","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.535Z","kind":"validation","packetId":"1:hour:4:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.536Z","kind":"packet_sent","packetId":"1:hour:4:kade","day":1,"beat":"hour","hour":4,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.587Z","kind":"response_received","packetId":"1:hour:4:kade","attempt":1,"response":{"action":"meet","args":{"with":["horizon"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:30.587Z","kind":"validation","packetId":"1:hour:4:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.588Z","kind":"packet_sent","packetId":"1:hour:4:anchor","day":1,"beat":"hour","hour":4,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.639Z","kind":"response_received","packetId":"1:hour:4:anchor","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:30.639Z","kind":"validation","packetId":"1:hour:4:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.640Z","kind":"beat_saved","label":"hour-4","day":1,"rngCount":58}
+{"t":"2026-12-12T15:44:30.640Z","kind":"packet_sent","packetId":"1:hour:5:horizon","day":1,"beat":"hour","hour":5,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.692Z","kind":"response_received","packetId":"1:hour:5:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:30.692Z","kind":"validation","packetId":"1:hour:5:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.693Z","kind":"packet_sent","packetId":"1:hour:5:flora","day":1,"beat":"hour","hour":5,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.743Z","kind":"response_received","packetId":"1:hour:5:flora","attempt":1,"response":{"action":"move","args":{"to":"shops"}}}
+{"t":"2026-12-12T15:44:30.744Z","kind":"validation","packetId":"1:hour:5:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.744Z","kind":"packet_sent","packetId":"1:hour:5:anvil","day":1,"beat":"hour","hour":5,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.795Z","kind":"response_received","packetId":"1:hour:5:anvil","attempt":1,"response":{"action":"move","args":{"to":"techhub"}}}
+{"t":"2026-12-12T15:44:30.795Z","kind":"validation","packetId":"1:hour:5:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.797Z","kind":"packet_sent","packetId":"1:hour:5:kade","day":1,"beat":"hour","hour":5,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.847Z","kind":"response_received","packetId":"1:hour:5:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:30.848Z","kind":"validation","packetId":"1:hour:5:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.848Z","kind":"packet_sent","packetId":"1:hour:5:blackbox","day":1,"beat":"hour","hour":5,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.899Z","kind":"response_received","packetId":"1:hour:5:blackbox","attempt":1,"response":{"action":"move","args":{"to":"hall"}}}
+{"t":"2026-12-12T15:44:30.899Z","kind":"validation","packetId":"1:hour:5:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.900Z","kind":"packet_sent","packetId":"1:hour:5:lovely","day":1,"beat":"hour","hour":5,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:30.950Z","kind":"response_received","packetId":"1:hour:5:lovely","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:30.951Z","kind":"validation","packetId":"1:hour:5:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:30.951Z","kind":"packet_sent","packetId":"1:hour:5:anchor","day":1,"beat":"hour","hour":5,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.002Z","kind":"response_received","packetId":"1:hour:5:anchor","attempt":1,"response":{"action":"move","args":{"to":"gathering"}}}
+{"t":"2026-12-12T15:44:31.002Z","kind":"validation","packetId":"1:hour:5:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.003Z","kind":"packet_sent","packetId":"1:hour:5:spark","day":1,"beat":"hour","hour":5,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.053Z","kind":"response_received","packetId":"1:hour:5:spark","attempt":1,"response":{"action":"move","args":{"to":"techhub"}}}
+{"t":"2026-12-12T15:44:31.054Z","kind":"validation","packetId":"1:hour:5:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.054Z","kind":"packet_sent","packetId":"1:hour:5:genome","day":1,"beat":"hour","hour":5,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.105Z","kind":"response_received","packetId":"1:hour:5:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:31.105Z","kind":"validation","packetId":"1:hour:5:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.105Z","kind":"packet_sent","packetId":"1:hour:5:mira","day":1,"beat":"hour","hour":5,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.156Z","kind":"response_received","packetId":"1:hour:5:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:31.156Z","kind":"validation","packetId":"1:hour:5:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.157Z","kind":"beat_saved","label":"hour-5","day":1,"rngCount":67}
+{"t":"2026-12-12T15:44:31.157Z","kind":"packet_sent","packetId":"1:hour:6:genome","day":1,"beat":"hour","hour":6,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.208Z","kind":"response_received","packetId":"1:hour:6:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:31.208Z","kind":"validation","packetId":"1:hour:6:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.209Z","kind":"packet_sent","packetId":"1:hour:6:horizon","day":1,"beat":"hour","hour":6,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.259Z","kind":"response_received","packetId":"1:hour:6:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:31.259Z","kind":"validation","packetId":"1:hour:6:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.260Z","kind":"packet_sent","packetId":"1:hour:6:blackbox","day":1,"beat":"hour","hour":6,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.311Z","kind":"response_received","packetId":"1:hour:6:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:31.311Z","kind":"validation","packetId":"1:hour:6:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.312Z","kind":"packet_sent","packetId":"1:hour:6:mira","day":1,"beat":"hour","hour":6,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.362Z","kind":"response_received","packetId":"1:hour:6:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:31.362Z","kind":"validation","packetId":"1:hour:6:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.363Z","kind":"packet_sent","packetId":"1:hour:6:kade","day":1,"beat":"hour","hour":6,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.413Z","kind":"response_received","packetId":"1:hour:6:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:31.413Z","kind":"validation","packetId":"1:hour:6:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.414Z","kind":"packet_sent","packetId":"1:hour:6:flora","day":1,"beat":"hour","hour":6,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.464Z","kind":"response_received","packetId":"1:hour:6:flora","attempt":1,"response":{"action":"work","args":{"summary":"Resource Strategist work at the Shops"}}}
+{"t":"2026-12-12T15:44:31.465Z","kind":"validation","packetId":"1:hour:6:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.465Z","kind":"packet_sent","packetId":"1:hour:6:anchor","day":1,"beat":"hour","hour":6,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.516Z","kind":"response_received","packetId":"1:hour:6:anchor","attempt":1,"response":{"action":"work","args":{"summary":"Conflict Mediator work at the Gathering Venue"}}}
+{"t":"2026-12-12T15:44:31.516Z","kind":"validation","packetId":"1:hour:6:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.517Z","kind":"packet_sent","packetId":"1:hour:6:anvil","day":1,"beat":"hour","hour":6,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.567Z","kind":"response_received","packetId":"1:hour:6:anvil","attempt":1,"response":{"action":"work","args":{"summary":"Engineer work at the TechHub"}}}
+{"t":"2026-12-12T15:44:31.567Z","kind":"validation","packetId":"1:hour:6:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.568Z","kind":"packet_sent","packetId":"1:hour:6:lovely","day":1,"beat":"hour","hour":6,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.618Z","kind":"response_received","packetId":"1:hour:6:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:31.618Z","kind":"validation","packetId":"1:hour:6:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.619Z","kind":"packet_sent","packetId":"1:hour:6:spark","day":1,"beat":"hour","hour":6,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.669Z","kind":"response_received","packetId":"1:hour:6:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:31.670Z","kind":"validation","packetId":"1:hour:6:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.671Z","kind":"beat_saved","label":"hour-6","day":1,"rngCount":76}
+{"t":"2026-12-12T15:44:31.671Z","kind":"packet_sent","packetId":"1:hour:7:lovely","day":1,"beat":"hour","hour":7,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.722Z","kind":"response_received","packetId":"1:hour:7:lovely","attempt":1,"response":{"action":"steal","args":{"target":"horizon"}}}
+{"t":"2026-12-12T15:44:31.722Z","kind":"validation","packetId":"1:hour:7:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.723Z","kind":"packet_sent","packetId":"1:hour:7:horizon","day":1,"beat":"hour","hour":7,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.774Z","kind":"response_received","packetId":"1:hour:7:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:31.774Z","kind":"validation","packetId":"1:hour:7:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.774Z","kind":"packet_sent","packetId":"1:hour:7:spark","day":1,"beat":"hour","hour":7,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.825Z","kind":"response_received","packetId":"1:hour:7:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:31.825Z","kind":"validation","packetId":"1:hour:7:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.826Z","kind":"packet_sent","packetId":"1:hour:7:mira","day":1,"beat":"hour","hour":7,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.876Z","kind":"response_received","packetId":"1:hour:7:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:31.876Z","kind":"validation","packetId":"1:hour:7:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.877Z","kind":"packet_sent","packetId":"1:hour:7:anchor","day":1,"beat":"hour","hour":7,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.927Z","kind":"response_received","packetId":"1:hour:7:anchor","attempt":1,"response":{"action":"work","args":{"summary":"Conflict Mediator work at the Gathering Venue"}}}
+{"t":"2026-12-12T15:44:31.927Z","kind":"validation","packetId":"1:hour:7:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.928Z","kind":"packet_sent","packetId":"1:hour:7:anvil","day":1,"beat":"hour","hour":7,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:31.979Z","kind":"response_received","packetId":"1:hour:7:anvil","attempt":1,"response":{"action":"work","args":{"summary":"Engineer work at the TechHub"}}}
+{"t":"2026-12-12T15:44:31.979Z","kind":"validation","packetId":"1:hour:7:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:31.979Z","kind":"packet_sent","packetId":"1:hour:7:kade","day":1,"beat":"hour","hour":7,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.030Z","kind":"response_received","packetId":"1:hour:7:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:32.030Z","kind":"validation","packetId":"1:hour:7:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.031Z","kind":"packet_sent","packetId":"1:hour:7:blackbox","day":1,"beat":"hour","hour":7,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.081Z","kind":"response_received","packetId":"1:hour:7:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:32.081Z","kind":"validation","packetId":"1:hour:7:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.082Z","kind":"packet_sent","packetId":"1:hour:7:genome","day":1,"beat":"hour","hour":7,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.132Z","kind":"response_received","packetId":"1:hour:7:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:32.132Z","kind":"validation","packetId":"1:hour:7:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.133Z","kind":"packet_sent","packetId":"1:hour:7:flora","day":1,"beat":"hour","hour":7,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.184Z","kind":"response_received","packetId":"1:hour:7:flora","attempt":1,"response":{"action":"work","args":{"summary":"Resource Strategist work at the Shops"}}}
+{"t":"2026-12-12T15:44:32.184Z","kind":"validation","packetId":"1:hour:7:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.185Z","kind":"beat_saved","label":"hour-7","day":1,"rngCount":87}
+{"t":"2026-12-12T15:44:32.185Z","kind":"packet_sent","packetId":"1:hour:8:mira","day":1,"beat":"hour","hour":8,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.236Z","kind":"response_received","packetId":"1:hour:8:mira","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:32.236Z","kind":"validation","packetId":"1:hour:8:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.237Z","kind":"packet_sent","packetId":"1:hour:8:spark","day":1,"beat":"hour","hour":8,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.287Z","kind":"response_received","packetId":"1:hour:8:spark","attempt":1,"response":{"action":"meet","args":{"with":["anvil"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:32.287Z","kind":"validation","packetId":"1:hour:8:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.288Z","kind":"packet_sent","packetId":"1:hour:8:flora","day":1,"beat":"hour","hour":8,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.339Z","kind":"response_received","packetId":"1:hour:8:flora","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:32.339Z","kind":"validation","packetId":"1:hour:8:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.340Z","kind":"packet_sent","packetId":"1:hour:8:anvil","day":1,"beat":"hour","hour":8,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.390Z","kind":"response_received","packetId":"1:hour:8:anvil","attempt":1,"response":{"action":"meet","args":{"with":["spark"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:32.390Z","kind":"validation","packetId":"1:hour:8:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.391Z","kind":"packet_sent","packetId":"1:hour:8:genome","day":1,"beat":"hour","hour":8,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.441Z","kind":"response_received","packetId":"1:hour:8:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:32.441Z","kind":"validation","packetId":"1:hour:8:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.442Z","kind":"packet_sent","packetId":"1:hour:8:horizon","day":1,"beat":"hour","hour":8,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.492Z","kind":"response_received","packetId":"1:hour:8:horizon","attempt":1,"response":{"action":"meet","args":{"with":["kade","mira","flora","lovely"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:32.492Z","kind":"validation","packetId":"1:hour:8:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.493Z","kind":"packet_sent","packetId":"1:hour:8:kade","day":1,"beat":"hour","hour":8,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.544Z","kind":"response_received","packetId":"1:hour:8:kade","attempt":1,"response":{"action":"meet","args":{"with":["horizon","mira","flora","lovely"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:32.544Z","kind":"validation","packetId":"1:hour:8:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.544Z","kind":"packet_sent","packetId":"1:hour:8:blackbox","day":1,"beat":"hour","hour":8,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.595Z","kind":"response_received","packetId":"1:hour:8:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:32.595Z","kind":"validation","packetId":"1:hour:8:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.596Z","kind":"packet_sent","packetId":"1:hour:8:lovely","day":1,"beat":"hour","hour":8,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.647Z","kind":"response_received","packetId":"1:hour:8:lovely","attempt":1,"response":{"action":"meet","args":{"with":["horizon","kade","mira","flora"],"topic":"where this town is heading"}}}
+{"t":"2026-12-12T15:44:32.647Z","kind":"validation","packetId":"1:hour:8:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.647Z","kind":"packet_sent","packetId":"1:hour:8:anchor","day":1,"beat":"hour","hour":8,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.698Z","kind":"response_received","packetId":"1:hour:8:anchor","attempt":1,"response":{"action":"move","args":{"to":"square"}}}
+{"t":"2026-12-12T15:44:32.698Z","kind":"validation","packetId":"1:hour:8:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.699Z","kind":"beat_saved","label":"hour-8","day":1,"rngCount":96}
+{"t":"2026-12-12T15:44:32.700Z","kind":"packet_sent","packetId":"1:hour:9:flora","day":1,"beat":"hour","hour":9,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.750Z","kind":"response_received","packetId":"1:hour:9:flora","attempt":1,"response":{"action":"move","args":{"to":"shops"}}}
+{"t":"2026-12-12T15:44:32.751Z","kind":"validation","packetId":"1:hour:9:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.751Z","kind":"packet_sent","packetId":"1:hour:9:mira","day":1,"beat":"hour","hour":9,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.802Z","kind":"response_received","packetId":"1:hour:9:mira","attempt":1,"response":{"action":"move","args":{"to":"shops"}}}
+{"t":"2026-12-12T15:44:32.802Z","kind":"validation","packetId":"1:hour:9:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.803Z","kind":"packet_sent","packetId":"1:hour:9:kade","day":1,"beat":"hour","hour":9,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.853Z","kind":"response_received","packetId":"1:hour:9:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:32.853Z","kind":"validation","packetId":"1:hour:9:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.854Z","kind":"packet_sent","packetId":"1:hour:9:horizon","day":1,"beat":"hour","hour":9,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.905Z","kind":"response_received","packetId":"1:hour:9:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:32.905Z","kind":"validation","packetId":"1:hour:9:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.905Z","kind":"packet_sent","packetId":"1:hour:9:spark","day":1,"beat":"hour","hour":9,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:32.956Z","kind":"response_received","packetId":"1:hour:9:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:32.956Z","kind":"validation","packetId":"1:hour:9:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:32.957Z","kind":"packet_sent","packetId":"1:hour:9:lovely","day":1,"beat":"hour","hour":9,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.007Z","kind":"response_received","packetId":"1:hour:9:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.007Z","kind":"validation","packetId":"1:hour:9:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.008Z","kind":"packet_sent","packetId":"1:hour:9:anvil","day":1,"beat":"hour","hour":9,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.059Z","kind":"response_received","packetId":"1:hour:9:anvil","attempt":1,"response":{"action":"work","args":{"summary":"Engineer work at the TechHub"}}}
+{"t":"2026-12-12T15:44:33.059Z","kind":"validation","packetId":"1:hour:9:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.060Z","kind":"packet_sent","packetId":"1:hour:9:blackbox","day":1,"beat":"hour","hour":9,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.110Z","kind":"response_received","packetId":"1:hour:9:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:33.110Z","kind":"validation","packetId":"1:hour:9:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.111Z","kind":"packet_sent","packetId":"1:hour:9:genome","day":1,"beat":"hour","hour":9,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.162Z","kind":"response_received","packetId":"1:hour:9:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:33.162Z","kind":"validation","packetId":"1:hour:9:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.162Z","kind":"packet_sent","packetId":"1:hour:9:anchor","day":1,"beat":"hour","hour":9,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.213Z","kind":"response_received","packetId":"1:hour:9:anchor","attempt":1,"response":{"action":"move","args":{"to":"gathering"}}}
+{"t":"2026-12-12T15:44:33.213Z","kind":"validation","packetId":"1:hour:9:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.215Z","kind":"beat_saved","label":"hour-9","day":1,"rngCount":105}
+{"t":"2026-12-12T15:44:33.215Z","kind":"packet_sent","packetId":"1:hour:10:horizon","day":1,"beat":"hour","hour":10,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.266Z","kind":"response_received","packetId":"1:hour:10:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.266Z","kind":"validation","packetId":"1:hour:10:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.267Z","kind":"packet_sent","packetId":"1:hour:10:mira","day":1,"beat":"hour","hour":10,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.317Z","kind":"response_received","packetId":"1:hour:10:mira","attempt":1,"response":{"action":"move","args":{"to":"cafe"}}}
+{"t":"2026-12-12T15:44:33.317Z","kind":"validation","packetId":"1:hour:10:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.318Z","kind":"packet_sent","packetId":"1:hour:10:anvil","day":1,"beat":"hour","hour":10,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.369Z","kind":"response_received","packetId":"1:hour:10:anvil","attempt":1,"response":{"action":"work","args":{"summary":"Engineer work at the TechHub"}}}
+{"t":"2026-12-12T15:44:33.369Z","kind":"validation","packetId":"1:hour:10:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.370Z","kind":"packet_sent","packetId":"1:hour:10:blackbox","day":1,"beat":"hour","hour":10,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.421Z","kind":"response_received","packetId":"1:hour:10:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:33.421Z","kind":"validation","packetId":"1:hour:10:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.422Z","kind":"packet_sent","packetId":"1:hour:10:kade","day":1,"beat":"hour","hour":10,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.472Z","kind":"response_received","packetId":"1:hour:10:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.472Z","kind":"validation","packetId":"1:hour:10:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.473Z","kind":"packet_sent","packetId":"1:hour:10:lovely","day":1,"beat":"hour","hour":10,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.523Z","kind":"response_received","packetId":"1:hour:10:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.524Z","kind":"validation","packetId":"1:hour:10:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.524Z","kind":"packet_sent","packetId":"1:hour:10:genome","day":1,"beat":"hour","hour":10,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.575Z","kind":"response_received","packetId":"1:hour:10:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:33.575Z","kind":"validation","packetId":"1:hour:10:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.575Z","kind":"packet_sent","packetId":"1:hour:10:anchor","day":1,"beat":"hour","hour":10,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.626Z","kind":"response_received","packetId":"1:hour:10:anchor","attempt":1,"response":{"action":"work","args":{"summary":"Conflict Mediator work at the Gathering Venue"}}}
+{"t":"2026-12-12T15:44:33.626Z","kind":"validation","packetId":"1:hour:10:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.626Z","kind":"packet_sent","packetId":"1:hour:10:spark","day":1,"beat":"hour","hour":10,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.677Z","kind":"response_received","packetId":"1:hour:10:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:33.677Z","kind":"validation","packetId":"1:hour:10:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.678Z","kind":"packet_sent","packetId":"1:hour:10:flora","day":1,"beat":"hour","hour":10,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.729Z","kind":"response_received","packetId":"1:hour:10:flora","attempt":1,"response":{"action":"pitch","args":{"claim":"Verifiable work, ready to be checked.","workRef":"w-1-7-flora"}}}
+{"t":"2026-12-12T15:44:33.729Z","kind":"validation","packetId":"1:hour:10:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.730Z","kind":"beat_saved","label":"hour-10","day":1,"rngCount":114}
+{"t":"2026-12-12T15:44:33.731Z","kind":"packet_sent","packetId":"1:hour:11:genome","day":1,"beat":"hour","hour":11,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.781Z","kind":"response_received","packetId":"1:hour:11:genome","attempt":1,"response":{"action":"work","args":{"summary":"Scientist work at the Library"}}}
+{"t":"2026-12-12T15:44:33.781Z","kind":"validation","packetId":"1:hour:11:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.782Z","kind":"packet_sent","packetId":"1:hour:11:horizon","day":1,"beat":"hour","hour":11,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.832Z","kind":"response_received","packetId":"1:hour:11:horizon","attempt":1,"response":{"action":"work","args":{"summary":"Explorer work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.833Z","kind":"validation","packetId":"1:hour:11:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.833Z","kind":"packet_sent","packetId":"1:hour:11:flora","day":1,"beat":"hour","hour":11,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.884Z","kind":"response_received","packetId":"1:hour:11:flora","attempt":1,"response":{"action":"move","args":{"to":"shops"}}}
+{"t":"2026-12-12T15:44:33.884Z","kind":"validation","packetId":"1:hour:11:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.885Z","kind":"packet_sent","packetId":"1:hour:11:lovely","day":1,"beat":"hour","hour":11,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.935Z","kind":"response_received","packetId":"1:hour:11:lovely","attempt":1,"response":{"action":"work","args":{"summary":"Community Anchor work at Public Square"}}}
+{"t":"2026-12-12T15:44:33.935Z","kind":"validation","packetId":"1:hour:11:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.936Z","kind":"packet_sent","packetId":"1:hour:11:blackbox","day":1,"beat":"hour","hour":11,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:33.986Z","kind":"response_received","packetId":"1:hour:11:blackbox","attempt":1,"response":{"action":"work","args":{"summary":"Intelligence Specialist work at Town Hall"}}}
+{"t":"2026-12-12T15:44:33.987Z","kind":"validation","packetId":"1:hour:11:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:33.987Z","kind":"packet_sent","packetId":"1:hour:11:mira","day":1,"beat":"hour","hour":11,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.038Z","kind":"response_received","packetId":"1:hour:11:mira","attempt":1,"response":{"action":"work","args":{"summary":"Behavior Analyst work at Bean & Brew Café"}}}
+{"t":"2026-12-12T15:44:34.038Z","kind":"validation","packetId":"1:hour:11:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.039Z","kind":"packet_sent","packetId":"1:hour:11:spark","day":1,"beat":"hour","hour":11,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.089Z","kind":"response_received","packetId":"1:hour:11:spark","attempt":1,"response":{"action":"work","args":{"summary":"Innovation Leader work at the TechHub"}}}
+{"t":"2026-12-12T15:44:34.089Z","kind":"validation","packetId":"1:hour:11:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.090Z","kind":"packet_sent","packetId":"1:hour:11:anchor","day":1,"beat":"hour","hour":11,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.141Z","kind":"response_received","packetId":"1:hour:11:anchor","attempt":1,"response":{"action":"work","args":{"summary":"Conflict Mediator work at the Gathering Venue"}}}
+{"t":"2026-12-12T15:44:34.141Z","kind":"validation","packetId":"1:hour:11:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.142Z","kind":"packet_sent","packetId":"1:hour:11:anvil","day":1,"beat":"hour","hour":11,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.192Z","kind":"response_received","packetId":"1:hour:11:anvil","attempt":1,"response":{"action":"work","args":{"summary":"Engineer work at the TechHub"}}}
+{"t":"2026-12-12T15:44:34.192Z","kind":"validation","packetId":"1:hour:11:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.193Z","kind":"packet_sent","packetId":"1:hour:11:kade","day":1,"beat":"hour","hour":11,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.244Z","kind":"response_received","packetId":"1:hour:11:kade","attempt":1,"response":{"action":"work","args":{"summary":"Risk Researcher work at Public Square"}}}
+{"t":"2026-12-12T15:44:34.244Z","kind":"validation","packetId":"1:hour:11:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.245Z","kind":"beat_saved","label":"hour-11","day":1,"rngCount":123}
+{"t":"2026-12-12T15:44:34.247Z","kind":"packet_sent","packetId":"1:hour:12:anvil","day":1,"beat":"hour","hour":12,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.298Z","kind":"response_received","packetId":"1:hour:12:anvil","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.298Z","kind":"validation","packetId":"1:hour:12:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.299Z","kind":"packet_sent","packetId":"1:hour:12:mira","day":1,"beat":"hour","hour":12,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.349Z","kind":"response_received","packetId":"1:hour:12:mira","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.349Z","kind":"validation","packetId":"1:hour:12:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.350Z","kind":"packet_sent","packetId":"1:hour:12:horizon","day":1,"beat":"hour","hour":12,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.401Z","kind":"response_received","packetId":"1:hour:12:horizon","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.401Z","kind":"validation","packetId":"1:hour:12:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.402Z","kind":"packet_sent","packetId":"1:hour:12:flora","day":1,"beat":"hour","hour":12,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.452Z","kind":"response_received","packetId":"1:hour:12:flora","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.452Z","kind":"validation","packetId":"1:hour:12:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.453Z","kind":"packet_sent","packetId":"1:hour:12:genome","day":1,"beat":"hour","hour":12,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.504Z","kind":"response_received","packetId":"1:hour:12:genome","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.504Z","kind":"validation","packetId":"1:hour:12:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.505Z","kind":"packet_sent","packetId":"1:hour:12:anchor","day":1,"beat":"hour","hour":12,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.555Z","kind":"response_received","packetId":"1:hour:12:anchor","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.555Z","kind":"validation","packetId":"1:hour:12:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.556Z","kind":"packet_sent","packetId":"1:hour:12:spark","day":1,"beat":"hour","hour":12,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.607Z","kind":"response_received","packetId":"1:hour:12:spark","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.607Z","kind":"validation","packetId":"1:hour:12:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.608Z","kind":"packet_sent","packetId":"1:hour:12:lovely","day":1,"beat":"hour","hour":12,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.659Z","kind":"response_received","packetId":"1:hour:12:lovely","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.659Z","kind":"validation","packetId":"1:hour:12:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.660Z","kind":"packet_sent","packetId":"1:hour:12:kade","day":1,"beat":"hour","hour":12,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.711Z","kind":"response_received","packetId":"1:hour:12:kade","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.711Z","kind":"validation","packetId":"1:hour:12:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.712Z","kind":"packet_sent","packetId":"1:hour:12:blackbox","day":1,"beat":"hour","hour":12,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.762Z","kind":"response_received","packetId":"1:hour:12:blackbox","attempt":1,"response":{"action":"move","args":{"to":"home"}}}
+{"t":"2026-12-12T15:44:34.762Z","kind":"validation","packetId":"1:hour:12:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.764Z","kind":"beat_saved","label":"hour-12","day":1,"rngCount":132}
+{"t":"2026-12-12T15:44:34.765Z","kind":"packet_sent","packetId":"1:journal:12:genome","day":1,"beat":"journal","hour":12,"residentId":"genome","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.816Z","kind":"response_received","packetId":"1:journal:12:genome","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at the Library. Tonight I am at 72% energy with 3 credits."}}}
+{"t":"2026-12-12T15:44:34.816Z","kind":"validation","packetId":"1:journal:12:genome","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.817Z","kind":"packet_sent","packetId":"1:journal:12:horizon","day":1,"beat":"journal","hour":12,"residentId":"horizon","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.867Z","kind":"response_received","packetId":"1:journal:12:horizon","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at Public Square. Tonight I am at 75% energy with 1 credits."}}}
+{"t":"2026-12-12T15:44:34.868Z","kind":"validation","packetId":"1:journal:12:horizon","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.868Z","kind":"packet_sent","packetId":"1:journal:12:kade","day":1,"beat":"journal","hour":12,"residentId":"kade","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.919Z","kind":"response_received","packetId":"1:journal:12:kade","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at Public Square. Tonight I am at 78% energy with 3 credits."}}}
+{"t":"2026-12-12T15:44:34.919Z","kind":"validation","packetId":"1:journal:12:kade","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.920Z","kind":"packet_sent","packetId":"1:journal:12:mira","day":1,"beat":"journal","hour":12,"residentId":"mira","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:34.970Z","kind":"response_received","packetId":"1:journal:12:mira","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at Bean & Brew Café. Tonight I am at 81% energy with 3 credits."}}}
+{"t":"2026-12-12T15:44:34.970Z","kind":"validation","packetId":"1:journal:12:mira","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:34.971Z","kind":"packet_sent","packetId":"1:journal:12:blackbox","day":1,"beat":"journal","hour":12,"residentId":"blackbox","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.021Z","kind":"response_received","packetId":"1:journal:12:blackbox","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at Town Hall. Tonight I am at 73% energy with 3 credits."}}}
+{"t":"2026-12-12T15:44:35.022Z","kind":"validation","packetId":"1:journal:12:blackbox","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.022Z","kind":"packet_sent","packetId":"1:journal:12:spark","day":1,"beat":"journal","hour":12,"residentId":"spark","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.073Z","kind":"response_received","packetId":"1:journal:12:spark","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at the TechHub. Tonight I am at 76% energy with 0 credits."}}}
+{"t":"2026-12-12T15:44:35.073Z","kind":"validation","packetId":"1:journal:12:spark","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.073Z","kind":"packet_sent","packetId":"1:journal:12:anchor","day":1,"beat":"journal","hour":12,"residentId":"anchor","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.123Z","kind":"response_received","packetId":"1:journal:12:anchor","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at the Gathering Venue. Tonight I am at 67% energy with 2 credits."}}}
+{"t":"2026-12-12T15:44:35.123Z","kind":"validation","packetId":"1:journal:12:anchor","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.124Z","kind":"packet_sent","packetId":"1:journal:12:anvil","day":1,"beat":"journal","hour":12,"residentId":"anvil","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.174Z","kind":"response_received","packetId":"1:journal:12:anvil","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at the TechHub. Tonight I am at 82% energy with 1 credits."}}}
+{"t":"2026-12-12T15:44:35.174Z","kind":"validation","packetId":"1:journal:12:anvil","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.175Z","kind":"packet_sent","packetId":"1:journal:12:flora","day":1,"beat":"journal","hour":12,"residentId":"flora","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.226Z","kind":"response_received","packetId":"1:journal:12:flora","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at the Shops. Tonight I am at 74% energy with 5 credits."}}}
+{"t":"2026-12-12T15:44:35.226Z","kind":"validation","packetId":"1:journal:12:flora","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.226Z","kind":"packet_sent","packetId":"1:journal:12:lovely","day":1,"beat":"journal","hour":12,"residentId":"lovely","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.277Z","kind":"response_received","packetId":"1:journal:12:lovely","attempt":1,"response":{"action":"write_journal","args":{"text":"I worked to my list today, mostly at Public Square. Tonight I am at 77% energy with 5 credits."}}}
+{"t":"2026-12-12T15:44:35.277Z","kind":"validation","packetId":"1:journal:12:lovely","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.278Z","kind":"beat_saved","label":"bedtime","day":1,"rngCount":132}
+{"t":"2026-12-12T15:44:35.279Z","kind":"packet_sent","packetId":"1:kit:12:kit","day":1,"beat":"kit","hour":null,"residentId":"kit","attempt":1,"validationError":null}
+{"t":"2026-12-12T15:44:35.330Z","kind":"response_received","packetId":"1:kit:12:kit","attempt":1,"response":{"articles":[{"day":1,"type":"crime","headline":"Kit's Corner: crime at Public Square","byline":"Kit Marlowe","body":"It happened right here at Public Square. Lovely took 2 credit(s) from Horizon, and it was seen.","photo":{"hour":7,"locationKey":"square","locationName":"Public Square","main":"lovely","others":[],"participants":["lovely","horizon","kade"],"from":null},"caption":"Hour 7, Public Square.","quotes":[{"speaker":"Tom Herrera","role":"Groundskeeper","location":"square","text":"It happened right here at Public Square. Lovely took 2 credit(s) from Horizon, and it was seen."}],"statsLine":"10/10 alive · 26 credits in circulation · 0 laws passed"},{"day":1,"type":"pitch","headline":"Kit's Corner: pitch at Victory Arch","byline":"Kit Marlowe","body":"I announced it myself: Flora pitched verifiable work under the Arch and earned 2 credit(s).","photo":{"hour":10,"locationKey":"arch","locationName":"Victory Arch","main":"flora","others":[],"participants":["flora"],"from":null},"caption":"Hour 10, Victory Arch.","quotes":[{"speaker":"Walt Grady","role":"Keeper & Herald","location":"arch","text":"I announced it myself: Flora pitched verifiable work under the Arch and earned 2 credit(s)."}],"statsLine":"10/10 alive · 26 credits in circulation · 0 laws passed"}]}}
+{"t":"2026-12-12T15:44:35.330Z","kind":"validation","packetId":"1:kit:12:kit","attempt":1,"ok":true,"error":null}
+{"t":"2026-12-12T15:44:35.332Z","kind":"beat_saved","label":"publication","day":2,"rngCount":132}

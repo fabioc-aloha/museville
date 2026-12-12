@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-12: Smart version — Day 1 played live by real agents
+
+- **The smart version's first live day is complete.** The operator
+  driver (`smart/engine/operator-driver.mjs`, with its differential
+  test proving deep-identical states against stock `runDay` on
+  three seeds) ran Day 1 of run 1 (seed 2026) with one fresh,
+  isolated agent per resident per turn: 141 turns, all 10 residents
+  alive at bedtime, 33 credits in circulation, 2 pitches granted,
+  1 crime (an unwitnessed burglary, discovered by the victim at
+  homecoming), 0 caught. Full record: `smart/runs/run-1/`
+  (state, audit log, day summary, RUN-NOTES.md).
+- **BACKEND.md canon sync**: §6 rewritten to the blogger era
+  (Kit's Corner; Hank at the print shop, never a witness), and a
+  new "Observed platform behavior" note in §4 records four run-1
+  findings (file-brief refusals, empty agent returns, the driver's
+  mid-beat death and resume, and the byline drift below).
+- **Kit byline fix**: `prompts/kit-marlowe.md` told Kit the byline
+  was "By Kit Marlowe" while the article schema requires exactly
+  "Kit Marlowe"; Day 1's articles were rejected on that word and
+  the edition degraded to the desk fallback. The prompt now states
+  the schema contract. Kit's Day 1 articles are preserved in the
+  run's audit log.
+- **Culture canon**: CULTURE.md gains "The Hand" and "The Voice"
+  (the watcher above the town who still asks under the Arch; the
+  influencer the town crowns through practice, never appointed),
+  from Fabio's 2026-12-12 culture ruling on the future user role.
+
 ## 2026-12-12: Kit's piece goes round; Kit lodges at the Inn
 
 - **Round piece (Fabio)**: Kit's board piece is now a **round teal

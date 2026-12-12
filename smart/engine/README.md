@@ -61,6 +61,61 @@ the same way once per day, from the engine's newsworthy-event list
 `../schemas/gazette-article.schema.json`. See `../BACKEND.md` for the
 platform layer this relies on — and the parts that stay a black box.
 
+## The operator driver (step machine, file rendezvous)
+
+`operator-driver.mjs` is the same day loop as `runDay`, re-implemented
+as resumable steps (`stepPlanning`, `stepHour`, `stepBedtime`,
+`stepPublication`) on top of the engine's exported `buildPacket` /
+`validateAction` / `applyAction`, so an external operator — a Muse
+session dispatching isolated subagents, which no Node process can
+do — can run a day packet by packet:
+
+```bash
+node engine/operator-driver.mjs ../runs/<run-id> --seed 42 --days 1
+# answers arrive in <run-id>/inbox/response.json as { packetId, response }
+```
+
+Run directory: `state.json` (town state, saved atomically at beat
+boundaries per ../ENGINE.md §11 — an interrupted beat replays from
+its start), `outbox/packet.json` (the pending packet envelope:
+packetId, day/beat/hour, resident, attempt, validationError, packet),
+`inbox/response.json`, `audit.jsonl` (every packet sent, response
+received, and validation outcome — ../BACKEND.md §9), and
+`driver-progress.json` (operator bookkeeping: resume cursor, the
+RNG draw count of `makeCountedRng` — an output-identical mulberry32
+with an explicit counter, so one stream continues across processes —
+and the day's accumulated news list).
+
+Validation mirrors `runDay`: an invalid response is re-asked once
+with the error noted in the envelope metadata (the packet itself is
+re-sent byte-identical), then the resident idles / falls back.
+
+**Kit seam.** Stock `runDay` never calls Kit: its publication beat
+records `lastEdition.events` and appends formulaic archive lines.
+The driver (default `--kit agent`) surfaces a Kit packet at that
+seam — newsworthy events with participant refs, location-matched
+crew witness statements, publishable town context (caught counter
+only), previous headlines (../ENGINE.md §10.2) — and accepts
+`{ articles: [...] }`, each article checked against
+`../schemas/gazette-article.schema.json`. Accepted articles become
+the edition (archive + `lastEdition.articles`); an unusable response
+degrades to the desk fallback (§4.3). `--kit template` reproduces
+stock behavior and exists for the differential test.
+
+**Packet extension.** Journal-beat packets gain `ownActionLogToday`
+(the resident's own action-log entries for today): ../ENGINE.md §3.3
+gives the journal packet the resident's full day including its own
+actions, which `buildPacket` does not carry. Nothing else is added;
+a fresh agent answers from packet + character sheet alone.
+
+**Tests.** `operator-diff-test.mjs` runs 15 days through both
+`runDay` and the driver on one seed and demands deep-identical final
+states (seeds 42, 7, 2026 verified). `operator-live-proof.mjs` runs
+Day 1 through the files alone with `fake-operator.mjs` answering —
+including one deliberately invalid response to prove the retry path
+— and asserts the audit trail, the Kit articles in the archive, and
+the Day-2 resume cursor.
+
 ## Parity notes
 
 - All numbers come from the shipped page (ENGINE.md §12): pitch +2,
