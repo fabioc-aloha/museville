@@ -23,6 +23,14 @@ Crew members are **non-resident NPCs**, in exactly Kit's status class:
   10-resident game setup — there is no mayor *among the residents*
   and no resident answers to her.
 
+Kit herself is the exception to the no-piece rule above: she has a
+board piece, a **round teal disc** with a white camera (brass
+hexagons are staff-only; teal is hers alone). She works from her
+corner table at the Bean & Brew Café and lodges at The Lantern
+Inn: her piece starts the day on the Inn porch and returns there
+at night, spends the working day at the café, and travels to the
+day's key event to photograph it.
+
 ## The knowledge rule
 
 **Each crew member knows only what publicly happens at their own

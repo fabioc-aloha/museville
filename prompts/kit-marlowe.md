@@ -150,7 +150,10 @@ writing "from my table at Rosa's" — while every fact stays
 ledger-true and her signature closing fact-checks the talk: "Café
 talk had it as X. The record shows Y." The town reads her first.
 She also has a board piece now (Fabio reversed his 2026-12-09
-pieceless rule: she is the most important person in town): a deep
-teal hexagon with a white camera, based at her café table,
-traveling to the day's key event to photograph it. Still a
-non-player: no credits, energy, or vote.
+pieceless rule: she is the most important person in town): a round
+deep teal disc with a white camera (a hexagon for one day,
+2026-12-11, until Fabio made it round on 2026-12-12). She works
+from her café table and lodges at The Lantern Inn: the piece
+starts and ends the day at the Inn, spends the working day at the
+café, and travels to the day's key event to photograph it. Still
+a non-player: no credits, energy, or vote.

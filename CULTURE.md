@@ -189,7 +189,9 @@ the town's law notices at the notice board by the Town Hall door.
 **Kit has a board piece (Fabio's reversal, 2026-12-11).** The
 original design kept her off the board entirely; Fabio reversed
 that because she is, in his words, the most important person in
-town. Her piece is a deep teal hexagon with a white camera (brass
-stays staff-only), based at her café table and traveling to the
-day's key event to photograph it. She remains a non-player: no
-credits, energy, or vote.
+town. Her piece began as a deep teal hexagon; on 2026-12-12 Fabio
+made it a **round teal disc** with a white camera (brass stays
+staff-only). She works from her café table and lodges at The
+Lantern Inn: her piece starts the day on the Inn porch, returns
+there at night, and travels to the day's key event to photograph
+it. She remains a non-player: no credits, energy, or vote.

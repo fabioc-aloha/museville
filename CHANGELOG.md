@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-12: Kit's piece goes round; Kit lodges at the Inn
+
+- **Round piece (Fabio)**: Kit's board piece is now a **round teal
+  disc** with a white camera: the board puck, her card replica,
+  and the Pieces legend swatch all follow. This reverses the
+  hexagon set on 2026-12-11, at Fabio's direction; her teal stays
+  hers alone and the twelve brass crew hexagons are unchanged.
+- **Works at the Café, lodges at the Inn (Fabio)**: Kit still
+  works from her corner table at the Bean & Brew Café, and she
+  now lodges at **The Lantern Inn**, in one of Pearl Sandoval's
+  rooms. Her piece starts the day on the Inn porch at The Listing
+  and returns there at the Evening Ledger; the working day stays
+  at the café, and her travel to the day's key event to
+  photograph it is unchanged. Copy updated in her staff card, the
+  Town Directory, the Culture tab, and the blog's About Kit
+  sidebar. Still a non-player: no credits, energy, or vote; no
+  save-format change.
+
 ## 2026-12-11: Residents' pier anchor fixed
 
 - Fabio approved fixing the loose end from the position audit:

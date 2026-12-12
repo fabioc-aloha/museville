@@ -13,6 +13,13 @@ contains rules, roles, and starting conditions only.
 > Kit also has a board piece now (deep teal hex, camera), reversing
 > the pieceless rule recorded below. See CULTURE.md and the
 > CHANGELOG.
+>
+> **Amendment 2026-12-12 (Fabio):** Kit's board piece is a **round**
+> teal disc with a white camera, superseding the hexagon in the
+> amendment above (the twelve brass crew hexagons are unchanged).
+> Kit works from her corner table at the Bean & Brew Café and
+> lodges at The Lantern Inn: her piece is at the Inn at The Listing
+> and the Evening Ledger, and at the café during the working day.
 
 **Clean-room rule:** this spec deliberately contains nothing about what
 any agent did or how any town ended in the Emergence World research
