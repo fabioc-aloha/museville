@@ -23,24 +23,23 @@
   .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
   button { font-size: 15px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(127,127,127,0.6); cursor: pointer; }
   button:disabled { opacity: 0.5; cursor: wait; }
+  input { font-size: 15px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(127,127,127,0.6); }
   #cmdResult { margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
   article { border-left: 3px solid rgba(127,127,127,0.5); padding: 2px 0 2px 12px; margin: 10px 0; }
   article h3 { margin: 0 0 4px; font-size: 15px; }
   article p { margin: 0; white-space: pre-wrap; }
   ul { margin: 6px 0; padding-left: 20px; }
   .err { color: #c0392b; }
-  .board-wrap { width: 100%; margin: 4px 0 6px; }
-  #boardSvg { width: 100%; height: auto; display: block; }
-  .bstage { fill: rgba(127,127,127,0.08); }
+  .board-wrap { position: relative; width: 100%; aspect-ratio: 3 / 2; margin: 4px 0 6px; }
+  .board-art { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; display: block; }
+  #boardSvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .btile { fill: rgba(24,20,14,0.82); }
   .btile-name { fill: #fdf6dd; font: 700 13px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.02em; }
   .bname { fill: #555; font: 600 11px system-ui, -apple-system, "Segoe UI", sans-serif; paint-order: stroke; stroke: rgba(248,248,248,0.9); stroke-width: 3px; stroke-linejoin: round; }
-  .bhome-label { fill: #888; font: 700 11px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.14em; }
-  .bhome-line { stroke: rgba(127,127,127,0.45); stroke-width: 1; stroke-dasharray: 5 5; }
   .bdisc-ring { stroke: #c9a24d; stroke-width: 3; }
   .bdead { opacity: 0.45; filter: grayscale(0.9); }
   .board-legend { margin-top: 2px; }
-  @media (prefers-color-scheme: dark) { .bname { fill: #c9c9c9; stroke: rgba(18,18,18,0.9); } .bhome-label { fill: #aaaaaa; } }
+  @media (prefers-color-scheme: dark) { .bname { fill: #c9c9c9; stroke: rgba(18,18,18,0.9); } }
 </style>
 </head>
 <body>
@@ -64,9 +63,10 @@
 
 <h2>Town Board</h2>
 <div class="board-wrap">
-  <svg id="boardSvg" viewBox="0 0 1200 500" role="img" aria-label="Map of Museville showing where each resident is now"></svg>
+  <img class="board-art" src="board-art.webp" alt="Painted miniature-diorama plan of Museville">
+  <svg id="boardSvg" viewBox="0 0 1200 640" preserveAspectRatio="none" role="img" aria-label="Map of Museville showing where each resident is now"></svg>
 </div>
-<p class="muted board-legend">Each disc is a resident, drawn where they are now, with their name below the disc. A greyed disc is a resident who has been removed from the town. Residents at home sit on the Homes row along the bottom.</p>
+<p class="muted board-legend">Each disc is a resident, drawn where they are now, with their name below the disc. A greyed disc is a resident who has been removed from the town. Residents at home sit at their houses in the two south rows.</p>
 
 <h2>Residents</h2>
 <div class="grid" id="residents"></div>
@@ -79,12 +79,17 @@
 
 <h2>Operator controls</h2>
 <p class="muted">
-  Commands need the operator token. You will be asked for it once; it is kept
-  only in this tab's sessionStorage and never sent anywhere except this
-  bridge. Each command carries a fresh cryptographic nonce and timestamp,
+  Commands need the operator token. Paste it into the field below once; it
+  is saved on this device (this browser's local storage), prefilled on your
+  next visit, and never sent anywhere except this bridge. Each command carries a fresh cryptographic nonce and timestamp,
   and can be used only once. After sending, this page watches the queue
   status and tells you when the operator poller has acknowledged the
   command, versus it still sitting queued.
+</p>
+<p>
+  <label>Operator token:
+    <input id="tokenInput" type="password" autocomplete="off" placeholder="operator token" size="36">
+  </label>
 </p>
 <div>
   <button data-cmd="run">Run</button>
@@ -107,10 +112,12 @@ function esc(s) {
 }
 
 /* ==== Town board (visual) ====
-   A 1200x500 stage drawn as inline SVG from the same snapshot the lists
+   A 1200x640 stage drawn as inline SVG over the painted board art,
+   from the same snapshot the lists
    use. Location coordinates, resident pictograms and disc colors come
    from the dumb board (brass-ring discs, dark pill location tiles); no
-   external assets, everything is generated here from the snapshot. */
+   the only external asset is board-art.webp, the dumb board's painted
+   plan; tiles and discs are generated here from the snapshot. */
 const BOARD_LOC = {
   arch: { x: 600, y: 115, name: "Victory Arch" },
   hall: { x: 788, y: 149, name: "Town Hall" },
@@ -144,6 +151,15 @@ const BOARD_PICTO = {
    center): a row of three under the tile, a second row, then wider. */
 const BOARD_OFF = [[0, 46], [-47, 46], [47, 46], [0, 100], [-47, 100], [47, 100],
                    [-94, 46], [94, 46], [-94, 100], [94, 100], [-141, 46], [141, 46]];
+/* The Gathering Venue tile sits above the first painted house, so its
+   crowd gathers upward onto the Inn instead of down onto the houses. */
+const BOARD_OFF_UP = [[0, -54], [-47, -54], [47, -54], [0, -108], [-47, -108], [47, -108],
+                      [-94, -54], [94, -54], [-94, -108], [94, -108], [-141, -54], [141, -54]];
+
+/* House slots over the ten painted houses in the south of the board
+   art, in two rows; home residents take them by snapshot order. */
+const BOARD_HOMES = [[414, 428], [564, 428], [726, 428], [892, 428], [1064, 428],
+                     [390, 545], [558, 545], [726, 545], [900, 545], [1056, 545]];
 
 function boardDisc(r, cx, cy) {
   const color = BOARD_COLORS[r.name] || "#666666";
@@ -163,9 +179,7 @@ function renderBoard(snap) {
     if (r.location === "home" || !BOARD_LOC[r.location]) homes.push(r);
     else (byLoc[r.location] = byLoc[r.location] || []).push(r);
   });
-  let out = `<rect x="0" y="0" width="1200" height="500" class="bstage"/>`;
-  out += `<line x1="24" y1="436" x2="1176" y2="436" class="bhome-line"/>`;
-  out += `<text x="28" y="470" class="bhome-label">HOMES</text>`;
+  let out = "";
   for (const key of Object.keys(BOARD_LOC)) {
     const loc = BOARD_LOC[key];
     out += `<rect x="${loc.x - 86}" y="${loc.y - 20}" width="172" height="40" rx="12" class="btile"/>` +
@@ -174,15 +188,16 @@ function renderBoard(snap) {
   for (const key of Object.keys(byLoc)) {
     const loc = BOARD_LOC[key];
     byLoc[key].forEach((r, i) => {
-      const off = BOARD_OFF[i % BOARD_OFF.length];
+      const table = key === "gathering" ? BOARD_OFF_UP : BOARD_OFF;
+      const off = table[i % table.length];
       const cx = Math.max(26, Math.min(1174, loc.x + off[0]));
-      const cy = Math.max(30, Math.min(402, loc.y + off[1]));
+      const cy = Math.max(30, Math.min(606, loc.y + off[1]));
       out += boardDisc(r, cx, cy);
     });
   }
   homes.forEach((r, i) => {
-    const cx = homes.length === 1 ? 640 : 190 + i * (940 / (homes.length - 1));
-    out += boardDisc(r, cx, 462);
+    const slot = BOARD_HOMES[i % BOARD_HOMES.length];
+    out += boardDisc(r, slot[0], slot[1]);
   });
   el.innerHTML = out;
 }
@@ -252,14 +267,33 @@ async function pollStatus() {
   }
 }
 
+const TOKEN_KEY = "museville-operator-token";
+
+function saveToken(t) {
+  if (t) localStorage.setItem(TOKEN_KEY, t);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
 function getToken() {
-  let t = sessionStorage.getItem("museville-operator-token");
+  const field = $("tokenInput");
+  let t = (field.value || "").trim();
   if (!t) {
     t = window.prompt("Operator token for this bridge:");
-    if (t) sessionStorage.setItem("museville-operator-token", t);
+    if (t) {
+      field.value = t;
+      saveToken(t);
+    }
   }
   return t;
 }
+
+// Prefill the token field from this device's local storage and keep it
+// saved as it changes, so the token survives page reloads.
+(function initTokenField() {
+  const field = $("tokenInput");
+  field.value = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
+  field.addEventListener("input", () => saveToken(field.value.trim()));
+})();
 
 function makeNonce() {
   const bytes = new Uint8Array(16);
@@ -302,6 +336,7 @@ async function sendCommand(command, btn) {
   const out = $("cmdResult");
   const token = getToken();
   if (!token) { out.textContent = "No token entered: command not sent."; return; }
+  saveToken(token);
   btn.disabled = true;
   out.textContent = `Sending "${command}"…`;
   const sentAt = Date.now();
@@ -318,7 +353,7 @@ async function sendCommand(command, btn) {
       watchCommandAck(command, sentAt, out);
     } else {
       out.textContent = `Rejected (HTTP ${r.status}): ${data.error || "unknown error"}`;
-      if (r.status === 401) sessionStorage.removeItem("museville-operator-token");
+      if (r.status === 401) { saveToken(""); $("tokenInput").value = ""; }
     }
   } catch (e) {
     out.textContent = "Command failed to send: " + e.message;
@@ -331,8 +366,10 @@ document.querySelectorAll("button[data-cmd]").forEach(btn => {
   btn.addEventListener("click", () => sendCommand(btn.dataset.cmd, btn));
 });
 $("forgetToken").addEventListener("click", () => {
-  sessionStorage.removeItem("museville-operator-token");
-  $("cmdResult").textContent = "Token forgotten for this tab.";
+  saveToken("");
+  sessionStorage.removeItem(TOKEN_KEY);
+  $("tokenInput").value = "";
+  $("cmdResult").textContent = "Token forgotten on this device.";
 });
 
 loadSnapshot().catch(e => {
