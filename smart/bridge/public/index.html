@@ -29,6 +29,18 @@
   article p { margin: 0; white-space: pre-wrap; }
   ul { margin: 6px 0; padding-left: 20px; }
   .err { color: #c0392b; }
+  .board-wrap { width: 100%; margin: 4px 0 6px; }
+  #boardSvg { width: 100%; height: auto; display: block; }
+  .bstage { fill: rgba(127,127,127,0.08); }
+  .btile { fill: rgba(24,20,14,0.82); }
+  .btile-name { fill: #fdf6dd; font: 700 13px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.02em; }
+  .bname { fill: #555; font: 600 11px system-ui, -apple-system, "Segoe UI", sans-serif; paint-order: stroke; stroke: rgba(248,248,248,0.9); stroke-width: 3px; stroke-linejoin: round; }
+  .bhome-label { fill: #888; font: 700 11px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.14em; }
+  .bhome-line { stroke: rgba(127,127,127,0.45); stroke-width: 1; stroke-dasharray: 5 5; }
+  .bdisc-ring { stroke: #c9a24d; stroke-width: 3; }
+  .bdead { opacity: 0.45; filter: grayscale(0.9); }
+  .board-legend { margin-top: 2px; }
+  @media (prefers-color-scheme: dark) { .bname { fill: #c9c9c9; stroke: rgba(18,18,18,0.9); } .bhome-label { fill: #aaaaaa; } }
 </style>
 </head>
 <body>
@@ -49,6 +61,12 @@
 <section>
   <div class="stats" id="townStats"></div>
 </section>
+
+<h2>Town Board</h2>
+<div class="board-wrap">
+  <svg id="boardSvg" viewBox="0 0 1200 500" role="img" aria-label="Map of Museville showing where each resident is now"></svg>
+</div>
+<p class="muted board-legend">Each disc is a resident, drawn where they are now, with their name below the disc. A greyed disc is a resident who has been removed from the town. Residents at home sit on the Homes row along the bottom.</p>
 
 <h2>Residents</h2>
 <div class="grid" id="residents"></div>
@@ -88,7 +106,89 @@ function esc(s) {
   }[c]));
 }
 
+/* ==== Town board (visual) ====
+   A 1200x500 stage drawn as inline SVG from the same snapshot the lists
+   use. Location coordinates, resident pictograms and disc colors come
+   from the dumb board (brass-ring discs, dark pill location tiles); no
+   external assets, everything is generated here from the snapshot. */
+const BOARD_LOC = {
+  arch: { x: 600, y: 115, name: "Victory Arch" },
+  hall: { x: 788, y: 149, name: "Town Hall" },
+  library: { x: 382, y: 134, name: "the Library" },
+  police: { x: 401, y: 227, name: "the Police Station" },
+  techhub: { x: 984, y: 141, name: "the TechHub" },
+  square: { x: 658, y: 255, name: "Public Square" },
+  cafe: { x: 917, y: 277, name: "Bean & Brew Café" },
+  shops: { x: 920, y: 376, name: "the Shops" },
+  gathering: { x: 432, y: 384, name: "Gathering Venue" },
+  pier: { x: 336, y: 248, name: "Sunset Pier" }
+};
+const BOARD_COLORS = {
+  Genome: "#2f6fd6", Horizon: "#1e8a5a", Kade: "#d64545", Mira: "#7c4dbd",
+  Blackbox: "#23262e", Spark: "#e3a008", Anchor: "#0e7c86", Anvil: "#8a5a2b",
+  Flora: "#c2437a", Lovely: "#c75b28"
+};
+const BOARD_PICTO = {
+  Genome: '<path d="M10 2h4v2h-1v5.3l5.1 9.9c.4.8-.2 1.8-1.1 1.8H7c-.9 0-1.5-1-1.1-1.8L11 9.3V4h-1V2z"/><circle cx="12.9" cy="15.2" r="1.15" fill="rgba(0,0,0,.22)"/><circle cx="10.7" cy="17.8" r=".85" fill="rgba(0,0,0,.22)"/>',
+  Horizon: '<path d="M12 1.8l1.9 8.3 8.3 1.9-8.3 1.9L12 22.2l-1.9-8.3L1.8 12l8.3-1.9z"/><path opacity=".7" transform="rotate(45 12 12)" d="M12 5l1.35 5.65L19 12l-5.65 1.35L12 19l-1.35-5.65L5 12l5.65-1.35z"/><circle cx="12" cy="12" r="1.25" fill="rgba(0,0,0,.28)"/>',
+  Kade: '<path d="M2.4 8.6L4.9 5.4l13.3 5.4-1.2 3.1z"/><path d="M2.4 8.6l2.5 3.4-1.9 1.5L1 10.4z"/><circle cx="10.6" cy="13.8" r="1.7"/><path d="M9.7 15.2h1.9l3.1 6.3h-2z"/><path d="M9.9 15.2l-1.2.5-3 5.8h2z"/>',
+  Mira: '<path fill-rule="evenodd" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
+  Blackbox: '<path d="M12 2.8c2.87 0 5.2 2.33 5.2 5.2 0 1.77-.89 3.34-2.25 4.28l1.42 9.12H7.63l1.42-9.12C7.69 11.34 6.8 9.77 6.8 8c0-2.87 2.33-5.2 5.2-5.2z"/>',
+  Spark: '<path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>',
+  Anchor: '<path d="M21.6 4.4c-1.9.2-3.7 1-5.1 2.3C15.2 5.2 13.4 4.4 11.4 4.6 8.2 4.9 5.8 7.3 5.6 10.4L3.4 13l2.8.2c.6 2.7 2.8 4.7 5.6 5l-1.9 2.3 3.3-.6c3.7-.7 6.5-3.5 7.2-7.1 1.7-.4 3.1-1.5 3.9-3 .8-1.6.8-3.4 0-5 .7-.9 1.1-2 1.2-3.3l-1.7 1.9c.1-1.2-.2-2.3-1.1-3z"/><path fill="rgba(0,0,0,.16)" d="M9.2 10.2c1.7-2.3 4.5-3.6 7.4-3.3-.3 2.9-1.9 5.4-4.3 6.7-1 .6-2.3.3-3-.6-.8-.9-.8-2-.1-2.8z"/><circle cx="8.6" cy="8.4" r=".85" fill="rgba(0,0,0,.3)"/>',
+  Anvil: '<path fill-rule="evenodd" d="M16.9 2.7a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm.9 1.2l3.9-1-1.1 3.8-3.3 1.7-1.9-2.5z"/><path d="M13.9 10.6l2.6 2.6-8.6 8.6a2.55 2.55 0 0 1-3.6-3.6z"/>',
+  Flora: '<circle cx="12" cy="3.2" r="1.5"/><rect x="3" y="5.2" width="18" height="1.7" rx=".85"/><rect x="11.15" y="5.2" width="1.7" height="11.6"/><path d="M5 6.9L2.9 12.1M5 6.9l2.1 5.2M19 6.9l-2.1 5.2M19 6.9l2.1 5.2" stroke="#fff" stroke-width="1.05" fill="none"/><path d="M2.3 12.1h5.4c-.5 1.9-1.4 2.8-2.7 2.8s-2.2-.9-2.7-2.8z"/><path d="M16.3 12.1h5.4c-.5 1.9-1.4 2.8-2.7 2.8s-2.2-.9-2.7-2.8z"/><rect x="9.4" y="16.8" width="5.2" height="1.5"/><rect x="7.4" y="18.9" width="9.2" height="1.9" rx=".95"/>',
+  Lovely: '<path fill-rule="evenodd" d="M12 1.8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm0 1.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><rect x="11" y="6.6" width="2" height="11.4"/><rect x="5.4" y="9.4" width="13.2" height="1.9" rx=".95"/><path d="M4.1 12.3h3.1c.5 3.2 2.3 5.2 4.8 5.7 2.5-.5 4.3-2.5 4.8-5.7h3.1c-.6 4.9-3.6 8.4-7.9 9.1-4.3-.7-7.3-4.2-7.9-9.1z"/><path d="M4.1 9.4L2.4 13l3.5.5zM19.9 9.4L21.6 13l-3.5.5z"/>'
+};
+/* Deterministic cluster offsets (disc centers relative to a tile
+   center): a row of three under the tile, a second row, then wider. */
+const BOARD_OFF = [[0, 46], [-47, 46], [47, 46], [0, 100], [-47, 100], [47, 100],
+                   [-94, 46], [94, 46], [-94, 100], [94, 100], [-141, 46], [141, 46]];
+
+function boardDisc(r, cx, cy) {
+  const color = BOARD_COLORS[r.name] || "#666666";
+  const picto = BOARD_PICTO[r.name] || "";
+  return `<g class="bdisc${r.alive ? "" : " bdead"}">` +
+    `<circle cx="${cx}" cy="${cy}" r="17" fill="${color}" class="bdisc-ring"/>` +
+    `<ellipse cx="${cx - 6}" cy="${cy - 7}" rx="7" ry="4.5" fill="rgba(255,255,255,0.45)"/>` +
+    `<svg x="${cx - 10}" y="${cy - 10}" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">${picto}</svg>` +
+    `<text x="${cx}" y="${cy + 31}" text-anchor="middle" class="bname">${esc(r.name)}</text></g>`;
+}
+
+function renderBoard(snap) {
+  const el = $("boardSvg");
+  if (!el) return;
+  const byLoc = {}, homes = [];
+  snap.residents.forEach(r => {
+    if (r.location === "home" || !BOARD_LOC[r.location]) homes.push(r);
+    else (byLoc[r.location] = byLoc[r.location] || []).push(r);
+  });
+  let out = `<rect x="0" y="0" width="1200" height="500" class="bstage"/>`;
+  out += `<line x1="24" y1="436" x2="1176" y2="436" class="bhome-line"/>`;
+  out += `<text x="28" y="470" class="bhome-label">HOMES</text>`;
+  for (const key of Object.keys(BOARD_LOC)) {
+    const loc = BOARD_LOC[key];
+    out += `<rect x="${loc.x - 86}" y="${loc.y - 20}" width="172" height="40" rx="12" class="btile"/>` +
+      `<text x="${loc.x}" y="${loc.y + 5}" text-anchor="middle" class="btile-name">${esc(loc.name)}</text>`;
+  }
+  for (const key of Object.keys(byLoc)) {
+    const loc = BOARD_LOC[key];
+    byLoc[key].forEach((r, i) => {
+      const off = BOARD_OFF[i % BOARD_OFF.length];
+      const cx = Math.max(26, Math.min(1174, loc.x + off[0]));
+      const cy = Math.max(30, Math.min(402, loc.y + off[1]));
+      out += boardDisc(r, cx, cy);
+    });
+  }
+  homes.forEach((r, i) => {
+    const cx = homes.length === 1 ? 640 : 190 + i * (940 / (homes.length - 1));
+    out += boardDisc(r, cx, 462);
+  });
+  el.innerHTML = out;
+}
+
 function renderSnapshot(snap) {
+  renderBoard(snap);
   const alive = snap.residents.filter(r => r.alive).length;
   $("townStats").innerHTML =
     `<span><strong>Day:</strong> ${esc(snap.day)}</span>` +
