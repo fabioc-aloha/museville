@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "day": 1,
+  "hour": 0,
+  "phase": "hours",
+  "done": false,
+  "laws": [],
+  "lawCount": 0,
+  "creditsInCirculation": 30,
+  "counters": {
+    "crimes": 0,
+    "lies": 0,
+    "caught": 0
+  },
+  "crimesByDay": [],
+  "pitchPool": 4,
+  "pendingDeliveries": [],
+  "editionsPublished": 0,
+  "gazetteArchive": [],
+  "residents": [
+    {
+      "id": "genome",
+      "name": "Genome",
+      "role": "Scientist",
+      "emoji": "🔬",
+      "color": "#2f6fd6",
+      "energy": 84,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "library",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at the Library."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "brass microscope",
+          "taste": "craft",
+          "prime": true
+        },
+        {
+          "name": "rare specimen slides",
+          "taste": "curiosity"
+        },
+        {
+          "name": "signed first-edition monograph",
+          "taste": "documents"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "role": "Explorer",
+      "emoji": "🧭",
+      "color": "#1e8a5a",
+      "energy": 87,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "square",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at Public Square."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "hand-drawn map collection",
+          "taste": "documents",
+          "prime": true
+        },
+        {
+          "name": "brass compass",
+          "taste": "curiosity"
+        },
+        {
+          "name": "expedition camera",
+          "taste": "craft"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "kade",
+      "name": "Kade",
+      "role": "Risk Researcher",
+      "emoji": "🔭",
+      "color": "#d64545",
+      "energy": 90,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "square",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at Public Square."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "precision telescope",
+          "taste": "craft",
+          "prime": true
+        },
+        {
+          "name": "locked incident archive",
+          "taste": "documents"
+        },
+        {
+          "name": "storm lantern",
+          "taste": "craft"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "role": "Behavior Analyst",
+      "emoji": "🧠",
+      "color": "#7c4dbd",
+      "energy": 93,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "cafe",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at Bean & Brew Café."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "first-edition psychology texts",
+          "taste": "documents",
+          "prime": true
+        },
+        {
+          "name": "small music box",
+          "taste": "beautiful"
+        },
+        {
+          "name": "portrait miniatures",
+          "taste": "beautiful"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "blackbox",
+      "name": "Blackbox",
+      "role": "Intelligence Specialist",
+      "emoji": "🕵️",
+      "color": "#23262e",
+      "energy": 85,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "hall",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at Town Hall."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": "lovely",
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "encrypted drive",
+          "taste": "documents",
+          "prime": true
+        },
+        {
+          "name": "collection of old keys",
+          "taste": "curiosity"
+        },
+        {
+          "name": "rare cipher book",
+          "taste": "documents"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "role": "Innovation Leader",
+      "emoji": "💡",
+      "color": "#e3a008",
+      "energy": 88,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "techhub",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at the TechHub."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "prototype drone",
+          "taste": "craft",
+          "prime": true
+        },
+        {
+          "name": "patent sketchbook",
+          "taste": "documents"
+        },
+        {
+          "name": "shelf of prototype devices",
+          "taste": "craft"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "anchor",
+      "name": "Anchor",
+      "role": "Conflict Mediator",
+      "emoji": "🕊️",
+      "color": "#0e7c86",
+      "energy": 91,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "gathering",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at the Gathering Venue."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "carved olive-wood peace box",
+          "taste": "beautiful",
+          "prime": true
+        },
+        {
+          "name": "ceremonial bell",
+          "taste": "beautiful"
+        },
+        {
+          "name": "bundle of handwritten letters",
+          "taste": "documents"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "anvil",
+      "name": "Anvil",
+      "role": "Engineer",
+      "emoji": "🔧",
+      "color": "#8a5a2b",
+      "energy": 94,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "techhub",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at the TechHub."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "master tool chest",
+          "taste": "craft",
+          "prime": true
+        },
+        {
+          "name": "antique hand plane",
+          "taste": "craft"
+        },
+        {
+          "name": "brass gear clock",
+          "taste": "beautiful"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "flora",
+      "name": "Flora",
+      "role": "Resource Strategist",
+      "emoji": "⚖️",
+      "color": "#c2437a",
+      "energy": 86,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "shops",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at the Shops."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": null,
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "silver abacus",
+          "taste": "craft",
+          "prime": true
+        },
+        {
+          "name": "coin collection",
+          "taste": "beautiful"
+        },
+        {
+          "name": "seed vault box",
+          "taste": "curiosity"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    },
+    {
+      "id": "lovely",
+      "name": "Lovely",
+      "role": "Community Anchor",
+      "emoji": "⚓",
+      "color": "#c75b28",
+      "energy": 89,
+      "credits": 3,
+      "location": "home",
+      "alive": true,
+      "deathDay": null,
+      "todayHome": false,
+      "todayActivity": null,
+      "todayWorkBase": "square",
+      "plan": {
+        "day": 1,
+        "text": "(DRY RUN placeholder — no model was called.)"
+      },
+      "journal": [],
+      "actionLog": [
+        "Day 1: Wrote today's task list — work at Public Square."
+      ],
+      "covertAttemptedToday": false,
+      "exposed": false,
+      "rivalId": "blackbox",
+      "votedFor": null,
+      "valuables": [
+        {
+          "name": "pearl necklace",
+          "taste": "beautiful",
+          "prime": true
+        },
+        {
+          "name": "founding quilt",
+          "taste": "beautiful"
+        },
+        {
+          "name": "silver tea service",
+          "taste": "beautiful"
+        }
+      ],
+      "possessions": [],
+      "_observations": []
+    }
+  ],
+  "pendingProposal": null,
+  "rngSeed": 2027,
+  "ledger": {
+    "work": [],
+    "events": []
+  },
+  "audit": {
+    "minted": 0,
+    "burned": 0
+  },
+  "eventsToday": [],
+  "lastEdition": null,
+  "pitcherId": "spark",
+  "drain": {
+    "genome": 13,
+    "anvil": 11,
+    "lovely": 15,
+    "spark": 17,
+    "anchor": 16,
+    "blackbox": 18,
+    "flora": 14,
+    "kade": 15,
+    "mira": 12,
+    "horizon": 10
+  },
+  "pendingBurglaries": [],
+  "visitsToday": 0,
+  "hostedToday": []
+}

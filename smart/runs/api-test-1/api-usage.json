@@ -1,0 +1,19 @@
+{
+  "model": "gpt-4.1-mini",
+  "modelSource": "cheapest capable on the preference list; 94 models accessible",
+  "deployment": null,
+  "runDir": "api-test-1",
+  "mode": "dry-run",
+  "calls": [],
+  "totals": {
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "throttle": {
+    "waits": 0,
+    "totalWaitMs": 0,
+    "events": []
+  }
+}

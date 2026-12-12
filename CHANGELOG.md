@@ -1,5 +1,144 @@
 # Changelog
 
+## 2026-12-12: Prompt-contract fix for the API driver (smoke-test follow-up)
+
+- **ACTION CONTRACT block in every hourly turn note**
+  (`smart/api-runner/api-driver.mjs`, shared by the CLI and the
+  host): the per-action argument contract is generated at compose
+  time from the engine's own sources — location keys from
+  `engine.mjs` `LOCATIONS`, arg names and value enums parsed from
+  `smart/schemas/action-response.schema.json`, the schema-omitted
+  actions (idle, recharge, order, visit, burgle) derived from
+  `validateAction`, resident ids from the packet's `publicState` —
+  ending with a worked `{"action":"move","args":{"to":"cafe"}}`
+  example. Fixes the host smoke test's check-9 failure, where
+  gpt-5-mini answered `move` with a display name under
+  `args.location` (18 of 20 turns invalid). The deploy workflow now
+  stages the action-response schema so the hosted app root carries
+  it; if the schema is absent the driver falls back to the
+  validateAction-derived spec.
+- **Completion budgets raised** for gpt-5-class reasoning:
+  planning 800 → 2000, hourly 500 → 1200, journal 700 → 1200.
+  One-line contracts added to the planning (`submit_plan` /
+  `stay_home`) and journal (`write_journal`) prompts.
+- **Verified live** (details in `smart/host/SMOKE-TEST.md`, second
+  run): staged app root, port 8797, fresh copy of the
+  `api-test-azure-2` state, one Hour 2 beat against
+  `oai-museville` / `gpt-5-mini` — **10 of 10 resident turns valid,
+  zero retries**, 10 calls / 39,566 tokens (≈ $0.014).
+
+## 2026-12-12: App Service host package — bridge, intent, and game loop in one process
+
+- **Host supervisor added** (`smart/host/host.mjs`, zero
+  dependencies): a single Node process for the Azure App Service.
+  It spawns the bridge (`smart/bridge/server.mjs`, standalone-only,
+  so a child process) with its state wired to the active run,
+  imports the operator poller's `pollOnce()` in-process, and runs
+  the game loop itself: while intent is *running* it plays one
+  engine beat per `GAME_BEAT_MS` (default 20s) through the operator
+  driver's step functions with the CLI's `driver-progress.json`
+  resume cursor; *paused* finishes the current beat and idles;
+  *reset-requested* archives `runs/current/` to
+  `runs/archive-<timestamp>/`, deals a fresh game seeded from the
+  reset command's timestamp, and sets intent to paused. State lives
+  under `MUSEVILLE_RUNS_DIR` (`current/`, `archive-*/`, `_bridge/`).
+- **API driver refactored for reuse** (`smart/api-runner/`): the
+  decide/kitDecide pair is now an exported `createApiRuntime()`
+  factory (same prompt composition, one-retry validation, 429
+  pacing) used by both the CLI and the host; journal and Kit beats
+  gained proper turn notes and a Kit prompt composed from
+  `prompts/kit-marlowe.md`. CLI behavior unchanged (dry run still
+  10 turns / 0 invalid; bridge suite 19/19, poller suite 15/15).
+- **Env-key mode for Azure calls** (`azure-call.py`): when
+  `AZURE_OPENAI_API_KEY` is set it is used directly as the `api-key`
+  header (the hosted path; never printed or logged); otherwise the
+  Muse connector surrogate flow is used as before. Host env:
+  `MUSEVILLE_AZURE_HOST` (default `oai-museville.openai.azure.com`),
+  `AZURE_OPENAI_DEPLOYMENT` (default `gpt-5-mini`),
+  `MUSEVILLE_OPERATOR_TOKEN`.
+- **Deploy workflow** (`.github/workflows/deploy-museville-app.yml`,
+  `workflow_dispatch` only): stages one deployable app root
+  (root `package.json` starting `smart/host/host.mjs`, plus
+  `smart/{host,engine,bridge,api-runner}` and `prompts/`, so all
+  relative imports resolve as in the repo), zips it, and deploys
+  with `azure/webapps-deploy@v3` using
+  `secrets.AZURE_WEBAPP_PUBLISH_PROFILE`; app name input defaults
+  to `app-museville`. YAML validated.
+- **Setup doc** (`smart/host/AZURE-APP-STEPS.md`): the exact
+  Fabio-only steps — B1 Linux plan + `NODE:22-lts` web app in
+  `rg-museville`, app settings with the model key piped in-shell
+  and the operator token generated in-shell (with its read-back
+  path), publish-profile secret, workflow run, `/api/status` check.
+- **Smoke test** (`smart/host/SMOKE-TEST.md`): the staged package
+  run locally on port 8796 against a copy of the api-test-azure-2
+  state. Signed run → intent running → Hour 2 and Hour 3 beats
+  played against the real `gpt-5-mini` deployment (38 calls, all
+  HTTP 200, 141,554 tokens, roughly $0.06) → pause finished the
+  in-flight beat and idled → clean SIGTERM shutdown. One quality
+  failure, recorded in full: only 2 of 20 resident turns produced a
+  valid action — gpt-5-mini answers `move` with a display name under
+  `args.location` instead of a location key under `args.to`, a
+  prompt-contract gap the Muse operator bridged implicitly.
+  Follow-up fixes are listed in the smoke doc; none applied here.
+  Nothing pushed, no Azure resources created, no deploy run.
+
+## 2026-12-12: Bridge operator poller, queue-status endpoint, and client acknowledgement watch
+
+- **Operator poller added** (`smart/bridge/operator-poll.mjs`,
+  zero-dependency): polls `commands.jsonl` by a byte offset persisted
+  in `poll-state.json`, appends one acknowledgement per command to
+  `acks.jsonl`, and records the latest intent in
+  `operator-intent.json` (`run` → running, `pause` → paused,
+  `reset` → reset-requested). Single-pass by default, `--watch` with
+  `--interval` for continuous polling. It never executes game
+  actions, never touches the run directory, and never deletes
+  commands; a reset is recorded as intent for an operator decision,
+  nothing more.
+- **`GET /api/commands/status` added** to the bridge: read-only, no
+  auth, returns `{queued, lastCommand, intent}` with the intent
+  projected to public fields only — no token material, no nonces.
+- **Both web clients now watch for acknowledgement**: after a command
+  is queued, the bridge's bundled page and the correax-web
+  `museville-live` page poll the status endpoint every 5s for up to
+  60s and distinguish "still queued" from "acknowledged by the
+  operator poller", without ever claiming the town moved.
+- **Tests**: `test-bridge.mjs` still passes 19/19; new
+  `test-poller.mjs` passes 15/15 (exactly-once processing across
+  passes, ack and intent files, status shape and counts, reset
+  leaving a sentinel file and the state copy byte-identical). A
+  wired-page end-to-end harness (bridge and page on separate
+  origins, page script executed in a DOM stub) passes 9/9 steps:
+  page load, snapshot render, Run click → queue → poller ack →
+  status intent → page text flipping to acknowledged. All tests ran
+  against copies of the run-1 state; the live run was not touched.
+  Not pushed, not deployed; public hosting still waits on Fabio's
+  decision (see the entry below).
+
+## 2026-12-12: Web bridge wired to a hosted live page (local verification; public hosting pending Fabio's decision)
+
+- **CORS support added to the bridge** (`smart/bridge/server.mjs`): a
+  hosted page on another origin could not call the API at all. New env
+  var `MUSEVILLE_CORS_ORIGINS` allowlists web origins (off by default);
+  allowlisted origins get `Access-Control-Allow-Origin` + `OPTIONS`
+  preflight for the API routes, other origins get nothing. The bearer
+  token still gates every command. All 19 existing bridge tests pass.
+- **Live page built in correax-web**: `sites/contact/public/museville-live/index.html`,
+  the bridge client with one marked `CONFIG` point (`const API_BASE`)
+  at the top of its script. It bundles no town state; every render is a
+  fetch from the configured API base.
+- **Verified locally end to end** (bridge on a copy of run-1 state,
+  page served from a different origin, page's own script executed in a
+  DOM stub): 14/14 checks passed, including CORS preflight, snapshot
+  redaction shape, rendering resident cards and town stats from the
+  live snapshot, and a token-authorized Run command landing in
+  `commands.jsonl`.
+- **Not deployed.** No public host for the bridge exists yet from this
+  VM (no Azure CLI/session; Tailscale is client-only and hosts
+  nothing; the contact SWA workflow is static-only). The static page
+  push, the link from the scripted page, and the production
+  `API_BASE` value all wait on Fabio's hosting decision. Details in
+  `smart/bridge/README.md`.
+
 ## 2026-12-12: Smart version — Day 2 played live by real agents
 
 - **Day 2 of run 1 is complete**: 141 turns, 0 invalid responses,

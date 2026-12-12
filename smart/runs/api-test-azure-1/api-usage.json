@@ -1,0 +1,19 @@
+{
+  "model": "gpt-5-mini",
+  "modelSource": "Azure OpenAI deployment named in the endpoint URL",
+  "deployment": "gpt-5-mini",
+  "runDir": "api-test-azure-1",
+  "mode": "dry-run",
+  "calls": [],
+  "totals": {
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "throttle": {
+    "waits": 0,
+    "totalWaitMs": 0,
+    "events": []
+  }
+}

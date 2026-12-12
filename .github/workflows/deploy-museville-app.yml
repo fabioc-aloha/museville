@@ -1,0 +1,60 @@
+name: Deploy Museville app
+
+# Manual only. Builds one deployable app root from the repo's smart/
+# tree and zip-deploys it to the Museville App Service. The app root
+# layout mirrors the repo layout (smart/host, smart/engine,
+# smart/bridge, smart/api-runner, prompts/) so every relative import
+# in the existing code resolves exactly as it does in the repo; the
+# generated root package.json starts smart/host/host.mjs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: Azure Web App name
+        required: true
+        default: app-museville
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Stage the deployable app root
+        run: |
+          set -euo pipefail
+          rm -rf staging
+          mkdir -p staging/smart/host staging/smart/engine staging/smart/bridge staging/smart/api-runner staging/smart/schemas staging/prompts
+          cp smart/host/host.mjs smart/host/package.json smart/host/README.md smart/host/AZURE-APP-STEPS.md staging/smart/host/
+          cp smart/engine/engine.mjs smart/engine/operator-driver.mjs staging/smart/engine/
+          cp smart/bridge/server.mjs smart/bridge/operator-poll.mjs smart/bridge/project-snapshot.mjs staging/smart/bridge/
+          cp -r smart/bridge/public staging/smart/bridge/public
+          cp smart/api-runner/api-driver.mjs smart/api-runner/azure-call.py staging/smart/api-runner/
+          cp smart/schemas/action-response.schema.json staging/smart/schemas/
+          cp prompts/resident-template.md prompts/kit-marlowe.md staging/prompts/
+          cp -r prompts/characters staging/prompts/characters
+          cat > staging/package.json <<'JSON'
+          {
+            "name": "museville-host",
+            "version": "1.0.0",
+            "private": true,
+            "type": "module",
+            "description": "Museville hosted game supervisor (App Service entry point).",
+            "engines": { "node": ">=20" },
+            "scripts": { "start": "node smart/host/host.mjs" }
+          }
+          JSON
+          cd staging && zip -r ../museville-app.zip . && cd ..
+          unzip -l museville-app.zip
+
+      - name: Deploy to Azure Web Apps
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ inputs.app_name }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: museville-app.zip

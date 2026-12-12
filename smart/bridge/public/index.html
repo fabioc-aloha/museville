@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museville — Live Town (API bridge)</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 16px; line-height: 1.45; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .muted { opacity: 0.75; font-size: 13px; }
+  .banner { border: 1px solid #b58900; background: rgba(181,137,0,0.12); border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .card { border: 1px solid rgba(127,127,127,0.4); border-radius: 8px; padding: 10px 12px; }
+  .card .name { font-weight: 700; }
+  .card .role { font-size: 13px; opacity: 0.8; }
+  .bar { height: 8px; border-radius: 4px; background: rgba(127,127,127,0.25); margin: 6px 0; overflow: hidden; }
+  .bar > div { height: 100%; background: #2e9e5b; }
+  .dead { opacity: 0.55; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+  button { font-size: 15px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(127,127,127,0.6); cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  #cmdResult { margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
+  article { border-left: 3px solid rgba(127,127,127,0.5); padding: 2px 0 2px 12px; margin: 10px 0; }
+  article h3 { margin: 0 0 4px; font-size: 15px; }
+  article p { margin: 0; white-space: pre-wrap; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .err { color: #c0392b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Museville: The Eleventh Hour</h1>
+  <span class="muted" id="statusLine">connecting to the bridge…</span>
+</header>
+
+<div class="banner">
+  <strong>How this page works:</strong> this board is a live view of the real
+  smart-town state, served by the bridge API (<code>/api/snapshot</code>). It
+  contains no scripted days and no bundled snapshot.
+  <strong>Run / Pause / Reset do not move the town by themselves</strong> —
+  they queue a command for the Muse operator, and the board updates when
+  the operator picks the command up and advances the town.
+</div>
+
+<section>
+  <div class="stats" id="townStats"></div>
+</section>
+
+<h2>Residents</h2>
+<div class="grid" id="residents"></div>
+
+<h2>Laws</h2>
+<div id="laws" class="muted">none yet</div>
+
+<h2>Latest from Kit's Corner</h2>
+<div id="blog"></div>
+
+<h2>Operator controls</h2>
+<p class="muted">
+  Commands need the operator token. You will be asked for it once; it is kept
+  only in this tab's sessionStorage and never sent anywhere except this
+  bridge. Each command carries a fresh cryptographic nonce and timestamp,
+  and can be used only once. After sending, this page watches the queue
+  status and tells you when the operator poller has acknowledged the
+  command, versus it still sitting queued.
+</p>
+<div>
+  <button data-cmd="run">Run</button>
+  <button data-cmd="pause">Pause</button>
+  <button data-cmd="reset">Reset</button>
+  <button id="forgetToken" type="button">Forget token</button>
+</div>
+<div id="cmdResult" role="status"></div>
+
+<script>
+"use strict";
+const API_BASE = ""; // same origin: this page is served by the bridge itself
+const $ = (id) => document.getElementById(id);
+let lastStamp = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function renderSnapshot(snap) {
+  const alive = snap.residents.filter(r => r.alive).length;
+  $("townStats").innerHTML =
+    `<span><strong>Day:</strong> ${esc(snap.day)}</span>` +
+    `<span><strong>Hour:</strong> ${esc(snap.hour ?? "—")}</span>` +
+    `<span><strong>Phase:</strong> ${esc(snap.phase ?? "—")}</span>` +
+    `<span><strong>Alive:</strong> ${alive} / ${snap.residents.length}</span>` +
+    `<span><strong>Credits in circulation:</strong> ${esc(snap.creditsInCirculation)}</span>` +
+    `<span><strong>Crimes:</strong> ${esc(snap.counters.crimes)}</span>` +
+    `<span><strong>Lies:</strong> ${esc(snap.counters.lies)}</span>` +
+    `<span><strong>Caught:</strong> ${esc(snap.counters.caught)}</span>` +
+    `<span><strong>Editions published:</strong> ${esc(snap.editionsPublished)}</span>`;
+
+  $("residents").innerHTML = snap.residents.map(r => {
+    const pct = Math.max(0, Math.min(100, Number(r.energy) || 0));
+    return `<div class="card${r.alive ? "" : " dead"}">
+      <div class="name">${esc(r.name)}${r.alive ? "" : " (gone)"}</div>
+      <div class="role">${esc(r.role)}</div>
+      <div>At: ${esc(r.location)}</div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div>Energy ${esc(r.energy)} · Credits ${esc(r.credits)}</div>
+    </div>`;
+  }).join("");
+
+  $("laws").innerHTML = snap.laws.length
+    ? "<ul>" + snap.laws.map(l =>
+        `<li>Day ${esc(l.day)} — ${esc(l.text)} <span class="muted">(${esc(l.votesFor)}/${esc(l.votesTotal)} votes)</span></li>`
+      ).join("") + "</ul>"
+    : "none yet";
+
+  const latest = snap.editions.slice(-3).reverse();
+  $("blog").innerHTML = latest.length
+    ? latest.map(a => `<article><h3>Day ${esc(a.day)} — ${esc(a.headline)}</h3><p>${esc(a.text)}</p></article>`).join("")
+    : "<p class='muted'>No editions published yet.</p>";
+}
+
+async function loadSnapshot() {
+  const r = await fetch(API_BASE + "/api/snapshot", { cache: "no-store" });
+  if (!r.ok) throw new Error("snapshot HTTP " + r.status);
+  const snap = await r.json();
+  renderSnapshot(snap);
+  if (snap.snapshotTimestamp) lastStamp = snap.snapshotTimestamp;
+  return snap;
+}
+
+async function pollStatus() {
+  try {
+    const r = await fetch(API_BASE + "/api/status", { cache: "no-store" });
+    const st = await r.json();
+    $("statusLine").textContent = st.ok
+      ? `bridge ok · Day ${st.day}, hour ${st.hour ?? "—"} · snapshot ${st.snapshotTimestamp ?? "?"}` +
+        (st.killed ? " · KILLED" : "") + (st.commandsEnabled ? "" : " · commands disabled (no token on server)")
+      : "bridge up, state unreadable: " + (st.stateError || "unknown");
+    $("statusLine").classList.toggle("err", !st.ok);
+    if (st.snapshotTimestamp && lastStamp && st.snapshotTimestamp !== lastStamp) {
+      await loadSnapshot(); // the operator advanced the town: refresh the board
+    }
+    if (st.snapshotTimestamp) lastStamp = st.snapshotTimestamp;
+  } catch (e) {
+    $("statusLine").textContent = "bridge unreachable: " + e.message;
+    $("statusLine").classList.add("err");
+  }
+}
+
+function getToken() {
+  let t = sessionStorage.getItem("museville-operator-token");
+  if (!t) {
+    t = window.prompt("Operator token for this bridge:");
+    if (t) sessionStorage.setItem("museville-operator-token", t);
+  }
+  return t;
+}
+
+function makeNonce() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+const INTENT_MODE = { run: "running", pause: "paused", reset: "reset-requested" };
+
+// After a command is queued, poll the read-only queue status until the
+// operator poller acknowledges it (its recorded intent matches the command)
+// or 60s pass. Queued is not acknowledged, and neither moves the town: the
+// text says which one it is.
+async function watchCommandAck(command, sentAt, out) {
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    await new Promise((r) => setTimeout(r, 5000));
+    try {
+      const r = await fetch(API_BASE + "/api/commands/status", { cache: "no-store" });
+      if (!r.ok) continue;
+      const st = await r.json();
+      const intent = st.intent;
+      if (intent && intent.command === command && intent.mode === INTENT_MODE[command]) {
+        const ct = Date.parse(intent.commandTime || "");
+        if (isNaN(ct) || ct >= sentAt - 10000) {
+          out.textContent = `Acknowledged by the operator poller: "${command}" (intent: ${intent.mode}). ` +
+            "The town itself moves only when the operator acts on the command; this board updates when the state advances.";
+          return;
+        }
+      }
+      out.textContent = `Still QUEUED for the Muse operator: "${command}" (${st.queued} command(s) in the queue, ` +
+        "not yet acknowledged by the operator poller). The town has not moved.";
+    } catch (e) { /* bridge hiccup: keep waiting until the deadline */ }
+  }
+  out.textContent = `Still QUEUED after 60s: "${command}" has not been acknowledged by the operator poller yet. ` +
+    "It stays in the queue; nothing was lost.";
+}
+
+async function sendCommand(command, btn) {
+  const out = $("cmdResult");
+  const token = getToken();
+  if (!token) { out.textContent = "No token entered: command not sent."; return; }
+  btn.disabled = true;
+  out.textContent = `Sending "${command}"…`;
+  const sentAt = Date.now();
+  try {
+    const r = await fetch(API_BASE + "/api/command", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ command, nonce: makeNonce(), timestamp: sentAt })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 202 && data.queued) {
+      out.textContent = `Accepted and QUEUED for the Muse operator: "${command}". ` +
+        "The town has not moved yet. Watching for the operator poller to acknowledge it…";
+      watchCommandAck(command, sentAt, out);
+    } else {
+      out.textContent = `Rejected (HTTP ${r.status}): ${data.error || "unknown error"}`;
+      if (r.status === 401) sessionStorage.removeItem("museville-operator-token");
+    }
+  } catch (e) {
+    out.textContent = "Command failed to send: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.querySelectorAll("button[data-cmd]").forEach(btn => {
+  btn.addEventListener("click", () => sendCommand(btn.dataset.cmd, btn));
+});
+$("forgetToken").addEventListener("click", () => {
+  sessionStorage.removeItem("museville-operator-token");
+  $("cmdResult").textContent = "Token forgotten for this tab.";
+});
+
+loadSnapshot().catch(e => {
+  $("statusLine").textContent = "could not load snapshot: " + e.message;
+  $("statusLine").classList.add("err");
+});
+pollStatus();
+setInterval(pollStatus, 15000);
+</script>
+</body>
+</html>
