@@ -1,6 +1,9 @@
 name: Deploy Museville app
 
-# Manual only. Builds one deployable app root from the repo's smart/
+# Deploys automatically on pushes to main that touch the hosted app
+# (host, engine, bridge, api-runner, schemas, prompts, or this
+# workflow); the manual dispatch stays as a fallback. Builds one
+# deployable app root from the repo's smart/
 # tree and zip-deploys it to the Museville App Service. The app root
 # layout mirrors the repo layout (smart/host, smart/engine,
 # smart/bridge, smart/api-runner, prompts/) so every relative import
@@ -8,12 +11,28 @@ name: Deploy Museville app
 # generated root package.json starts smart/host/host.mjs.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "smart/host/**"
+      - "smart/engine/**"
+      - "smart/bridge/**"
+      - "smart/api-runner/**"
+      - "smart/schemas/**"
+      - "prompts/**"
+      - ".github/workflows/deploy-museville-app.yml"
   workflow_dispatch:
     inputs:
       app_name:
         description: Azure Web App name
         required: true
         default: app-museville
+
+# One deploy at a time; a newer push waits rather than racing the
+# in-flight zip deploy.
+concurrency:
+  group: deploy-museville-app
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -55,6 +74,6 @@ jobs:
       - name: Deploy to Azure Web Apps
         uses: azure/webapps-deploy@v3
         with:
-          app-name: ${{ inputs.app_name }}
+          app-name: ${{ inputs.app_name || 'app-museville' }}
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: museville-app.zip
