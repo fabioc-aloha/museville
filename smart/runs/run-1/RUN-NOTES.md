@@ -66,10 +66,14 @@ behavior):
 - Kit's Day 1 articles were rejected on the byline const
   ("By Kit Marlowe" vs the schema's "Kit Marlowe", a prompt-file
   error, since fixed) and the driver degraded to the §4.3 desk
-  fallback edition. The town's Day 1 archive therefore carries
-  the fallback lines; Kit's actual articles are preserved in
-  audit.jsonl (the response_received entry for packet
-  1:kit:12:kit). Whether to repair the saved edition in state
-  is Fabio's call, pending.
+  fallback edition. **Repaired the same day at Fabio's direction:**
+  Kit's articles were taken from the audit log, the byline field
+  set to the schema const, re-validated with the driver's own
+  validateKitResponse, and stored exactly as the publication
+  beat would have stored them; the archive entries were rebuilt
+  from them. Residents, counters, and day were verified unchanged
+  by the repair. The pre-repair state is kept beside the run as
+  state-day1-fallback-edition.json, and the audit log still
+  holds both the rejection and Kit's original response.
 
 Day 2 has not been started. It waits for Fabio's word.

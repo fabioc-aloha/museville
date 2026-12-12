@@ -20,8 +20,10 @@
   was "By Kit Marlowe" while the article schema requires exactly
   "Kit Marlowe"; Day 1's articles were rejected on that word and
   the edition degraded to the desk fallback. The prompt now states
-  the schema contract. Kit's Day 1 articles are preserved in the
-  run's audit log.
+  the schema contract. **Edition repaired at Fabio's direction:**
+  Kit's articles (preserved in the run's audit log) were restored
+  into the saved state and archive after passing the driver's own
+  validator; the pre-repair state is kept in the run folder.
 - **Culture canon**: CULTURE.md gains "The Hand" and "The Voice"
   (the watcher above the town who still asks under the Arch; the
   influencer the town crowns through practice, never appointed),
