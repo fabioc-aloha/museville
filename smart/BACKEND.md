@@ -1,6 +1,6 @@
 # The Museville back end — the real-agent layer, described honestly
 
-The game page (`../dumb/index.html`) is the front of Museville. This document
+The game page (`../game/index.html`) is the front of Museville. This document
 describes the **back end**: the Muse runtime layer that turns a
 Run Day into real agent turns — ten isolated resident agents deciding
 for themselves, an engine keeping the only truth, a blogger writing

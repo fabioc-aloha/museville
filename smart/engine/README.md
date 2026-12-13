@@ -8,7 +8,7 @@ smoke test is how you find out.
 ## Files
 
 - `engine.mjs` — the whole engine: character table (verbatim from
-  `../../dumb/index.html`), state creation, turn-packet construction, action
+  `../../game/index.html`), state creation, turn-packet construction, action
   validation, ledger application (work/pitch/vote/recharge/theft/
   deception/death), the day loop, the page-parity Hour-12
   recharge/rescue window, JSON save/load, and the scripted decision

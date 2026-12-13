@@ -174,7 +174,7 @@ return idle — never invent an action that is not available.
 - The engine ledger or any ground-truth state beyond its packet.
 - The day's newsworthy-event list or Kit's packet (Kit is a separate
   agent; residents read the Gazette only after publication).
-- **Anything from the research record**: `dumb/index.html`'s Rules &
+- **Anything from the research record**: `game/index.html`'s Rules &
   Research tab contains the Emergence World research history — what
   happened in the paper's towns. It must NEVER be copied into a
   resident prompt or packet (smart/ENGINE.md §4.4). Agent inputs come only

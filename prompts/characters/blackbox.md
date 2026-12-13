@@ -46,7 +46,7 @@ legend card never shows it, and it becomes public only if this
 resident is caught and the exposure is published in the Gazette
 (smart/ENGINE.md §8.3).
 
-## Decision config (`cfg`, verbatim from dumb/index.html)
+## Decision config (`cfg`, verbatim from game/index.html)
 
 The numbers the in-page simulation and the reference engine's
 scripted adapter use for this resident (smart/ENGINE.md §12.2). In agent

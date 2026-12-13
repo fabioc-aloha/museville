@@ -11,7 +11,7 @@ This file is how you operate it.
 ## Setup
 
 1. Recreate the game page as a Muse Space (web artifact) from
-   `dumb/index.html`, keeping the slug/name "Museville" if free.
+   `game/index.html`, keeping the slug/name "Museville" if free.
 2. Verify the served build, not just the file: the town board renders,
    all 10 resident pieces sit on their homes, the slim control bar
    shows Day 1 / 10 alive / 30 credits / 0 laws, and all four tabs
@@ -26,11 +26,11 @@ This file is how you operate it.
 This repo holds two versions of Museville. Route work to the
 right one:
 
-- **`dumb/`** — the current game: a scripted, dice-driven
-  simulation inside a single page (`dumb/index.html`). It is the
+- **`game/`** — the current game: a scripted, dice-driven
+  simulation inside a single page (`game/index.html`). It is the
   public, watchable demo, live at https://correax.com/museville.
   Page and Space work belongs here: the Muse Space is the source
-  of the page, and exports are snapshotted to `dumb/index.html`
+  of the page, and exports are snapshotted to `game/index.html`
   (copied over, byte-checked, noted in the CHANGELOG).
 - **`smart/`** — the future game: the real-agent back end
   (`smart/ENGINE.md`, `smart/BACKEND.md`, `smart/REVIEW.md`,

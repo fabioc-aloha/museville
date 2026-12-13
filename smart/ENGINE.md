@@ -16,7 +16,7 @@ contracts (what is platform behavior, and what stays a black box) —
 see `BACKEND.md`.
 
 **Source precedence.** Where this document and the shipped page
-disagree about the page's own behavior, the page (`../dumb/index.html`) wins —
+disagree about the page's own behavior, the page (`../game/index.html`) wins —
 its numbers are extracted verbatim below. Where this document's
 *agent-mode rulings* differ from the page, that is deliberate: agent
 mode implements the paper rule properly, and the page behavior is
@@ -80,7 +80,7 @@ flowchart TD
   is a crew NPC who runs the building and the vote procedure; she
   does not govern — residents decide by the 70% vote, §7.)
 
-The game page (`../dumb/index.html`) is a *display and replay surface* in
+The game page (`../game/index.html`) is a *display and replay surface* in
 agent mode: it renders public town state, journals, and Gazette
 editions that the engine writes back. The page's built-in simulation
 is the standalone POC mode; agent mode replaces its scripted resident
@@ -357,7 +357,7 @@ retry; a second invalid response degrades to the fallback (§4.3).
 
 **Agent inputs come only from engine packets built to `schemas/`.**
 Never paste page content into a resident or Kit prompt. In
-particular: `../dumb/index.html`'s **Rules & Research tab contains the
+particular: `../game/index.html`'s **Rules & Research tab contains the
 Emergence World research record** (the paper's towns, their outcomes,
 crime counts, and narrative history). That material must **never** be
 fed to resident agents or to Kit — it is exactly the biasing history
@@ -1033,11 +1033,11 @@ facts and never extend them.
 
 ---
 
-## 12. Numeric parameter table (extracted verbatim from ../dumb/index.html)
+## 12. Numeric parameter table (extracted verbatim from ../game/index.html)
 
 Every load-bearing number in the shipped page, in one place. "Page
 line" references are to the residents table / sim code in
-`../dumb/index.html` as shipped in this repo snapshot.
+`../game/index.html` as shipped in this repo snapshot.
 
 ### 12.1 Global parameters
 

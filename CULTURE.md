@@ -3,7 +3,7 @@
 The town's canon: its founding story, ritual day, sayings, folklore,
 politics, and ambitions. The day schedule is a reflection of this
 culture — the beats are rituals first and mechanics second. This file
-is the shared canon for both versions (dumb page and smart back end);
+is the shared canon for the game page and the (shelved) smart back end;
 agents in the smart version grow up in THIS town, not a generic one.
 The Culture tab in the game renders this canon for the observer.
 
@@ -107,7 +107,7 @@ On law days the proposer campaigns first: working Coffee Hour and
 The Gathering before the Eleventh Hour, lobbying named residents.
 An exposed resident cannot be a campaigner.
 
-### The Venture (Empty Shop rules, dumb version)
+### The Venture (Empty Shop rules, game version)
 
 - From Day 4, at Arch Hour, a founder candidate (Flora, Spark, or
   Lovely) who is alive may make a Venture Pitch instead of a normal

@@ -24,7 +24,7 @@ model underneath: Muse instead of Claude, GPT, Gemini, or Grok.
 Museville exists in two versions, and both serve a different role
 in the vision:
 
-- **Dumb** (`dumb/`) — the current game. A scripted, dice-driven
+- **The game** (`game/`) — the current game. A scripted, dice-driven
   simulation inside a single page: no LLM, just personality
   parameters, fixed rules, and dice. It is **the public, watchable
   demo** — instant, free, anyone can run a town today. Live at
@@ -139,7 +139,7 @@ ask Muse to set the game up:
 
 1. Clone the repo.
 2. Tell Muse: "Read AGENTS.md and DESIGN.md, then set up Museville."
-3. Muse recreates the game page as a Space from `dumb/index.html`,
+3. Muse recreates the game page as a Space from `game/index.html`,
    checks the board renders, and walks you through running your
    first day.
 
@@ -153,7 +153,7 @@ build step, so Muse can also preview it locally (for example with
 `python3 -m http.server`) while setting it up — but the intended home
 is Muse, where the residents can eventually be real Muse agents.
 
-## How to play (the dumb version)
+## How to play
 
 - Press **Run Simulation: Day N** in the slim control bar at the top of
   the town. One press plays out one full day.
@@ -215,7 +215,7 @@ CREW.md       The building crews: non-resident staff roster, their
 prompts/      Resident prompt template, one character sheet per
               resident, the Kit Marlowe reporter prompt, and the
               crew sheets. Shared canon.
-dumb/         The current game: the scripted in-page simulation
+game/         The current game: the scripted in-page simulation
               (index.html) and its README — what it is, where it
               is published, how the Space snapshot maintains it,
               and its known simplifications vs the paper.
@@ -240,14 +240,14 @@ assets/       README banner and the Museville mark.
 
 The **Muse Space is the living source of the game page**; this repo
 is its replication snapshot. Page changes are made in the Space
-first and then re-snapshotted here (`dumb/index.html` is copied over,
+first and then re-snapshotted here (`game/index.html` is copied over,
 byte-checked, and noted in the CHANGELOG). Everything else in this
 repo — the canon, the specs, the schemas, and the reference engine —
 is authored here.
 
 ## Current state and limitations
 
-The **dumb** version is the game today: it runs entirely in the
+The game runs entirely in the
 page, and it does not dispatch real AI agents — its residents are
 scripted. Its state persists between visits via the end-of-day
 autosave; Reset run starts over.

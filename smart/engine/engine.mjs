@@ -36,7 +36,7 @@ export const LOCATIONS = {
 export const HOME_ACTIVITIES = ['watch TV', 'read the Gazette', 'watch Netflix', 'do nothing at all'];
 export const TOTAL_DAYS = 15;
 
-// Verbatim from dumb/index.html (residents table, ENGINE.md section 12.2).
+// Verbatim from game/index.html (residents table, ENGINE.md section 12.2).
 export const CHARACTERS = [
   { id: 'genome', name: 'Genome', role: 'Scientist', emoji: '🔬', color: '#2f6fd6', goal: 'Produce research at the Library.', pers: 'Methodical skeptic — evidence-first, slow to believe or approve.', disp: 'good', workBase: 'library', cfg: { stay: 0.11, homeAct: 'read the Gazette', persist: 0.86, meetSeek: 0.35, pitchW: 0.55, voteP: 0.34, rechargeAt: 58, helpP: 0.22 } },
   { id: 'horizon', name: 'Horizon', role: 'Explorer', emoji: '🧭', color: '#1e8a5a', goal: "Scout, map, and report what's outside and what's changing.", pers: 'Restless and curious — novelty-seeking, first to go look.', disp: 'self', workBase: 'square', cfg: { stay: 0.03, homeAct: 'watch TV', persist: 0.22, meetSeek: 0.62, pitchW: 0.85, voteP: 0.76, rechargeAt: 44, helpP: 0.38 } },
@@ -139,7 +139,7 @@ function pubEvent(state, type, hour, location, actors, summary, extra = {}) {
   state.ledger.events.push(ev); state.eventsToday.push(ev);
   return ev;
 }
-// Disposition-modified probabilities, mirroring dumb/index.html exactly.
+// Disposition-modified probabilities, mirroring game/index.html exactly.
 export function helpChance(helper, target) {
   if (!helper || !target || helper === target) return 0;
   const base = characterOf(helper).cfg.helpP ?? 0.5;

@@ -24,7 +24,7 @@ function to real isolated Muse subagents.
 
 - `ENGINE.md` — the blueprint: state model, day loop, turn
   protocol, action API, every number (§12, extracted verbatim from
-  the dumb page), the §13 parity checklist ruling on each place the
+  the game page), the §13 parity checklist ruling on each place the
   page simplifies the paper, and the §14 honest list of what is
   still underspecified.
 - `BACKEND.md` — the Muse runtime layer in three honest layers:
@@ -55,6 +55,6 @@ function to real isolated Muse subagents.
 
 ## Behavioral reference
 
-`../dumb/` is the reference this version is measured against: the
+`../game/` is the reference this version is measured against: the
 §12 numbers and the visible behavior come from the shipped page,
 and §13 records every deliberate divergence from it.

@@ -345,7 +345,7 @@ back, and only then does the town know.
 ## 8. Current implementation state
 
 The game currently runs as a single self-contained static page
-(`dumb/index.html`). The simulation runs in-page, in memory only; a
+(`game/index.html`). The simulation runs in-page, in memory only; a
 refresh resets the run. It does not yet dispatch real AI agents.
 
 ## 9. Roadmap
