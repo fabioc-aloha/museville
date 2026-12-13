@@ -1,1 +1,0 @@
-{"description":"Museville hosted game supervisor: bridge HTTP server + operator intent + API-driven game loop, for Azure App Service.","engines":{"node":">=20"},"name":"museville-host","private":true,"scripts":{"start":"node host.mjs"},"type":"module","version":"1.0.0"}
