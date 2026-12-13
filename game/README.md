@@ -27,8 +27,10 @@ ring styling.
 
 Its role in the vision: **the public, watchable demo.** Instant,
 free, anyone can run a town today. It proves the town machinery
-works and is worth watching; the smart version (see `../smart/`)
-is the one that answers what real agents *do* with these rules.
+works and is worth watching; a real-agent version was designed and explored
+(see `../smart/`) and shelved on 2026-12-13: real agent turns
+take minutes, and a game beat has to land in seconds. This page
+is the game.
 
 ## What's here
 
@@ -39,8 +41,7 @@ is the one that answers what real agents *do* with these rules.
 
 Live at **https://correax.com/museville** (the deployed copy lives
 in the correax-web repo at `sites/contact/public/museville/`).
-The page also runs as a Muse Space — that is its intended home,
-where the residents can eventually be real Muse agents.
+The page also runs as a Muse Space — that is its intended home.
 
 ## How it is maintained
 
@@ -56,7 +57,7 @@ completed morning after a refresh or a closed tab.
 ## Known simplifications vs the paper
 
 The page simplifies some Emergence World rules on purpose; the
-smart version implements the paper rule. The headline ones:
+shelved smart design implements the paper rule. The headline ones:
 
 - **Pitch grants:** a weighted lottery picks the day's pitcher and
   the award is automatic; the peer vote is narrative only.

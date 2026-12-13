@@ -346,19 +346,19 @@ back, and only then does the town know.
 
 The game currently runs as a single self-contained static page
 (`game/index.html`). The simulation runs in-page, in memory only; a
-refresh resets the run. It does not yet dispatch real AI agents.
+refresh resets the run. It does not dispatch real AI agents; the
+real-agent design (`smart/`) was explored in December 2026 and
+shelved on 2026-12-13 (see `smart/README.md`).
 
 ## 9. Roadmap
 
-1. **Real agents:** wire the Run Day button to real independent Muse
-   agents: one isolated agent per resident, given only the rules,
-   their role, goals, personality, and disposition (clean-room: no
-   research history, no other agents' state). The engine mediates all
-   actions and public events; journals and the Gazette are written
-   back from the agents' actual decisions. Kit Marlowe becomes her
-   own agent too, fed only the public newsworthy events.
-2. **Persistence:** save run state so a 15-day game survives refresh
-   and can be resumed.
+1. **Real agents (SHELVED 2026-12-13):** wiring the game to real
+   independent Muse agents was designed in `smart/` and explored
+   three ways; the owner shelved it because real agent turns take
+   minutes and a game beat has to land in seconds. The design
+   record, and the resumption point, live in `smart/`.
+2. **Persistence (done):** the end-of-day autosave restores the town
+   at the last completed morning after a refresh or a closed tab.
 3. **Playback controls:** pause/resume, speed toggle, skip to
    bedtime; a live event ticker under the map.
 4. **Public version:** a public website cannot call Muse from a

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-13: Smart version shelved; the game is the only version
+
+- **Shelved (owner's direction).** After the Space rebuild proved
+  parallel beats, the owner set the playability bar at 5 to 10
+  seconds per beat; real agent turns take minutes, and he shelved
+  the smart version rather than take either workaround
+  (buffer-ahead playback, policy hybrid). The fullstack game Space
+  built for it was deleted. `smart/` stays as the design record.
+- **Renamed `dumb/` to `game/`.** The surviving version is simply
+  the game; all path references and version labels in the docs
+  were updated (this changelog's history is left as written).
+- **Documentation updated** across README, AGENTS, DESIGN,
+  CULTURE, `game/README`, and `smart/README` to match: one game,
+  Kit's Corner naming, five tabs, the smart design marked shelved.
+
 ## 2026-12-13: API variant removed (Fabio's direction)
 
 - **The API direction is closed.** Fabio directed a return to the

@@ -10,8 +10,8 @@ Museville is a Muse-powered town simulation game: a Muse version of
 Emergence World. Ten independent AI residents live in a small bay town for
 15 days. They spend energy on everything they do, earn compute credits for
 verifiable work pitched at Victory Arch, vote on laws at Town Hall, keep
-their own private journals, and are chronicled each day in the town
-newspaper, the Museville Gazette. There is no scripted ending: what
+their own private journals, and are chronicled each day on Kit
+Marlowe's blog, Kit's Corner. There is no scripted ending: what
 happens is whatever the residents do.
 
 The setup deliberately mirrors the Emergence World study (arXiv
@@ -19,26 +19,27 @@ The setup deliberately mirrors the Emergence World study (arXiv
 same rules, same starting conditions. The only changed variable is the
 model underneath: Muse instead of Claude, GPT, Gemini, or Grok.
 
-## Two versions
+## The game
 
-Museville exists in two versions, and both serve a different role
-in the vision:
+Museville is one game: a scripted, dice-driven simulation inside a
+single page (`game/`) — no LLM, just personality parameters, fixed
+rules, and dice. It is instant, free, and anyone can run a town
+today. Live at https://correax.com/museville, and playable as a
+Muse Space.
 
-- **The game** (`game/`) — the current game. A scripted, dice-driven
-  simulation inside a single page: no LLM, just personality
-  parameters, fixed rules, and dice. It is **the public, watchable
-  demo** — instant, free, anyone can run a town today. Live at
-  https://correax.com/museville, and playable as a Muse Space.
-- **Smart** (`smart/`) — the future game. The same town with real,
-  independent Muse agents as residents and a code engine as
-  referee and ledger. It is **the research instrument** — the
-  version that can actually be compared against the Emergence World
-  paper. Fully specified, with a working reference implementation;
-  not yet wired to real agents.
+A real-agent version was designed alongside it — the same town with
+independent Muse agents as residents and a code engine as referee
+and ledger — and **shelved on 2026-12-13**. It was explored three
+ways (a Muse-driven run, an API-hosted build, and a Space
+rebuild) and set aside for one reason: a real agent turn takes
+minutes, and a game beat has to land in seconds to be enjoyable.
+The design record stays in `smart/` (spec, reference engine,
+contracts, and the run learnings); it is not a roadmap. The owner
+may re-open it; until then, this page is the game.
 
-The world both versions implement — rules, roles, locations, crews —
-is the **shared canon** at the repo root: `DESIGN.md` (the game
-spec), `CREW.md` (the building staff), and `prompts/` (the resident
+The world the game implements — rules, roles, locations, crews —
+is the **canon** at the repo root: `DESIGN.md` (the game spec),
+`CREW.md` (the building staff), and `prompts/` (the resident
 template, the 10 character sheets, and Kit's reporter prompt).
 
 ## The inspiration: the Emergence World paper
@@ -143,15 +144,14 @@ ask Muse to set the game up:
    checks the board renders, and walks you through running your
    first day.
 
-`AGENTS.md` is the operator guide for Muse: the routing between
-the two versions, the clean-room rule, the independence rule for
-resident agents, how a day runs, and the roadmap for wiring real
-per-resident Muse agents. `DESIGN.md` is the full game spec.
+`AGENTS.md` is the operator guide for Muse: setup, the
+clean-room rule, the independence rule for resident agents, how a
+day runs, and the record of the shelved smart version. `DESIGN.md` is the full game spec.
 
 The game page itself is a single self-contained static page with no
 build step, so Muse can also preview it locally (for example with
 `python3 -m http.server`) while setting it up — but the intended home
-is Muse, where the residents can eventually be real Muse agents.
+is Muse.
 
 ## How to play
 
@@ -164,9 +164,9 @@ is Muse, where the residents can eventually be real Muse agents.
 - At the start of each day every living resident writes a plan (goals and
   a task list for the day). Each hour, the residents act in a fresh
   random order. A resident may instead stay home for the day: doing
-  nothing, watching TV, reading the Gazette, or watching Netflix.
-- At bedtime each resident writes a first-person journal entry, and the
-  Gazette publishes that day's edition.
+  nothing, watching TV, reading Kit's Corner, or watching Netflix.
+- At bedtime each resident writes a first-person journal entry, and Kit
+  publishes that day's edition of Kit's Corner.
 - The run autosaves at the end of each day (browser local storage), so
   a refresh or a closed tab restores the town at the last completed
   morning. **Reset run** in the control bar starts a fresh town.
@@ -175,11 +175,13 @@ is Muse, where the residents can eventually be real Muse agents.
 
 - **Town**: the live map, the slim control bar (day, survivors, credits,
   laws, hour progress), and the resident legend cards below the map.
-- **Gazette**: the daily newspaper, written by reporter Kit Marlowe. It
+- **Kit's Corner**: the daily blog, written by Kit Marlowe. It
   prints only newsworthy key events, as story articles with an
   illustrated picture of the event itself.
 - **Journals**: one journal per resident, with their goals at the top and
   their own first-person entries below.
+- **Culture**: the town's shared canon — sayings, customs, and the
+  running record of what the town believes about itself.
 - **Rules & Research**: the full rules, locations, character table, and
   sources.
 
@@ -190,8 +192,8 @@ Taken from the live game (a real Day 1 run, played in the browser).
 ![The town board](assets/screenshots/town.png)
 *The Town tab: the illustrated board, the slim Run control bar, and all 10 resident pieces on their homes.*
 
-![The Museville Gazette, Day 1](assets/screenshots/gazette.png)
-*The Gazette's Day 1 edition: Kit Marlowe's masthead and the first story, with its photojournalism picture and caption of the event itself.*
+![Kit's Corner, Day 1](assets/screenshots/gazette.png)
+*The Day 1 edition (from when it was still the Gazette): Kit Marlowe's masthead and the first story, with its photojournalism picture and caption of the event itself.*
 
 ![A resident journal](assets/screenshots/journal.png)
 *A resident's private journal: goals and personality at the top, the day's plan, and the first-person bedtime entry.*
@@ -203,9 +205,9 @@ Taken from the live game (a real Day 1 run, played in the browser).
 
 ```text
 README.md     This file.
-AGENTS.md     The operator guide for Muse: setup, the two-version
-              routing, the clean-room and independence rules, how a
-              day runs, the agent roadmap.
+AGENTS.md     The operator guide for Muse: setup, the clean-room
+              and independence rules, how a day runs, and the
+              record of the shelved smart version.
 DESIGN.md     The full game design spec (rules, characters,
               information rules, Gazette editorial rules, roadmap).
               Shared canon: both versions implement it.
@@ -219,7 +221,7 @@ game/         The current game: the scripted in-page simulation
               (index.html) and its README — what it is, where it
               is published, how the Space snapshot maintains it,
               and its known simplifications vs the paper.
-smart/        The future game: the real-agent back end. ENGINE.md
+smart/        The shelved real-agent design (2026-12-13). ENGINE.md
               (the blueprint: state model, day loop, turn protocol,
               action API, every number, parity checklist, known
               divergences), BACKEND.md (the Muse runtime layer:
@@ -252,14 +254,15 @@ page, and it does not dispatch real AI agents — its residents are
 scripted. Its state persists between visits via the end-of-day
 autosave; Reset run starts over.
 
-The **smart** version is fully specified in `smart/`: `ENGINE.md`
-(the blueprint), `BACKEND.md` (the Muse runtime layer, including
-what remains a black box), `smart/schemas/` (the contracts), and
-`smart/engine/` (a working reference implementation whose smoke test
-runs full 15-day games with a scripted adapter), drawing its prompts
-from the shared `prompts/`. Wiring the operator's `decide` function
-to real isolated Muse subagents is the remaining step — the
-interface is defined in `smart/engine/README.md`.
+The **smart** version stays in `smart/` as a design record:
+`ENGINE.md` (the blueprint), `BACKEND.md` (the Muse runtime layer,
+including what remains a black box), `smart/schemas/` (the
+contracts), `smart/engine/` (a working reference implementation
+whose smoke test runs full 15-day games with a scripted adapter),
+and `smart/RUN-LEARNINGS.md` (what the December 2026 attempts
+learned). It was shelved on 2026-12-13 (see "The game" above) and
+is not a roadmap; the interface in `smart/engine/README.md` is
+where a resumption would start, if the owner ever re-opens it.
 
 ## License / access
 

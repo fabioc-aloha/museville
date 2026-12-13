@@ -1,6 +1,6 @@
-# smart/ — the real-agent Museville (future version)
+# smart/ — the real-agent Museville (shelved design)
 
-The future Museville: the same town, rules, and starting
+The shelved real-agent design: the same town, rules, and starting
 conditions, but the residents are **real, independent Muse
 agents**. Each hour the engine hands a resident a turn packet —
 their state and only what they may publicly know — and the resident
@@ -10,15 +10,16 @@ rules, and keeps the ledger, because the ledger is the ground truth
 a lie gets caught against. The intelligence lives in the residents;
 the referee stays code.
 
-Its role in the vision: **the research instrument** — the version
-that can actually be compared against the Emergence World paper,
-and the build Douglas is being handed.
+Its role was to be **the research instrument**: the version that
+could actually be compared against the Emergence World paper.
 
-**Status: specified, not yet wired.** The blueprint, the runtime
-layer, the contracts, and a working reference implementation are
-all here; the reference engine runs full 15-day games with a
-scripted adapter. What remains is wiring the operator's `decide`
-function to real isolated Muse subagents.
+**Status: SHELVED (2026-12-13, owner's direction).** Explored
+three ways — a Muse-driven run of four full days, an API-hosted
+build, and a Space rebuild with parallel beats — and set aside:
+real agent turns take minutes, and a game beat has to land in
+seconds to be enjoyable. Everything here stays as the design
+record, including `RUN-LEARNINGS.md`. Do not build on it unless
+the owner re-opens the smart version.
 
 ## What's here
 
@@ -41,7 +42,7 @@ function to real isolated Muse subagents.
   test that runs full 15-day games. From the repo root:
   `node smart/engine/smoke-test.mjs`.
 
-## Roadmap
+## If this is ever resumed
 
 1. Implement the operator's `decide` (interface in
    `engine/README.md`) as isolated subagent dispatch: one agent per

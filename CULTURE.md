@@ -197,13 +197,13 @@ seeded stream, so resident outcomes per seed are unchanged.
 
 Each crew has one representative with a piece on the board (smaller
 brass staff discs; staff have no energy, credits, or votes, and no
-mechanic reads their position). Kit Marlowe remains pieceless — she
-is the narrator; Hank Pruitt represents the Gazette.
+mechanic reads their position). Kit Marlowe has the round deep-teal
+disc with the white camera; Hank Pruitt represents the print shop.
 
 - Town Hall — June Calloway (mayor). Library — Priya Nair. Café —
   Eli Fontaine. Police — Dev Patel. TechHub — Leo Park. Victory
   Arch — Nina Costa. Square — Faye Linden. Shops — Hugo Bianchi.
-  Gathering Venue — Pearl Sandoval. Pier — Bia Ramos. Gazette —
+  Gathering Venue — Pearl Sandoval. Pier — Bia Ramos. Print shop —
   Hank Pruitt. The Rows — Dot Kessler (the morning mail route).
 
 ## Kit's Corner (the town blog)
