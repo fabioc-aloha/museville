@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13: API variant removed (Fabio's direction)
+
+- **The API direction is closed.** Fabio directed a return to the
+  original idea: the game as a Space, driven directly by Muse.
+  Deleted from the repo: `smart/api-runner/`, `smart/host/`,
+  `smart/bridge/` (server, poller, snapshot projection, web client),
+  the Deploy Museville App workflow, and the API test runs
+  (`smart/runs/api-test-1`, `smart/runs/api-test-azure-1`). The
+  engine, schemas, prompts, and the Muse-driven `smart/runs/run-1`
+  are untouched. The Azure resources are Fabio's to delete with the
+  resource group.
+
 ## 2026-12-12: Prompt-contract fix for the API driver (smoke-test follow-up)
 
 - **ACTION CONTRACT block in every hourly turn note**
