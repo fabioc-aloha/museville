@@ -195,7 +195,7 @@ Taken from the live game (a real Day 1 run, played in the browser).
 *The Town tab: the illustrated board, the slim Run control bar, and all 10 resident pieces on their homes.*
 
 ![Kit's Corner, Day 1](assets/screenshots/gazette.png)
-*The Day 1 edition (from when it was still the Gazette): Kit Marlowe's masthead and the first story, with its photojournalism picture and caption of the event itself.*
+*The Day 1 edition of Kit's Corner: Kit Marlowe's masthead and the first story, with its photojournalism picture and caption of the event itself.*
 
 ![A resident journal](assets/screenshots/journal.png)
 *A resident's private journal: goals and personality at the top, the day's plan, and the first-person bedtime entry.*
