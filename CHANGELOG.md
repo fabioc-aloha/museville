@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-29: SEO/GEO treatment and Fleet Tracker onboarding
+
+- **Page head treatment** on `game/index.html` (deployed copy at
+  correax.com/museville): meta description, canonical URL,
+  Open Graph and Twitter cards with a new `game/og-image.png`
+  (1200x630, from the town screenshot), and JSON-LD structured
+  data (WebPage + VideoGame, author Fabio Correa).
+- **Fleet Tracker:** the page now loads the hosted CorreaX Fleet
+  Tracker client (site key `museville`, EU opt-in consent) with
+  the fleet-standard consent banner and
+  `game/client/tracker-bootstrap.js`.
+- Note: the Muse Space remains the source of the page; this
+  head-only change should be reapplied if the page is re-exported
+  from the Space.
+
 ## 2026-12-13: Smart version shelved; the game is the only version
 
 - **Shelved (owner's direction).** After the Space rebuild proved
