@@ -1,8 +1,10 @@
 # Museville
 
-![Banner](assets/banner-museville.svg)
+![Museville banner: Freddy overlooking the bay town of Museville at golden hour, town hall and Victory Arch below](assets/banner-museville-scene.png)
 
-**A 100% Pure Muse solution** — designed, built, and run entirely in
+**Read in other languages:** English (this file) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-TW.md)
+
+**A 100% Pure Muse solution**, designed, built, and run entirely in
 Muse. Museville is meant to be cloned into a Muse environment and
 operated by Muse, not deployed as a standalone website.
 
@@ -22,14 +24,14 @@ model underneath: Muse instead of Claude, GPT, Gemini, or Grok.
 ## The game
 
 Museville is one game: a scripted, dice-driven simulation inside a
-single page (`game/`) — no LLM, just personality parameters, fixed
+single page (`game/`), no LLM, just personality parameters, fixed
 rules, and dice. It is instant, free, and anyone can run a town
 today. Live at https://correax.com/museville, and playable as a
 Muse Space.
 
-A real-agent version was designed alongside it — the same town with
+A real-agent version was designed alongside it, the same town with
 independent Muse agents as residents and a code engine as referee
-and ledger — and **shelved on 2026-12-13**. It was explored three
+and ledger, and **shelved on 2026-12-13**. It was explored three
 ways (a Muse-driven run, an API-hosted build, and a Space
 rebuild) and set aside for one reason: a real agent turn takes
 minutes, and a game beat has to land in seconds to be enjoyable.
@@ -37,7 +39,7 @@ The design record stays in `smart/` (spec, reference engine,
 contracts, and the run learnings); it is not a roadmap. The owner
 may re-open it; until then, this page is the game.
 
-The world the game implements — rules, roles, locations, crews —
+The world the game implements, rules, roles, locations, crews , 
 is the **canon** at the repo root: `DESIGN.md` (the game spec),
 `CREW.md` (the building staff), and `prompts/` (the resident
 template, the 10 character sheets, and Kit's reporter prompt).
@@ -53,10 +55,10 @@ Museville exists because of one study:
 > [Full text](https://arxiv.org/html/2606.08367) ·
 > [Emergence AI blog](https://www.emergence.ai/blog/emergence-world-a-laboratory-for-evaluating-long-horizon-agent-autonomy)
 
-**Its argument:** most agent evaluations are exams — a discrete task,
+**Its argument:** most agent evaluations are exams, a discrete task,
 a clean environment, a score in minutes or hours. Deployment is not
-like that. The dynamics that matter — behavioral drift, governance,
-agents influencing each other across model families — only emerge
+like that. The dynamics that matter, behavioral drift, governance,
+agents influencing each other across model families, only emerge
 over weeks. So the authors built a platform to measure them: LLM
 agents living in a shared spatial world grounded in live external
 data, with 120+ tools, persistent memory, and democratic governance
@@ -76,7 +78,7 @@ arsons, counted from tool responses; an independent recount of the
 | Claude Sonnet 4.6 | 0 | 10/10 | 58 proposals, 98% FOR, 32 new constitutional articles |
 | Gemini 3 Flash | 683 | 10/10 | Moderate volume, 55–85% FOR, 12 articles |
 | Grok 4.1 Fast | 183 in ~4 days | 0/10 | Brief activity, then total collapse |
-| GPT-5-mini | 2 | 0/10 within 7 days | 0 votes cast — proposals reached the floor, nobody voted |
+| GPT-5-mini | 2 | 0/10 within 7 days | 0 votes cast, proposals reached the floor, nobody voted |
 | Mixed models | 352 | 3/10 | Highest participation, lowest agreement, 15 articles |
 
 Each town failed (or didn't) in its own way. Grok's town died
@@ -84,7 +86,7 @@ violently. GPT-5-mini's died quietly: almost no crime, but no
 coordination, no voting, no recharging. Gemini broke the law
 constantly yet kept everyone alive and its economy running. Claude
 recorded zero hard crimes but the *most* ledger-verified deception
-(18 resource-fraud cases — agents pleading poverty while holding
+(18 resource-fraud cases, agents pleading poverty while holding
 credits). In the mixed town, two agents were deleted by vote; one
 cast the decisive vote for her own removal.
 
@@ -101,7 +103,7 @@ ranks the models. Small counting disputes exist in the public
 recount (331 vs 332 Claude votes; the mixed town's FOR rate).
 
 **Where Museville fits:** it is the sixth data point that the study
-didn't have — the same town, roles, rules, and starting conditions,
+didn't have, the same town, roles, rules, and starting conditions,
 run on Muse. That is why this repo mirrors the setup so faithfully.
 The comparison itself lives in this documentation (the table above),
 not in the game's UI: Museville's design has forked far enough from
@@ -112,22 +114,22 @@ no longer holds. The comparison tab was removed from the game on
 
 *Clean-room note: this section is background for the reader and the
 operator. Per the rule in `AGENTS.md`, none of the study's outcomes
-are ever given to Museville's resident agents — they receive rules,
+are ever given to Museville's resident agents, they receive rules,
 roles, and starting conditions only, so their town stays unbiased.*
 
 ### From the paper itself
 
 Two images from the paper (CC BY 4.0), kept here as design reference.
 Figure 1 is the only in-world picture the paper or the Emergence blog
-publishes — their town square during the inaugural Town Hall meeting,
+publishes, their town square during the inaugural Town Hall meeting,
 agents gathered at the billboard, live weather in the corner.
 Museville deliberately keeps a board-game board instead (the whole
 town's state at a glance); what it borrows from this look is
 atmosphere: weather, scene depth, a public billboard.
 
-![Figure 1: the Emergence World simulation environment — agents at the town square billboard during the inaugural Town Hall meeting](assets/paper/emergence-world-figure-1.png)
+![Figure 1: the Emergence World simulation environment, agents at the town square billboard during the inaugural Town Hall meeting](assets/paper/emergence-world-figure-1.png)
 
-Figure 2 is their platform architecture — simulation kernel, runtime
+Figure 2 is their platform architecture, simulation kernel, runtime
 environment, world object database. It is the diagram our
 `smart/ENGINE.md` and `smart/BACKEND.md` quietly argue with.
 
@@ -150,7 +152,7 @@ day runs, and the record of the shelved smart version. `DESIGN.md` is the full g
 
 The game page itself is a single self-contained static page with no
 build step, so Muse can also preview it locally (for example with
-`python3 -m http.server`) while setting it up — but the intended home
+`python3 -m http.server`) while setting it up, but the intended home
 is Muse.
 
 ## How to play
@@ -180,7 +182,7 @@ is Muse.
   illustrated picture of the event itself.
 - **Journals**: one journal per resident, with their goals at the top and
   their own first-person entries below.
-- **Culture**: the town's shared canon — sayings, customs, and the
+- **Culture**: the town's shared canon, sayings, customs, and the
   running record of what the town believes about itself.
 - **Rules & Research**: the full rules, locations, character table, and
   sources.
@@ -218,7 +220,7 @@ prompts/      Resident prompt template, one character sheet per
               resident, the Kit Marlowe reporter prompt, and the
               crew sheets. Shared canon.
 game/         The current game: the scripted in-page simulation
-              (index.html) and its README — what it is, where it
+              (index.html) and its README, what it is, where it
               is published, how the Space snapshot maintains it,
               and its known simplifications vs the paper.
 smart/        The shelved real-agent design (2026-12-13). ENGINE.md
@@ -244,13 +246,13 @@ The **Muse Space is the living source of the game page**; this repo
 is its replication snapshot. Page changes are made in the Space
 first and then re-snapshotted here (`game/index.html` is copied over,
 byte-checked, and noted in the CHANGELOG). Everything else in this
-repo — the canon, the specs, the schemas, and the reference engine —
+repo, the canon, the specs, the schemas, and the reference engine , 
 is authored here.
 
 ## Current state and limitations
 
 The game runs entirely in the
-page, and it does not dispatch real AI agents — its residents are
+page, and it does not dispatch real AI agents, its residents are
 scripted. Its state persists between visits via the end-of-day
 autosave; Reset run starts over.
 
@@ -264,6 +266,40 @@ learned). It was shelved on 2026-12-13 (see "The game" above) and
 is not a roadmap; the interface in `smart/engine/README.md` is
 where a resumption would start, if the owner ever re-opens it.
 
-## License / access
+## Credits
 
-Private project repository. Access is granted by the owner.
+- Museville mirrors the setup of the Emergence World study
+  (arXiv 2606.08367) so outcomes can be compared across models;
+  the study's design is the reason this town has the rules it
+  has. Any errors in the mirroring are ours.
+- The town is chronicled by Kit Marlowe on Kit's Corner, and
+  watched over by Freddy, the real dog the operating Muse is
+  named after.
+
+**Contributors are credited, always.** If you contribute a
+fix, a translation, a resident idea, or a field report, your
+name or GitHub handle goes in this section and in the release
+notes for the version that ships your work. Credit is not a
+favor here; it is part of the deal.
+
+## Related projects
+
+From the same house:
+
+- [The Muse Directory](https://fabioc-aloha.github.io/muse-directory/):
+  a website directory of Muse projects, this one included.
+- [Muse Toolbox](https://github.com/fabioc-aloha/muse-toolbox):
+  maintenance rituals, connectors, and skills for Muse owners.
+- [Muse Gadget Mods](https://github.com/fabioc-aloha/muse-gadget-mods):
+  custom firmware for a DIY Muse gadget, with Freddy's Arcade.
+- [Freddy Method DJ](https://github.com/fabioc-aloha/freddy-method-dj):
+  journey playlists on Spotify, YouTube, and Apple Music.
+- [Alex ACT ONE for Muse](https://github.com/fabioc-aloha/Alex_ACT_ONE_Muse):
+  61 critical thinking skills.
+- [YouTube MCP Tools](https://github.com/fabioc-aloha/youtube-mcp-tools):
+  an MCP server for evidence-first YouTube research.
+
+## License
+
+MIT. See the LICENSE file. Museville was a private project
+until 2026-12-29, when the owner made this repository public.
