@@ -46,9 +46,10 @@
     }
 
     allow?.addEventListener('click', () => {
+        // grantConsent emits the landing page view exactly once, so
+        // Allow must not fire another trackPageView here.
         tracker.grantConsent();
         renderChoice();
-        tracker.trackPageView();
     });
     decline?.addEventListener('click', () => {
         tracker.denyConsent();
